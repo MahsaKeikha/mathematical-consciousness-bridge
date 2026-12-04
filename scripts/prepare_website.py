@@ -57,7 +57,7 @@ FULL_SITE_SURFACES = (
     "research-lineage.html",
 )
 
-ASSET_VERSION = "20260919-r3-hero-contrast-v2"
+ASSET_VERSION = "20261204-research-iv-v1"
 SCRIPT_TAG = f'<script defer src="app.js?v={ASSET_VERSION}"></script>'
 READER_LINKS_SCRIPT_TAG = '<script defer src="reader-links.js"></script>'
 FOOTER_SCRIPT_TAG = '<script defer src="footer.js"></script>'
@@ -107,6 +107,7 @@ FALLBACK_NAV = (
     '<a href="start-here.html">Start Here</a>'
     '<a href="research-map.html">Research</a>'
     '<a href="measurement-science.html">Research III</a>'
+    '<a href="research-iv.html">Research IV: Robotics &amp; Physical AI</a>'
     '<a href="visual-atlas.html">Explore</a>'
     '<a href="https://github.com/MahsaKeikha/mathematical-consciousness-bridge">GitHub</a>'
 )
