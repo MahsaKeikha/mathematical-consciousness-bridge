@@ -241,10 +241,10 @@
       button.className = 'nav-toggle';
       button.type = 'button';
       button.textContent = 'Menu';
-      button.setAttribute('aria-label', 'Toggle navigation');
       topbar.insertBefore(button, nav);
     }
     nav.id = 'main-navigation';
+    button.setAttribute('aria-label', 'Toggle navigation');
     button.setAttribute('aria-controls', nav.id);
     button.setAttribute('aria-expanded', 'false');
     topbar.classList.add('has-illustrated-nav');

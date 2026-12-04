@@ -695,7 +695,7 @@ body .has-illustrated-nav .brand {
 }
 
 @media (max-width: 550px) {
-  body .has-illustrated-nav .brand { flex-basis: 12rem; }
+  body .has-illustrated-nav .brand { flex-basis: 15rem; }
   .has-illustrated-nav .nav-dropdown .nav-dropdown-menu { grid-template-columns: 1fr; }
   .research-iv .rv-header nav a { flex-direction: column; gap: .18rem; font-size: .75rem; }
   .research-iv .rv-header nav img { width: 45px; height: 25px; }
