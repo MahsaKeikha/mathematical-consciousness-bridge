@@ -201,7 +201,7 @@
     parent.insertBefore(details, divider);
 
     let node = divider;
-    while (node) {
+    while (node && !node.matches('.lower-research-art, .reader-trail')) {
       const next = node.nextElementSibling;
       details.appendChild(node);
       node = next;
