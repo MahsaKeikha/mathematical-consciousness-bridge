@@ -7,6 +7,7 @@
     { file: 'research-lineage.html', label: 'Research Lineage' },
     { file: 'research-map.html', label: 'Research II · Bridge Map' },
     { file: 'measurement-science.html', label: 'Research III · Measurement Science' },
+    { file: 'research-iv.html', label: 'Research IV: Consciousness Robotics & Physical AI' },
     { file: 'physics-mathematics.html', label: 'Physics & Math' },
     { file: 'visual-atlas.html', label: 'Visual Atlas' },
     { file: 'sources.html', label: 'Sources' },
@@ -148,6 +149,7 @@
     nav.append(createSimpleNavLink('plain-language.html', 'Plain Language', file));
     nav.append(createSimpleNavLink('start-here.html', 'Start Here', file));
     NAV_GROUPS.forEach((group) => nav.append(createDropdown(group, file)));
+    nav.append(createSimpleNavLink('research-iv.html', 'Research IV: Robotics & Physical AI', file));
 
     const repo = document.createElement('a');
     repo.href = REPO;
@@ -215,9 +217,9 @@
     section.className = 'lineage-callout';
     section.innerHTML = `
       <div class="lineage-callout-copy">
-        <p class="eyebrow">Three connected research stages</p>
+        <p class="eyebrow">Four connected research stages</p>
         <h2>From physical observer identification to bridge tests to consciousness measurement</h2>
-        <p><strong>Research I: Spatiotemporal Observer Mathematics</strong> identifies and tests the physical observer subsystem. <strong>Research II: Mathematical Consciousness Bridge</strong> asks what a physical-to-experiential claim must survive before it is scientifically defensible. <strong>Research III: Consciousness Measurement Science</strong> then asks what can actually be identified, bounded, predicted, or falsified about experiential targets from multimodal evidence under explicit assumptions.</p>
+        <p><strong>Research I: Spatiotemporal Observer Mathematics</strong> identifies and tests the physical observer subsystem. <strong>Research II: Mathematical Consciousness Bridge</strong> asks what a physical-to-experiential claim must survive before it is scientifically defensible. <strong>Research III: Consciousness Measurement Science</strong> then asks what can actually be identified, bounded, predicted, or falsified about experiential targets from multimodal evidence under explicit assumptions. <strong>Research IV</strong> extends these foundations into embodied intelligence and safe physical autonomy.</p>
       </div>
       <div class="lineage-callout-actions">
         <a class="lineage-mini-card" href="observer-research.html"><span>Research I</span><strong>Spatiotemporal Observer Mathematics</strong><small>Physical observer architecture →</small></a>
@@ -254,7 +256,7 @@
       </div>
       <div class="reader-trail-grid">
         ${previousHtml}
-        <a class="trail-card map" href="research-lineage.html"><span>Lineage</span><strong>Research I → II → III</strong><small>See the full handoff from observer physics to bridge tests to measurement science</small></a>
+        <a class="trail-card map" href="research-lineage.html"><span>Lineage</span><strong>Research I → II → III → IV</strong><small>See the full handoff from observer physics to bridge tests to measurement science</small></a>
         ${nextHtml}
       </div>`;
     main.append(trail);
