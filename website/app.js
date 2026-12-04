@@ -155,7 +155,6 @@
     nav.append(createSimpleNavLink('plain-language.html', 'Plain Language', file));
     nav.append(createSimpleNavLink('start-here.html', 'Start Here', file));
     NAV_GROUPS.forEach((group) => nav.append(createDropdown(group, file)));
-    nav.append(createSimpleNavLink('research-iv.html', 'Research IV: Robotics & Physical AI', file));
 
     const repo = document.createElement('a');
     repo.href = REPO;
