@@ -57,7 +57,7 @@ FULL_SITE_SURFACES = (
     "research-lineage.html",
 )
 
-ASSET_VERSION = "20261204-research-iv-v3"
+ASSET_VERSION = "20261204-research-iv-v4"
 SCRIPT_TAG = f'<script defer src="app.js?v={ASSET_VERSION}"></script>'
 READER_LINKS_SCRIPT_TAG = f'<script defer src="reader-links.js?v={ASSET_VERSION}"></script>'
 FOOTER_SCRIPT_TAG = '<script defer src="footer.js"></script>'
@@ -360,6 +360,11 @@ def prepare_website(source: Path, output: Path) -> None:
     if full_site:
         _validate_current_frontier_pages(output)
         _validate_research_three(output)
+        app = (output / "app.js").read_text(encoding="utf-8")
+        spine = (output / "reader-links.js").read_text(encoding="utf-8")
+        assert "file: 'research-iv.html'" in app.split("const NAV_GROUPS = [", 1)[1].split("label: 'Explore'", 1)[0]
+        assert "file: 'research-iv.html', short: 'IV'" in spine.split("const RESEARCH_SPINE = [", 1)[1].split("];", 1)[0]
+        assert (output / "research-iv.html").is_file()
 
 
 def main() -> None:
