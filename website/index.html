@@ -206,6 +206,18 @@
     <h2>The current endpoint makes repeated fresh testing valid even when the stopping time is adaptive.</h2>
     <p>In plain language, P100 answers a practical statistical problem at the end of the Research II pipeline: after one carefully protected test round is valid, can we run another fresh round, inspect the accumulated evidence after every round, and stop when the evidence becomes decisive without invalidating the error guarantee? Under its declared freshness and predictability assumptions, P100 proves that we can.</p>
   </div>
+    <figure class="platform-art platform-reading-art" data-research-art>
+      <a class="platform-art-open" href="assets/research-art/adaptive-paths.webp" aria-label="Enlarge artwork: Repeated testing under an adaptive stopping rule">
+        <img data-static-image src="assets/research-art/adaptive-paths.webp" width="830" height="465" alt="Fine luminous sample paths pass through cyan uncertainty bands." loading="lazy" decoding="async" />
+        <span class="platform-art-enlarge" aria-hidden="true">Enlarge artwork</span>
+      </a>
+      <figcaption>
+        <span class="platform-art-caption">Repeated testing under an adaptive stopping rule</span>
+        <span class="platform-art-credit">Concept illustration</span>
+        <a class="platform-art-related" href="research-ii-c-paper.html">Read the Research II-C evidence guide</a>
+      </figcaption>
+    </figure>
+
   <div class="flow" aria-label="P100 plain-language evidence sequence">
     <div class="flow-node"><span>Fresh round</span><h3>Collect certification data that were not used to choose their own test</h3><p>Past results may guide the next plan, but the current certification outcomes cannot leak into that plan.</p></div>
     <div class="flow-node"><span>Accumulate</span><h3>Turn each valid round into evidence that can be multiplied safely</h3><p>A predictable reserve stake controls how much of the accumulated process is invested in the current round.</p></div>

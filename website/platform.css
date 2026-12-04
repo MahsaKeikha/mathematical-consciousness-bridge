@@ -507,3 +507,18 @@ body main > .hero[data-research-theme] .platform-visual-copy > .eyebrow {
     grid-template-columns: 1fr;
   }
 }
+
+.platform-reading-art {
+  width: min(100%, 52rem);
+  margin: clamp(1.25rem, 3vw, 2.3rem) auto;
+}
+
+.platform-reading-art .platform-art-open img {
+  aspect-ratio: 2 / 1;
+}
+
+@media (max-width: 600px) {
+  .platform-reading-art .platform-art-open img {
+    aspect-ratio: 16 / 9;
+  }
+}
