@@ -57,9 +57,9 @@ FULL_SITE_SURFACES = (
     "research-lineage.html",
 )
 
-ASSET_VERSION = "20261204-research-iv-v2"
+ASSET_VERSION = "20261204-research-iv-v3"
 SCRIPT_TAG = f'<script defer src="app.js?v={ASSET_VERSION}"></script>'
-READER_LINKS_SCRIPT_TAG = '<script defer src="reader-links.js"></script>'
+READER_LINKS_SCRIPT_TAG = f'<script defer src="reader-links.js?v={ASSET_VERSION}"></script>'
 FOOTER_SCRIPT_TAG = '<script defer src="footer.js"></script>'
 BASE_STYLE_TAG = f'<link rel="stylesheet" href="styles.css?v={ASSET_VERSION}" />'
 NAVIGATION_STYLE_TAG = '<link rel="stylesheet" href="navigation.css" />'
@@ -123,6 +123,7 @@ def _normalize_navigation_assets(text: str) -> str:
     """Replace stale shared asset URLs with cache-busted canonical URLs."""
 
     text = APP_SCRIPT_PATTERN.sub(SCRIPT_TAG, text)
+    text = re.sub(r'<script\s+defer\s+src="reader-links\.js(?:\?v=[^"]+)?"></script>', READER_LINKS_SCRIPT_TAG, text)
     text = BASE_STYLE_PATTERN.sub(BASE_STYLE_TAG, text)
     text = NAVIGATION_V2_STYLE_PATTERN.sub(NAVIGATION_V2_STYLE_TAG, text)
     text = RESEARCH_GUIDE_STYLE_PATTERN.sub(RESEARCH_GUIDE_STYLE_TAG, text)
