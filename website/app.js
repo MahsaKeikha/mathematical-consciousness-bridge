@@ -14,6 +14,12 @@
     { file: 'laboratory.html', label: 'Laboratory' },
     { file: 'neural-interfaces.html', label: 'Neural interfaces' },
     { file: 'publications.html', label: 'Publications' },
+    { file: 'research-ii-paper.html', label: 'Research II-A' },
+    { file: 'research-ii-c-paper.html', label: 'Research II-C' },
+    { file: 'research-iv-frontier.html', label: 'Physical AI Frontier' },
+    { file: 'research-iv-literature.html', label: 'Physical AI Literature' },
+    { file: 'implementation.html', label: 'Implementation Guide' },
+    { file: 'about.html', label: 'About the Researcher' },
   ];
 
   const NAV_GROUPS = [
@@ -57,6 +63,18 @@
           label: 'Physics & mathematics',
           description: 'The physical, information-theoretic, statistical, and quantum foundations used by Research II.',
         },
+        {
+          file: 'research-iv-frontier.html',
+          kicker: 'Formal research',
+          label: 'Physical AI frontier',
+          description: 'Embodied dynamics, causal self-models, and independent assurance.',
+        },
+        {
+          file: 'research-iv-literature.html',
+          kicker: 'Literature',
+          label: 'Physical AI literature',
+          description: 'Robotics, control, and the evidence behind embodied intelligence.',
+        },
       ],
     },
     {
@@ -86,6 +104,30 @@
           kicker: 'Provenance',
           label: 'Sources',
           description: 'Follow equations, references, provenance records, and citation boundaries.',
+        },
+        {
+          file: 'research-ii-paper.html',
+          kicker: 'Manuscript guide',
+          label: 'Research II-A',
+          description: 'Physical sufficiency, measurement robustness, and finite-data certification.',
+        },
+        {
+          file: 'research-ii-c-paper.html',
+          kicker: 'Manuscript guide',
+          label: 'Research II-C',
+          description: 'Adaptive evidence and sequential e-processes.',
+        },
+        {
+          file: 'implementation.html',
+          kicker: 'Reproducibility',
+          label: 'Implementation guide',
+          description: 'Follow the proofs, code, tests, and visual results.',
+        },
+        {
+          file: 'about.html',
+          kicker: 'Researcher',
+          label: 'About the researcher',
+          description: 'The questions and research experience behind the program.',
         },
       ],
     },
@@ -118,10 +160,22 @@
     return file || 'index.html';
   }
 
+  function createNavImage(file, lazy = false) {
+    const image = document.createElement('img');
+    image.className = 'nav-art';
+    image.src = `assets/nav/${file.replace(/\.html$/, '')}.webp`;
+    image.alt = '';
+    image.width = 240;
+    image.height = 136;
+    image.decoding = 'async';
+    if (lazy) image.loading = 'lazy';
+    return image;
+  }
+
   function createSimpleNavLink(file, label, current) {
     const link = document.createElement('a');
     link.href = file;
-    link.textContent = label;
+    link.append(createNavImage(file), label);
     link.className = 'top-level-link';
     if (file === current) link.setAttribute('aria-current', 'page');
     return link;
@@ -136,7 +190,7 @@
 
     const summary = document.createElement('summary');
     summary.className = 'nav-dropbtn';
-    summary.textContent = group.label;
+    summary.append(createNavImage(group.items[0].file), group.label);
     summary.setAttribute('aria-label', `${group.label} navigation`);
     details.append(summary);
 
@@ -147,7 +201,8 @@
       link.href = item.file;
       link.className = 'nav-dropdown-item';
       if (item.file === current) link.setAttribute('aria-current', 'page');
-      link.innerHTML = `<span>${item.kicker}</span><strong>${item.label}</strong><small>${item.description}</small>`;
+      link.innerHTML = `<div class="nav-card-copy"><span>${item.kicker}</span><strong>${item.label}</strong><small>${item.description}</small></div>`;
+      link.prepend(createNavImage(item.file, true));
       menu.append(link);
     });
     details.append(menu);
@@ -164,6 +219,7 @@
       topbar.append(nav);
     }
 
+    nav.setAttribute('aria-label', 'Main navigation');
     nav.replaceChildren();
     const file = currentFile();
     nav.append(createSimpleNavLink('index.html', 'Overview', file));
@@ -175,7 +231,7 @@
 
     const repo = document.createElement('a');
     repo.href = REPO;
-    repo.textContent = 'GitHub';
+    repo.append(createNavImage('sources.html'), 'GitHub');
     repo.className = 'external-nav top-level-link';
     nav.append(repo);
 
@@ -185,10 +241,13 @@
       button.className = 'nav-toggle';
       button.type = 'button';
       button.textContent = 'Menu';
-      button.setAttribute('aria-label', 'Toggle navigation');
       topbar.insertBefore(button, nav);
     }
+    nav.id = 'main-navigation';
+    button.setAttribute('aria-label', 'Toggle navigation');
+    button.setAttribute('aria-controls', nav.id);
     button.setAttribute('aria-expanded', 'false');
+    topbar.classList.add('has-illustrated-nav');
 
     button.addEventListener('click', () => {
       const open = nav.classList.toggle('open');

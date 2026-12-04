@@ -522,3 +522,181 @@ body main > .hero[data-research-theme] .platform-visual-copy > .eyebrow {
     aspect-ratio: 16 / 9;
   }
 }
+
+/* Illustrated navigation keeps labels visible over compact artwork crops. */
+body .has-illustrated-nav {
+  gap: 1rem;
+  padding-block: .65rem;
+  background: #0b182a;
+  border-color: #334a65;
+}
+
+body .has-illustrated-nav .brand {
+  flex: 0 1 15rem;
+  color: #f7fbff;
+  white-space: normal;
+}
+
+.has-illustrated-nav nav :is(.top-level-link, .nav-dropbtn) {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  justify-content: center;
+  gap: .25rem;
+  min-height: 2.8rem;
+  padding: .55rem .72rem;
+  overflow: hidden;
+  border: 1px solid #49617c;
+  border-radius: .5rem;
+  background: #13263e;
+  color: #f5faff !important;
+  white-space: nowrap;
+}
+
+.has-illustrated-nav nav :is(.top-level-link, .nav-dropbtn)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, #071323ed, #0c192ba6);
+}
+
+.has-illustrated-nav nav :is(.top-level-link, .nav-dropbtn) > .nav-art {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.has-illustrated-nav nav .nav-dropbtn::after {
+  color: #d0ebfb;
+}
+
+.has-illustrated-nav nav :is(.top-level-link, .nav-dropbtn):is(:hover, :focus-visible, [aria-current="page"]),
+.has-illustrated-nav .contains-current > .nav-dropbtn,
+.has-illustrated-nav details[open] > .nav-dropbtn {
+  border-color: #96def7;
+  background: #183650;
+  color: #fff !important;
+  text-decoration: none;
+  box-shadow: inset 0 -2px #96def7;
+}
+
+.has-illustrated-nav .nav-dropdown .nav-dropdown-menu {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(42rem, calc(100vw - 2rem));
+  gap: .45rem;
+  padding: .65rem;
+  color: #12243c;
+  background: #f7faff;
+  border-color: #b8cee1;
+  box-shadow: 0 18px 50px #030b1d55;
+}
+
+.has-illustrated-nav .research-menu .nav-dropdown-menu {
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.has-illustrated-nav .nav-dropdown-menu::before {
+  display: none;
+}
+
+.has-illustrated-nav .nav-dropdown-item {
+  grid-template-columns: 5rem minmax(0, 1fr);
+  align-items: center;
+  gap: .65rem;
+  padding: .35rem;
+}
+
+.nav-dropdown-item > .nav-art {
+  width: 100%;
+  height: 100%;
+  min-height: 3.5rem;
+  max-height: 5rem;
+  object-fit: cover;
+  border-radius: .35rem;
+}
+
+.nav-card-copy :is(span, strong, small) {
+  display: block;
+  line-height: 1.3;
+}
+
+.nav-card-copy span {
+  color: #245887;
+  font-size: .69rem;
+  font-weight: 750;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.nav-card-copy strong {
+  margin-block: .15rem;
+  color: #11243e;
+  font-size: .92rem;
+}
+
+.nav-card-copy small {
+  color: #465a71;
+  font-size: .78rem;
+}
+
+.research-iv .rv-header {
+  position: relative;
+  z-index: 1;
+}
+
+.research-iv .rv-header nav a,
+.research-iv #processor-modes button {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.research-iv .rv-header nav img,
+.research-iv #processor-modes img {
+  object-fit: cover;
+  border-radius: .25rem;
+}
+
+.research-iv #processor-modes img {
+  width: 3rem;
+  height: 2rem;
+}
+
+@media (max-width: 1010px) {
+  body .has-illustrated-nav { flex-wrap: wrap; }
+  .has-illustrated-nav .nav-toggle { display: inline-flex; }
+  .has-illustrated-nav nav {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  .has-illustrated-nav nav.open {
+    display: flex;
+    max-height: 73dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .has-illustrated-nav nav :is(.top-level-link, .nav-dropbtn) { justify-content: flex-start; width: 100%; }
+  .has-illustrated-nav .nav-dropdown .nav-dropdown-menu {
+    position: static;
+    width: 100%;
+    margin: .35rem 0 .75rem;
+    max-height: none;
+    transform: none;
+  }
+  .has-illustrated-nav nav :is(.top-level-link, .nav-dropbtn) > .nav-art { object-position: center 46%; }
+}
+
+@media (max-width: 550px) {
+  body .has-illustrated-nav .brand { flex-basis: 15rem; }
+  .has-illustrated-nav .nav-dropdown .nav-dropdown-menu { grid-template-columns: 1fr; }
+  .research-iv .rv-header nav a { flex-direction: column; gap: .18rem; font-size: .75rem; }
+  .research-iv .rv-header nav img { width: 45px; height: 25px; }
+}
