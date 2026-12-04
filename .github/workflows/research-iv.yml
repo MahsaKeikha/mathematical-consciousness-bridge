@@ -1,0 +1,18 @@
+name: Research IV verification
+on: [push, pull_request]
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s research_iv -v
+      - run: python research_iv/benchmark.py
+      - run: |
+          python - <<'PY'
+          from pathlib import Path
+          for p in Path("docs").glob("research_iv*.md"):
+              assert not any(chr(c) in p.read_text(encoding="utf-8") for c in (0x2013,0x2014)), str(p)
+          PY
