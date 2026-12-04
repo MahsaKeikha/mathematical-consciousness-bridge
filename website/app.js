@@ -542,7 +542,7 @@
 
     if (!document.querySelector('script[data-scientific-orientation]')) {
       const script = document.createElement('script');
-      script.src = 'research-orientation.js?v=20260919-r3-hero-contrast-v2';
+      script.src = 'research-orientation.js?v=20261204-illustrated-endings';
       script.dataset.scientificOrientation = 'script';
       document.head.append(script);
     }

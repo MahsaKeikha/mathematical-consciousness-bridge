@@ -239,7 +239,7 @@
 
   function loadAtlasArchitectureRefresh() {
     if (currentFile() !== 'visual-atlas.html') return;
-    loadScriptOnce('atlas-architecture-refresh.js', 'data-atlas-architecture-refresh');
+    loadScriptOnce('atlas-architecture-refresh.js?v=20261204-illustrated-endings', 'data-atlas-architecture-refresh');
   }
 
   function loadResearchIIIAtlasRefresh() {
