@@ -323,21 +323,31 @@
     const previous = PAGES[index - 1];
     const next = PAGES[index + 1];
 
+    const card = (href, image, kicker, label) => `
+      <a class="trail-card" href="${href}">
+        <img src="assets/research-art/${image}.webp" alt="" width="830" height="465" loading="lazy" decoding="async">
+        <div class="trail-card-copy"><span>${kicker}</span><strong>${label}</strong></div>
+      </a>`;
     const previousHtml = previous
-      ? `<a class="trail-card previous" href="${previous.file}"><span>Previous</span><strong>${previous.label}</strong><small>Move back in the guided reading path</small></a>`
-      : `<a class="trail-card previous" href="${OBSERVER_REPO}"><span>Research I</span><strong>Observer Mathematics</strong><small>See the physical-subsystem foundation</small></a>`;
+      ? card(previous.file, previous.file.replace(/\.html$/, ''), 'Previous', previous.label)
+      : card(OBSERVER_REPO, 'observer-research', 'Research I', 'Observer Mathematics');
     const nextHtml = next
-      ? `<a class="trail-card next" href="${next.file}"><span>Next</span><strong>${next.label}</strong><small>Continue through the guided research path</small></a>`
-      : `<a class="trail-card next" href="${MEASUREMENT_REPO}"><span>Research III</span><strong>Measurement Science Repository</strong><small>Continue into the experimental measurement program</small></a>`;
+      ? card(next.file, next.file.replace(/\.html$/, ''), 'Next', next.label)
+      : card(MEASUREMENT_REPO, 'measurement-science', 'Research III', 'Measurement Science Repository');
 
+    const includesLineage = [file, previous?.file, next?.file].includes('research-lineage.html');
+    const featured = includesLineage
+      ? card('visual-atlas.html', 'visual-atlas', 'Visual atlas', 'Browse research figures')
+      : card('research-lineage.html', 'scientific-handoff', 'Research lineage', 'How the four programs connect');
+
+    trail.classList.add('reader-trail-illustrated');
     trail.innerHTML = `
       <div class="reader-trail-head">
-        <p class="eyebrow">Continue reading</p>
-        <h2>Follow the research without losing your place</h2>
+        <h2>Continue exploring</h2>
       </div>
       <div class="reader-trail-grid">
         ${previousHtml}
-        <a class="trail-card map" href="research-lineage.html"><span>Lineage</span><strong>Research I → II → III → IV</strong><small>See the full handoff from observer physics to bridge tests to measurement science</small></a>
+        ${featured}
         ${nextHtml}
       </div>`;
     main.append(trail);
