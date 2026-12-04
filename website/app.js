@@ -11,6 +11,9 @@
     { file: 'physics-mathematics.html', label: 'Physics & Math' },
     { file: 'visual-atlas.html', label: 'Visual Atlas' },
     { file: 'sources.html', label: 'Sources' },
+    { file: 'laboratory.html', label: 'Laboratory' },
+    { file: 'neural-interfaces.html', label: 'Neural interfaces' },
+    { file: 'publications.html', label: 'Publications' },
   ];
 
   const NAV_GROUPS = [
@@ -60,6 +63,18 @@
       label: 'Explore',
       className: 'explore-menu',
       items: [
+        {
+          file: 'plain-language.html',
+          kicker: 'Orientation',
+          label: 'Plain language',
+          description: 'An accessible introduction to the research questions.',
+        },
+        {
+          file: 'neural-interfaces.html',
+          kicker: 'Research agenda',
+          label: 'Neuroscience and neural interfaces',
+          description: 'Recording, decoding, perturbation, and a proposed comparison of self-models.',
+        },
         {
           file: 'visual-atlas.html',
           kicker: 'Figures',
@@ -152,9 +167,11 @@
     nav.replaceChildren();
     const file = currentFile();
     nav.append(createSimpleNavLink('index.html', 'Overview', file));
-    nav.append(createSimpleNavLink('plain-language.html', 'Plain Language', file));
     nav.append(createSimpleNavLink('start-here.html', 'Start Here', file));
-    NAV_GROUPS.forEach((group) => nav.append(createDropdown(group, file)));
+    nav.append(createDropdown(NAV_GROUPS[0], file));
+    nav.append(createSimpleNavLink('laboratory.html', 'Laboratory', file));
+    nav.append(createSimpleNavLink('publications.html', 'Publications', file));
+    nav.append(createDropdown(NAV_GROUPS[1], file));
 
     const repo = document.createElement('a');
     repo.href = REPO;
@@ -414,6 +431,15 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     ensureNavigation();
+    const main = document.querySelector('main');
+    if (main && !document.querySelector('.rv-skip')) {
+      main.id ||= 'main';
+      const skip = document.createElement('a');
+      skip.className = 'platform-skip';
+      skip.href = '#' + main.id;
+      skip.textContent = 'Skip to main content';
+      document.body.prepend(skip);
+    }
     loadScientificOrientation();
     addBreadcrumbs();
     addLineageCallout();

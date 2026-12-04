@@ -1,0 +1,9 @@
+.front{max-width:1120px;margin:auto;padding:32px 20px}
+.front article{border-top:1px solid #b7c2d0;padding:28px 0}
+.front h1{font-size:clamp(2.4rem,5vw,4.5rem);letter-spacing:-.04em}
+.front p{max-width:85ch}
+.eq{background:#f0f4f8;padding:20px;font-family:serif;font-size:1.25rem;overflow-wrap:anywhere}
+.index{display:flex;flex-wrap:wrap;gap:20px}
+.front table{width:100%;border-collapse:collapse}
+.front td,.front th{padding:12px;text-align:left;border-bottom:1px solid #cbd5e1}
+.scroll{overflow:auto}

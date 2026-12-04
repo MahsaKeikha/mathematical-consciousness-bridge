@@ -879,7 +879,9 @@
     spine.append(shell);
 
     const hero = main.querySelector('.hero');
-    if (hero) main.insertBefore(spine, hero);
+    if (hero && (hero.matches('.platform-home') || document.body.classList.contains('platform-page'))) {
+      hero.after(spine);
+    } else if (hero) main.insertBefore(spine, hero);
     else main.insertBefore(spine, main.firstChild);
   }
 
