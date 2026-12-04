@@ -25,10 +25,24 @@
   </header>
   <main id="top">
     <section class="hero compact-hero">
-      <p class="eyebrow">Research III and IV · Research agenda</p>
-      <h1>Neuroscience and neural interfaces</h1>
-      <p class="lede">A research agenda for comparing biological recordings, decoder behavior, and artificial sensorimotor models under explicit measurement assumptions.</p>
-      
+      <div class="platform-visual-intro">
+        <div class="platform-visual-copy">
+          <p class="eyebrow">Research III and IV · Research agenda</p>
+          <h1>Neuroscience and neural interfaces</h1>
+          <p class="lede">A research agenda for comparing biological recordings, decoder behavior, and artificial sensorimotor models under explicit measurement assumptions.</p>
+        </div>
+        <figure class="platform-art" data-research-art>
+          <a class="platform-art-open" href="assets/research-art/neural-interfaces.webp" aria-label="Enlarge artwork: Neural recording and decoding">
+            <img data-static-image src="assets/research-art/neural-interfaces.webp" width="881" height="437" alt="Gold signal paths connect a layered cortical volume to an electrode array." decoding="async" />
+            <span class="platform-art-enlarge" aria-hidden="true">Enlarge artwork</span>
+          </a>
+          <figcaption>
+            <span class="platform-art-caption">Neural recording and decoding</span>
+            <span class="platform-art-credit">Concept illustration</span>
+            <a class="platform-art-related" href="#neural-comparison">Read the proposed comparison</a>
+          </figcaption>
+        </figure>
+      </div>
     </section>
 
     <section>
@@ -39,7 +53,7 @@
         <article><p class="eyebrow">Original research direction</p><h3>Artificial self-models</h3><p>For an embodied agent, test whether an internal model predicts the effects of its own actions and adapts when its body or sensors change. Evaluate predictions and interventions against independently logged outcomes.</p><a href="research-iv.html">Research IV architecture and experiments</a></article>
       </div>
     </section>
-    <section>
+    <section id="neural-comparison">
       <div class="section-head"><h2>A falsifiable comparison</h2><p><strong>Proposed hypothesis.</strong> An intervention-trained model yields lower held-out prediction error under prespecified sensor and actuator shifts than a model trained on passive association alone.</p></div>
       <ol class="platform-protocol">
         <li><strong>Specify the target.</strong> Predict an independently recorded outcome over a fixed horizon. Define the error metric and the smallest meaningful improvement before evaluation.</li>

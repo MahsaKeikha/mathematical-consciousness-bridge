@@ -274,3 +274,208 @@ body main .platform-model .model-chart td:last-child {
   html { scroll-behavior: auto; }
   .platform-home .research-program-card { transition: none; }
 }
+
+/* Editorial artwork shares the research intro without displacing its evidence. */
+.platform-visual-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+body main > .hero:has(.platform-visual-intro):not(.platform-home) h1 {
+  font-size: clamp(2.3rem, 4vw, 4.2rem) !important;
+  text-wrap: pretty;
+}
+
+body main > .platform-home:has(.platform-visual-intro) h1 {
+  font-size: clamp(2.75rem, 5.7vw, 6.1rem) !important;
+}
+
+body main > .hero[data-research-theme] .platform-visual-copy > .eyebrow {
+  color: var(--hero-accent) !important;
+}
+
+.platform-art {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #536b85;
+  border-radius: .75rem;
+  background: #0b182a;
+  color: #eef6ff;
+  box-shadow: 0 14px 32px #08172832;
+}
+
+.platform-art-standalone {
+  margin-block: 1.3rem 2rem;
+}
+
+.research-iv main > .platform-art-standalone {
+  width: min(960px, calc(100% - 36px));
+  margin: clamp(1.5rem, 4vw, 3.5rem) auto;
+}
+
+.platform-art-open {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  cursor: zoom-in;
+  background: #0c1a2c;
+}
+
+.platform-art-open img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+
+.platform-art-standalone .platform-art-open img {
+  aspect-ratio: 2.25;
+}
+
+.platform-art-open:hover img {
+  transform: scale(1.035);
+}
+
+.platform-art-open:focus-visible {
+  outline: 3px solid #9ae8f6;
+  outline-offset: -4px;
+  z-index: 1;
+}
+
+.platform-art-enlarge {
+  position: absolute;
+  bottom: .7rem;
+  right: .7rem;
+  padding: .45rem .7rem;
+  border: 1px solid #68829c;
+  border-radius: .35rem;
+  background: #071426ed;
+  color: #f0f8ff;
+  font-size: .85rem;
+  line-height: 1.35;
+}
+
+.platform-art figcaption,
+.platform-art-dialog-caption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .3rem .75rem;
+  align-items: baseline;
+  margin: 0;
+  padding: .8rem 1rem;
+  color: #eef6ff;
+  line-height: 1.42;
+}
+
+.platform-art-caption,
+.platform-art-dialog-title {
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.platform-art-credit {
+  color: #b6c9dc;
+  font-size: .78rem;
+}
+
+.platform-art .platform-art-related,
+.platform-art-dialog-caption a {
+  grid-column: 1 / -1;
+  color: #a9e8f1;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  font-size: .88rem;
+}
+
+.platform-art-dialog {
+  width: min(52rem, calc(100% - 1.5rem));
+  max-height: calc(100% - 1.5rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid #6685a3;
+  border-radius: .75rem;
+  background: #0b182a;
+  color: #eef6ff;
+  box-shadow: 0 20px 80px #0009;
+}
+
+.platform-art-dialog::backdrop {
+  background: #040b17e8;
+}
+
+.platform-art-dialog img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 70dvh;
+  object-fit: contain;
+  background: #040b17;
+}
+
+.platform-art-dialog-controls {
+  display: flex;
+  justify-content: flex-end;
+  padding: .55rem .75rem;
+}
+
+.platform-art-dialog-controls button {
+  padding: .35rem .7rem;
+  border: 1px solid #6685a3;
+  border-radius: .35rem;
+  background: #122b47;
+  color: #f0f8ff;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 790px) {
+  .platform-visual-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .platform-art-enlarge {
+    font-size: .82rem;
+  }
+
+  .platform-art-caption,
+  .platform-art-dialog-title {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .platform-art-open img {
+    transition: none;
+  }
+}
+
+.platform-home .research-program-card:has(.program-art-preview) {
+  overflow: hidden;
+}
+
+.program-art-preview {
+  display: block;
+  height: clamp(5rem, 8vw, 8rem);
+  margin: -21px -21px 1rem;
+  overflow: hidden;
+  border-bottom: 1px solid #52667f;
+}
+
+.program-art-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .9;
+}
+
+.research-program-card:hover .program-art-preview img,
+.research-program-card:focus-visible .program-art-preview img {
+  opacity: 1;
+}

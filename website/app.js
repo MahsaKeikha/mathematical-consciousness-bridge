@@ -404,6 +404,54 @@
     update();
   }
 
+  function enableResearchArtwork() {
+    const artwork = document.querySelector('[data-research-art]');
+    if (!artwork || typeof HTMLDialogElement === 'undefined') return;
+
+    const trigger = artwork.querySelector('.platform-art-open');
+    const source = trigger.querySelector('img');
+    const dialog = document.createElement('dialog');
+    if (typeof dialog.showModal !== 'function') return;
+    dialog.className = 'platform-art-dialog';
+    dialog.setAttribute('aria-labelledby', 'platform-art-dialog-title');
+    dialog.innerHTML = `
+      <div class="platform-art-dialog-controls"><button type="button">Close</button></div>
+      <img alt="">
+      <div class="platform-art-dialog-caption">
+        <strong class="platform-art-dialog-title" id="platform-art-dialog-title"></strong>
+        <span class="platform-art-credit">Concept illustration</span>
+        <a></a>
+      </div>`;
+
+    const image = dialog.querySelector('img');
+    const title = dialog.querySelector('.platform-art-dialog-title');
+    const related = dialog.querySelector('a');
+    const originalLink = artwork.querySelector('.platform-art-related');
+    image.alt = source.alt;
+    title.textContent = artwork.querySelector('.platform-art-caption').textContent;
+    related.href = originalLink.href;
+    related.textContent = originalLink.textContent;
+
+    document.body.append(dialog);
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      image.src = source.currentSrc || source.src;
+      dialog.showModal();
+    });
+    dialog.querySelector('button').addEventListener('click', () => dialog.close());
+    related.addEventListener('click', (event) => {
+      if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) dialog.close();
+    });
+    dialog.addEventListener('click', (event) => {
+      if (event.target !== dialog) return;
+      const bounds = dialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+    });
+  }
+
   function markExternalLinks() {
     document.querySelectorAll('a[href^="http"]').forEach((link) => {
       if (!link.href.startsWith(window.location.origin)) {
@@ -448,6 +496,7 @@
     activateCards();
     addReaderTrail();
     addBackToTop();
+    enableResearchArtwork();
     markExternalLinks();
   });
 })();
