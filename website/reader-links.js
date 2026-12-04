@@ -237,7 +237,7 @@
 
   function makeStandaloneFiguresOpenable() {
     document.querySelectorAll('main img').forEach((image) => {
-      if (image.closest('a')) return;
+      if (image.closest('a, summary, [data-static-image]')) return;
       const src = image.getAttribute('src');
       if (!src) return;
       const card = image.closest('.interactive-card');
