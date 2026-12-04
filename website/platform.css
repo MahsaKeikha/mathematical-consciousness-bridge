@@ -700,3 +700,132 @@ body .has-illustrated-nav .brand {
   .research-iv .rv-header nav a { flex-direction: column; gap: .18rem; font-size: .75rem; }
   .research-iv .rv-header nav img { width: 45px; height: 25px; }
 }
+
+/* A wide editorial illustration gives later sections a distinct transition. */
+main .lower-research-art {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  width: min(calc(100% - 2rem), 68rem);
+  margin: clamp(2rem, 5vw, 4.75rem) auto;
+  background: linear-gradient(145deg, #142942, #081527);
+  border-color: #3b5b7b;
+}
+
+main .lower-research-art .platform-art-open {
+  display: grid;
+  align-items: stretch;
+}
+
+main .lower-research-art img {
+  height: 100%;
+  min-height: 15rem;
+  aspect-ratio: 2 / 1;
+}
+
+main .lower-research-art figcaption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: .8rem;
+  padding: clamp(1rem, 3vw, 2.2rem);
+}
+
+main .lower-research-art .platform-art-caption {
+  font: 500 clamp(1.2rem, 2.2vw, 2.1rem)/1.13 var(--font-display);
+  text-wrap: balance;
+}
+
+main .lower-research-art .platform-art-credit {
+  order: -1;
+  color: #aed0e9;
+  font-size: .8rem;
+}
+
+body main > .reader-trail.reader-trail-illustrated {
+  width: min(100%, var(--max));
+  max-width: var(--max);
+  margin: clamp(2rem, 5vw, 4.5rem) auto 0;
+  padding: clamp(1.4rem, 4vw, 3.5rem) var(--platform-gutter);
+  border-top: 1px solid #4b6380;
+  background: radial-gradient(ellipse at 90% 0%, #263c56, #0b192c 60%);
+  color: #f3f9ff;
+}
+
+body main .reader-trail-illustrated .reader-trail-head h2 {
+  color: #f3f9ff !important;
+  margin: 0 0 1.3rem;
+}
+
+main .reader-trail-illustrated .reader-trail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .9rem;
+}
+
+main .reader-trail-illustrated .trail-card {
+  display: block;
+  overflow: hidden;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid #5c7592;
+  border-radius: .55rem;
+  background: #10233a;
+  color: #f3f9ff !important;
+  text-decoration: none;
+}
+
+main .reader-trail-illustrated .trail-card:is(:hover, :focus-visible) {
+  border-color: #9adfff !important;
+  background: #1c3550;
+}
+
+.reader-trail-illustrated .trail-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.9;
+  object-fit: cover;
+}
+
+.reader-trail-illustrated .trail-card-copy {
+  display: grid;
+  gap: .3rem;
+  min-height: 5.3rem;
+  padding: .85rem 1rem;
+}
+
+main .reader-trail-illustrated .trail-card strong {
+  color: #f3f9ff !important;
+  font-size: 1.05rem !important;
+  line-height: 1.25;
+}
+
+main .reader-trail-illustrated .trail-card span {
+  color: #adcee7 !important;
+  font-size: .78rem !important;
+}
+
+@media (max-width: 670px) {
+  main .lower-research-art,
+  main .reader-trail-illustrated .reader-trail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  main .lower-research-art img {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  main .reader-trail-illustrated .trail-card {
+    display: grid;
+    grid-template-columns: minmax(90px, .75fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  main .reader-trail-illustrated .trail-card img {
+    height: 100%;
+    min-height: 5.3rem;
+  }
+}
