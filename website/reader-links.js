@@ -514,13 +514,13 @@
       }
       .research-spine-list {
         display: grid;
-        grid-template-columns: repeat(7, minmax(132px, 1fr));
+        grid-template-columns: repeat(8, minmax(124px, 1fr));
         gap: 7px;
         min-width: 980px;
       }
       .research-spine-step {
         display: grid;
-        grid-template-columns: 30px 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 9px;
         align-items: center;
         min-width: 0;
@@ -541,17 +541,12 @@
         background: #e8eefc;
         box-shadow: inset 0 0 0 1px #9fb0da;
       }
-      .research-spine-index {
-        display: grid;
-        place-items: center;
-        width: 30px;
-        height: 30px;
-        border-radius: 10px;
-        background: #172554;
-        color: white;
-        font-size: 0.72rem;
-        font-weight: 800;
-        letter-spacing: 0.02em;
+      .research-spine-image {
+        display: block;
+        width: 100%;
+        aspect-ratio: 2 / 1;
+        object-fit: cover;
+        border-radius: 5px;
       }
       .research-spine-step strong,
       .research-spine-step small {
@@ -869,7 +864,7 @@
       link.className = 'research-spine-step';
       link.href = step.file;
       if (step.file === file) link.setAttribute('aria-current', 'page');
-      link.innerHTML = `<span class="research-spine-index">${step.short}</span><span><strong>${step.label}</strong><small>${step.note}</small></span>`;
+      link.innerHTML = `<img class="research-spine-image" src="assets/nav/${step.file.replace(/\.html$/, '')}.webp" width="240" height="136" alt="" loading="lazy" /><span><strong>${step.label}</strong><small>${step.note}</small></span>`;
       list.append(link);
     });
 
