@@ -405,11 +405,8 @@
   }
 
   function enableResearchArtwork() {
-    const artwork = document.querySelector('[data-research-art]');
-    if (!artwork || typeof HTMLDialogElement === 'undefined') return;
-
-    const trigger = artwork.querySelector('.platform-art-open');
-    const source = trigger.querySelector('img');
+    const artwork = document.querySelectorAll('[data-research-art]');
+    if (!artwork.length || typeof HTMLDialogElement === 'undefined') return;
     const dialog = document.createElement('dialog');
     if (typeof dialog.showModal !== 'function') return;
     dialog.className = 'platform-art-dialog';
@@ -426,19 +423,24 @@
     const image = dialog.querySelector('img');
     const title = dialog.querySelector('.platform-art-dialog-title');
     const related = dialog.querySelector('a');
-    const originalLink = artwork.querySelector('.platform-art-related');
-    image.alt = source.alt;
-    title.textContent = artwork.querySelector('.platform-art-caption').textContent;
-    related.href = originalLink.href;
-    related.textContent = originalLink.textContent;
-
     document.body.append(dialog);
-    trigger.setAttribute('aria-haspopup', 'dialog');
-    trigger.addEventListener('click', (event) => {
-      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      image.src = source.currentSrc || source.src;
-      dialog.showModal();
+
+    artwork.forEach((figure) => {
+      const trigger = figure.querySelector('.platform-art-open');
+      const source = trigger.querySelector('img');
+      const originalLink = figure.querySelector('.platform-art-related');
+      const caption = figure.querySelector('.platform-art-caption');
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.addEventListener('click', (event) => {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        image.alt = source.alt;
+        image.src = source.currentSrc || source.src;
+        title.textContent = caption.textContent;
+        related.href = originalLink.href;
+        related.textContent = originalLink.textContent;
+        dialog.showModal();
+      });
     });
     dialog.querySelector('button').addEventListener('click', () => dialog.close());
     related.addEventListener('click', (event) => {

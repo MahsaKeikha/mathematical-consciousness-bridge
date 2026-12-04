@@ -54,7 +54,20 @@
       </div>
     </section>
     <section id="neural-comparison">
-      <div class="section-head"><h2>A falsifiable comparison</h2><p><strong>Proposed hypothesis.</strong> An intervention-trained model yields lower held-out prediction error under prespecified sensor and actuator shifts than a model trained on passive association alone.</p></div>
+      <div class="platform-context-intro">
+        <div class="section-head"><h2>A falsifiable comparison</h2><p><strong>Proposed hypothesis.</strong> An intervention-trained model yields lower held-out prediction error under prespecified sensor and actuator shifts than a model trained on passive association alone.</p></div>
+        <figure class="platform-art platform-context-art" data-research-art>
+        <a class="platform-art-open" href="assets/research-art/cortical-probe.webp" aria-label="Enlarge artwork: Cortical recording at the sensor interface">
+          <img data-static-image src="assets/research-art/cortical-probe.webp" width="830" height="464" alt="Fine gold electrode contacts descend into a layered cortical cross-section." loading="lazy" decoding="async" />
+          <span class="platform-art-enlarge" aria-hidden="true">Enlarge artwork</span>
+        </a>
+        <figcaption>
+          <span class="platform-art-caption">Cortical recording at the sensor interface</span>
+          <span class="platform-art-credit">Concept illustration</span>
+          <a class="platform-art-related" href="measurement-science.html">Read the measurement science program</a>
+        </figcaption>
+      </figure>
+      </div>
       <ol class="platform-protocol">
         <li><strong>Specify the target.</strong> Predict an independently recorded outcome over a fixed horizon. Define the error metric and the smallest meaningful improvement before evaluation.</li>
         <li><strong>Control the comparison.</strong> Match model capacity, training volume, and evaluation episodes. Include persistence and passive-association baselines. Split at the subject, device, or environment level as appropriate.</li>
