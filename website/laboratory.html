@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Explore how a physical descriptor can fail a sufficiency test, then examine how an embodied agent responds when its sensors and predictions become unreliable." />
+  <title>Interactive research laboratory · Mathematical Consciousness Bridge</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="app.js"></script>
+  <script defer src="laboratory.js?v=1"></script>
+  <link rel="stylesheet" href="platform.css?v=1" />
+</head>
+<body class="platform-page">
+  <header class="topbar">
+    <a class="brand" href="index.html">Mathematical Consciousness Bridge</a>
+    <button class="nav-toggle" aria-label="Toggle navigation">Menu</button>
+    <nav>
+      <a href="index.html">Overview</a>
+      <a href="research-map.html">Research</a>
+      <a href="laboratory.html">Laboratory</a>
+      <a href="neural-interfaces.html">Neural interfaces</a>
+      <a href="publications.html">Publications</a>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="hero compact-hero">
+      <p class="eyebrow">Mathematical models and simulations</p>
+      <h1>Interactive research laboratory</h1>
+      <p class="lede">Explore how a physical descriptor can fail a sufficiency test, then examine how an embodied agent responds when its sensors and predictions become unreliable.</p>
+      <div class="hero-actions"><a class="button primary" href="#sufficiency-model">Explore the sufficiency model</a><a class="button" href="#embodied-lab">Find the Physical AI simulator</a></div>
+    </section>
+
+    <section id="sufficiency-model">
+      <div class="section-head">
+        <p class="eyebrow">Research II · Illustrative model</p>
+        <h2>When does a descriptor lose target-relevant information?</h2>
+        <p>Two physical states share a descriptor <var>D</var> = <var>d</var>. Change the difference between their target rates and vary the accuracy of a separate readout. The chart shows exact population probabilities for this binary model.</p>
+      </div>
+      <div class="platform-model">
+        <fieldset class="model-controls">
+          <legend>Model parameters</legend>
+          <label for="model-gap">Target probability difference <output id="model-gap-value" for="model-gap">0.60</output></label>
+          <input id="model-gap" type="range" min="0" max="1" value="0.60" step="0.01" />
+          <label for="model-flip">Readout flip probability <output id="model-flip-value" for="model-flip">0.15</output></label>
+          <input id="model-flip" type="range" min="0" max="0.5" value="0.15" step="0.01" />
+          <button type="button" id="model-reset" class="button">Reset parameters</button>
+        </fieldset>
+        <div class="model-results">
+          <div class="model-gaps" aria-live="polite" aria-atomic="true">
+            <div><span>Target difference</span><strong id="model-true-gap">0.60</strong></div>
+            <div><span>Readout difference</span><strong id="model-observed-gap">0.42</strong></div>
+          </div>
+          <table class="model-chart">
+            <caption>Probability of a positive target or readout</caption>
+            <thead><tr><th scope="col">Physical state</th><th scope="col">Target</th><th scope="col">Readout</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">State −</th><td style="--probability:20%">20%</td><td style="--probability:29%">29%</td></tr>
+              <tr><th scope="row">State +</th><td style="--probability:80%">80%</td><td style="--probability:71%">71%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <details class="platform-method" open>
+        <summary>Derivation and interpretation</summary>
+        <p>Let the target <var>T</var> have conditional rates <var>p</var><sub>−</sub> = (1 − δ)/2 and <var>p</var><sub>+</sub> = (1 + δ)/2, with δ between 0 and 1. A symmetric channel independently flips the target with probability η between 0 and ½.</p>
+        <div class="equation">
+          <math display="block">
+            <mtable columnalign="left" rowspacing="0.6em">
+              <mtr><mtd><mrow>
+                <msub><mi>q</mi><mi>s</mi></msub><mo>=</mo>
+                <mi mathvariant="normal">Pr</mi><mo>(</mo><mi>Y</mi><mo>=</mo><mn>1</mn><mo>∣</mo><mi>S</mi><mo>=</mo><mi>s</mi><mo>)</mo>
+              </mrow></mtd></mtr>
+              <mtr><mtd><mrow>
+                <mphantom><msub><mi>q</mi><mi>s</mi></msub></mphantom><mo>=</mo>
+                <mo>(</mo><mn>1</mn><mo>−</mo><mi>η</mi><mo>)</mo><msub><mi>p</mi><mi>s</mi></msub>
+                <mo>+</mo><mi>η</mi><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>s</mi></msub><mo>)</mo>
+                <mo>=</mo><mi>η</mi><mo>+</mo><mo>(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>η</mi><mo>)</mo><msub><mi>p</mi><mi>s</mi></msub>
+              </mrow></mtd></mtr>
+              <mtr><mtd><mrow>
+                <msub><mi>q</mi><mo>+</mo></msub><mo>−</mo><msub><mi>q</mi><mo>−</mo></msub>
+                <mo>=</mo><mo>(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>η</mi><mo>)</mo><mi>δ</mi>
+              </mrow></mtd></mtr>
+            </mtable>
+          </math>
+        </div>
+        <p>With δ &gt; 0, the target distribution differs within the descriptor class. At η = ½, both observed rates are ½ for every target gap, so this readout cannot distinguish within-class alternatives. Finite-sample detection additionally depends on uncertainty, sample size, and how the readout channel was validated.</p>
+        <p><a href="research-ii-paper.html">Read the sufficiency evidence guide</a> · <a href="research-ii-c-paper.html">Read the sequential evidence guide</a></p>
+      </details>
+    </section>
+    <section id="embodied-lab">
+      <div class="section-head">
+        <p class="eyebrow">Research IV · Embodied intelligence</p>
+        <h2>Test an agent’s self-model under changing conditions</h2>
+        <p>Research IV’s simulator lets you inspect causal self-modeling, sensorimotor prediction, uncertainty reporting, and safety intervention. These outputs characterize specified engineering behaviors. Evidence for experience requires an independently defined target and discriminating observations.</p>
+      </div>
+      <div class="hero-actions"><a class="button primary" href="research-iv.html#experiments">Open the Physical AI laboratory</a><a class="button" href="neural-interfaces.html">Explore neural-interface methods</a></div>
+    </section>
+  </main>
+</body>
+</html>

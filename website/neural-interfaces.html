@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="A research agenda for comparing biological recordings, decoder behavior, and artificial sensorimotor models under explicit measurement assumptions." />
+  <title>Neuroscience and neural interfaces · Mathematical Consciousness Bridge</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="app.js"></script>
+  
+  
+  <link rel="stylesheet" href="platform.css?v=1" />
+</head>
+<body class="platform-page">
+  <header class="topbar">
+    <a class="brand" href="index.html">Mathematical Consciousness Bridge</a>
+    <button class="nav-toggle" aria-label="Toggle navigation">Menu</button>
+    <nav>
+      <a href="index.html">Overview</a>
+      <a href="research-map.html">Research</a>
+      <a href="laboratory.html">Laboratory</a>
+      <a href="neural-interfaces.html">Neural interfaces</a>
+      <a href="publications.html">Publications</a>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="hero compact-hero">
+      <p class="eyebrow">Research III and IV · Research agenda</p>
+      <h1>Neuroscience and neural interfaces</h1>
+      <p class="lede">A research agenda for comparing biological recordings, decoder behavior, and artificial sensorimotor models under explicit measurement assumptions.</p>
+      
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Three levels of explanation</h2><p>A neural interface records or perturbs a biological system. A decoder maps signals to a defined target. An embodied agent uses predictions and feedback to act. Each level calls for its own validation.</p></div>
+      <div class="platform-cards">
+        <article><p class="eyebrow">Established methods</p><h3>Recording and decoding</h3><p>EEG samples electrical potential differences at the scalp. Implanted arrays can sample local neural activity. Signal provenance, reference choice, artifacts, and distribution shift affect what a decoder can infer.</p><a href="https://doi.org/10.1016/S1388-2457(02)00057-3">Wolpaw et al., <i>Clinical Neurophysiology</i> (2002)</a></article>
+        <article><p class="eyebrow">Peer-reviewed evidence</p><h3>Perturbation and response</h3><p>Perturbational approaches quantify properties of evoked brain responses. Their operating characteristics depend on population, acquisition, response processing, and the reference used to evaluate the measure.</p><a href="https://doi.org/10.1126/scitranslmed.3006294">Casali et al., <i>Science Translational Medicine</i> (2013)</a></article>
+        <article><p class="eyebrow">Original research direction</p><h3>Artificial self-models</h3><p>For an embodied agent, test whether an internal model predicts the effects of its own actions and adapts when its body or sensors change. Evaluate predictions and interventions against independently logged outcomes.</p><a href="research-iv.html">Research IV architecture and experiments</a></article>
+      </div>
+    </section>
+    <section>
+      <div class="section-head"><h2>A falsifiable comparison</h2><p><strong>Proposed hypothesis.</strong> An intervention-trained model yields lower held-out prediction error under prespecified sensor and actuator shifts than a model trained on passive association alone.</p></div>
+      <ol class="platform-protocol">
+        <li><strong>Specify the target.</strong> Predict an independently recorded outcome over a fixed horizon. Define the error metric and the smallest meaningful improvement before evaluation.</li>
+        <li><strong>Control the comparison.</strong> Match model capacity, training volume, and evaluation episodes. Include persistence and passive-association baselines. Split at the subject, device, or environment level as appropriate.</li>
+        <li><strong>Stress-test the readout.</strong> Prespecify shifts, missingness, and artifact handling. Report uncertainty at the independent sampling unit, calibration, and performance by held-out domain.</li>
+        <li><strong>Apply the decision rule.</strong> If the upper confidence bound on improvement falls below the prespecified threshold, the hypothesized improvement is ruled out at the chosen confidence level under the study assumptions. An interval spanning the threshold leaves the test inconclusive.</li>
+      </ol>
+      <p>Task performance and causal predictability support claims about the specified task and mechanism. An experiential interpretation remains a separate research question.</p>
+      <div class="hero-actions"><a class="button primary" href="measurement-science.html">Read the measurement program</a><a class="button" href="laboratory.html">Explore the laboratory</a></div>
+    </section>
+  </main>
+</body>
+</html>

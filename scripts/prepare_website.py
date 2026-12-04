@@ -57,7 +57,7 @@ FULL_SITE_SURFACES = (
     "research-lineage.html",
 )
 
-ASSET_VERSION = "20261204-research-iv-v4"
+ASSET_VERSION = "20261204-research-platform"
 SCRIPT_TAG = f'<script defer src="app.js?v={ASSET_VERSION}"></script>'
 READER_LINKS_SCRIPT_TAG = f'<script defer src="reader-links.js?v={ASSET_VERSION}"></script>'
 FOOTER_SCRIPT_TAG = '<script defer src="footer.js"></script>'
@@ -76,6 +76,11 @@ CONTRAST_STYLE_TAG = (
 )
 READER_EXPERIENCE_STYLE_TAG = (
     f'<link rel="stylesheet" href="reader-experience-v2.css?v={ASSET_VERSION}" />'
+)
+
+PLATFORM_STYLE_TAG = f'<link rel="stylesheet" href="platform.css?v={ASSET_VERSION}" />'
+PLATFORM_STYLE_PATTERN = re.compile(
+    r'<link\s+rel="stylesheet"\s+href="platform\.css(?:\?v=[^"]+)?"\s*/?>'
 )
 
 APP_SCRIPT_PATTERN = re.compile(
@@ -108,6 +113,8 @@ FALLBACK_NAV = (
     '<a href="research-map.html">Research</a>'
     '<a href="measurement-science.html">Research III</a>'
     '<a href="research-iv.html">Research IV: Robotics &amp; Physical AI</a>'
+    '<a href="laboratory.html">Laboratory</a>'
+    '<a href="publications.html">Publications</a>'
     '<a href="visual-atlas.html">Explore</a>'
     '<a href="https://github.com/MahsaKeikha/mathematical-consciousness-bridge">GitHub</a>'
 )
@@ -335,7 +342,13 @@ def prepare_website(source: Path, output: Path) -> None:
         text = _normalize_topbar_fallback(text)
         text = _localize_figure_sources(text)
 
+        # Apply the platform theme after the earlier publication styles.
+        text, platform_links = PLATFORM_STYLE_PATTERN.subn("", text)
         additions = [tag for tag in required_tags if tag not in text]
+        if platform_links or full_site:
+            if not (output / "platform.css").is_file():
+                raise RuntimeError("website build is missing platform.css")
+            additions.append(PLATFORM_STYLE_TAG)
         if additions:
             text = text.replace("</head>", "".join(additions) + "</head>", 1)
         path.write_text(text, encoding="utf-8")
