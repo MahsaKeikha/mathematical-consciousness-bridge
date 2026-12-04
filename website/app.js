@@ -43,6 +43,12 @@
           description: 'Multimodal inference, causal tests, phenomenal structure, calibration, and explicit uncertainty.',
         },
         {
+          file: 'research-iv.html',
+          kicker: 'Research IV',
+          label: 'Consciousness Robotics & Physical AI',
+          description: 'Embodied intelligence, causal self-modeling, metacognition and independent safety assurance.',
+        },
+        {
           file: 'physics-mathematics.html',
           kicker: 'Foundations',
           label: 'Physics & mathematics',
