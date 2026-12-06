@@ -282,7 +282,7 @@ html body.has-observatory .nav-dropdown-item[aria-current="page"] strong { color
 
 html body.has-observatory main :is(
   .compact-hero, .platform-method, .boundary, .card, .result, .flow-node,
-  .figure-card, .frontier-summary-card, .orientation-card, .theorem-figure-shell,
+  .figure-card, .frontier-summary-card, .theorem-figure-shell,
   .research-iii-stage-nav, .r3-stage-extension, .r3-architecture-frame,
   .research-card-link, .record-link, .evidence-card, .source-grid a,
   .program-index-card, .program-record-metric, .program-source-card, .program-visual-card,
@@ -330,7 +330,7 @@ html body.has-observatory .button.primary {
 }
 html body.has-observatory .button.primary:hover { background: #c3f0ff !important; }
 html body.has-observatory main
-  :is(.flow-node,.frontier-summary-card,.orientation-card,.result,.figure-card,.record-link):is(:hover,:focus-visible) {
+  :is(.flow-node,.frontier-summary-card,.result,.figure-card,.record-link):is(:hover,:focus-visible) {
   border-color: #7896b8 !important;
 }
 html body.has-observatory :is(.obs-reading, .obs-dialog, .obs-figure-dialog) { --muted: #c1d2e8; }
@@ -381,7 +381,7 @@ html body.has-observatory main .orientation-audit nav a:is(:hover, :focus-visibl
   border-color: var(--accent);
   color: var(--ink);
 }
-html body.has-observatory main :is(.orientation-card, .research-card-link, .r3-design-law-grid, .r3-evidence-architecture) p:not(.eyebrow) {
+html body.has-observatory main :is(.research-card-link, .r3-design-law-grid, .r3-evidence-architecture) p:not(.eyebrow) {
   color: var(--muted) !important;
 }
 html body.has-observatory.research-iii-page main > :is(
@@ -418,7 +418,7 @@ html body.has-observatory.research-iv main > .rv-hero {
 }
 html body.has-observatory main .section-head { margin-bottom: clamp(.7rem, 2vw, 1.3rem); }
 html body.has-observatory main :is(.flow, .frontier-summary-grid, .status-grid) { gap: clamp(.55rem, 1.2vw, .9rem); }
-html body.has-observatory main :is(.flow-node, .frontier-summary-card, .orientation-card, .result, .card) {
+html body.has-observatory main :is(.flow-node, .frontier-summary-card, .result, .card) {
   padding: clamp(.8rem, 1.6vw, 1.25rem);
 }
 .obs-reading { min-height: 16rem; }

@@ -88,9 +88,11 @@
       heading: 'Scientific scope and validation status',
       intro: 'The formal results below concern identifiability, uncertainty, robustness, and measurement design. This orientation separates what is proved or simulated from what still requires empirical calibration.',
       question: 'What can observable channels legitimately identify about a declared experiential target, and exactly where does that inference fail?',
-      established:
+      established: 'Research III provides 55 formal validation stages for identifiability, uncertainty, robustness, and measurement design.',
+      establishedDetail:
         'Research III contains a reproducible V1-V55 formal validation program covering calibrated inversion, partial identification, finite-sample coverage, transport bias, channel dependence, structural null and power testing, calibration uncertainty, arbitrary missingness, inverse conditioning, multisite identification, exact missingness-information loss, resolution sample-size design, independent pilot release gating, sensor-level electromagnetic measurement, source non-identifiability, inverse resolution and information limits, spatial-specificity diagnostics, sensor-design information geometry, finite-sample covariance and discrimination checks, multiplicity control, exact sign-flip inference, post-selection coverage failure, independent holdout confirmation, common-effect cross-site pooling, heterogeneity auditing, leave-one-site-out influence, partial-conjunction replicability, and site-weight concentration, then transportability across sensor coordinates, lossy projections, hardware/topography mismatch, covariate shift, and bounded distribution shift.',
-      open:
+      open: 'Human empirical calibration and a universal electromagnetic signature of consciousness remain open questions.',
+      openDetail:
         'These analytic and synthetic results validate measurement machinery under declared models. EEG, MEG, and related fields are treated as candidate observables, while source reconstructions remain model- and prior-dependent inferences. No current result establishes a universal electromagnetic consciousness signature, a uniquely true reconstructed source, or empirical calibration for consciousness in humans or other systems. Principled non-identification remains an allowed result.',
       links: [
         [`${MEASUREMENT_REPO}/blob/${MEASUREMENT_PIN}/VALIDATION.md`, 'Open the V1-V55 validation program'],
@@ -152,6 +154,10 @@
       .join('');
   }
 
+  function briefDetail(label, content) {
+    return content ? `<details class="orientation-detail"><summary>${label}</summary><p>${content}</p></details>` : '';
+  }
+
   function renderScientificOrientation() {
     const page = currentFile();
     const contract = PAGE_CONTRACTS[page];
@@ -167,18 +173,19 @@
     section.setAttribute('aria-labelledby', 'scientific-orientation-title');
     section.innerHTML = `
       <div class="scientific-orientation-head">
-        <div>
-          <p class="eyebrow">Scientific orientation · ${contract.stage}</p>
-          <h2 id="scientific-orientation-title">${contract.heading || 'Scientific scope, evidence level, and audit path'}</h2>
-          <p class="scientific-orientation-intro">${contract.intro || 'The four statements below keep the research question, current result, remaining uncertainty, and audit path together before the detailed record begins.'}</p>
-        </div>
+        <p class="eyebrow">${contract.stage}</p>
+        <h2 id="scientific-orientation-title">${contract.heading || 'Research brief'}</h2>
+        ${contract.intro ? `<p class="scientific-orientation-intro">${contract.intro}</p>` : ''}
       </div>
-      <div class="scientific-orientation-grid">
-        <article class="orientation-card orientation-question"><span class="orientation-number">01</span><div><strong>Question</strong><p>${contract.question}</p></div></article>
-        <article class="orientation-card orientation-established"><span class="orientation-number">02</span><div><strong>Established here</strong><p>${contract.established}</p></div></article>
-        <article class="orientation-card orientation-open"><span class="orientation-number">03</span><div><strong>Still open</strong><p>${contract.open}</p></div></article>
-        <article class="orientation-card orientation-audit"><span class="orientation-number">04</span><div><strong>Evidence and audit</strong><p>Go directly to the surfaces that support or delimit the claims on this page.</p><nav aria-label="Evidence and audit links">${linksMarkup(contract.links)}</nav></div></article>
-      </div>`;
+      <dl class="orientation-facts">
+        <div><dt>Question</dt><dd>${contract.question}</dd></div>
+        <div><dt>Established here</dt><dd>${contract.established}${briefDetail('Validation methods', contract.establishedDetail)}</dd></div>
+        <div><dt>Still open</dt><dd>${contract.open}${briefDetail('Scientific limits', contract.openDetail)}</dd></div>
+      </dl>
+      <details class="orientation-audit">
+        <summary>Evidence and audit</summary>
+        <nav aria-label="Evidence and audit links">${linksMarkup(contract.links)}</nav>
+      </details>`;
     hero.insertAdjacentElement('afterend', section);
   }
 

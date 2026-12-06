@@ -535,14 +535,14 @@
     if (!document.querySelector('link[data-scientific-orientation]')) {
       const stylesheet = document.createElement('link');
       stylesheet.rel = 'stylesheet';
-      stylesheet.href = 'research-orientation.css?v=20260919-r3-hero-contrast-v2';
+      stylesheet.href = 'research-orientation.css?v=compact-brief';
       stylesheet.dataset.scientificOrientation = 'style';
       document.head.append(stylesheet);
     }
 
     if (!document.querySelector('script[data-scientific-orientation]')) {
       const script = document.createElement('script');
-      script.src = 'research-orientation.js?v=20261204-illustrated-endings';
+      script.src = 'research-orientation.js?v=compact-brief';
       script.dataset.scientificOrientation = 'script';
       document.head.append(script);
     }
