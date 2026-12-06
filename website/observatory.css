@@ -1,10 +1,3 @@
-body.has-observatory {
-  background: #0a1020;
-  color: #eef3ff;
-}
-.has-observatory main {
-  background-image: radial-gradient(ellipse at 82% 0%, #27325255, transparent 34rem);
-}
 .has-observatory main :is(h2,h3)[tabindex="-1"] { scroll-margin-top: 9rem; }
 .has-observatory .platform-visual-intro h1 {
   font-size: clamp(2.35rem, 5.6vw, 6rem);
@@ -160,7 +153,7 @@ body.has-observatory {
 }
 
 .has-observatory .obs-onward { margin: 2rem auto; width: min(100%, 80rem); }
-.has-observatory .obs-onward h2 { color: #eef3ff; font-size: clamp(1.4rem, 3vw, 2.2rem); }
+.has-observatory .obs-onward h2 { color: inherit; font-size: clamp(1.4rem, 3vw, 2.2rem); }
 .obs-pathways { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; }
 .has-observatory .obs-pathways a {
   display: flex;
