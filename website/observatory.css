@@ -371,6 +371,16 @@ html body.has-observatory main .obs-reading .obs-kicker { color: var(--obs-accen
 @media (max-width: 720px) { .obs-story-layout { grid-template-columns: minmax(0, 1fr); } }
 
 html body.has-observatory main > .hero[data-research-theme] { --hero-accent: #9fdbef; }
+html body.has-observatory main .orientation-audit nav a {
+  background: var(--soft);
+  color: var(--accent);
+  border: 1px solid var(--line);
+}
+html body.has-observatory main .orientation-audit nav a:is(:hover, :focus-visible) {
+  background: #253d58;
+  border-color: var(--accent);
+  color: var(--ink);
+}
 html body.has-observatory main :is(.orientation-card, .research-card-link, .r3-design-law-grid, .r3-evidence-architecture) p:not(.eyebrow) {
   color: var(--muted) !important;
 }
