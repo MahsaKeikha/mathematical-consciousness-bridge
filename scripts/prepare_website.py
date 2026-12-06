@@ -58,8 +58,8 @@ FULL_SITE_SURFACES = (
 )
 
 ASSET_VERSION = "20261204-illustrated-endings-v2"
-SCRIPT_TAG = f'<script defer src="app.js?v={ASSET_VERSION}-compact-brief"></script>'
-READER_LINKS_SCRIPT_TAG = f'<script defer src="reader-links.js?v={ASSET_VERSION}"></script>'
+SCRIPT_TAG = f'<script defer src="app.js?v={ASSET_VERSION}-overview-hierarchy"></script>'
+READER_LINKS_SCRIPT_TAG = f'<script defer src="reader-links.js?v={ASSET_VERSION}-overview-hierarchy"></script>'
 FOOTER_SCRIPT_TAG = '<script defer src="footer.js"></script>'
 BASE_STYLE_TAG = f'<link rel="stylesheet" href="styles.css?v={ASSET_VERSION}" />'
 NAVIGATION_STYLE_TAG = '<link rel="stylesheet" href="navigation.css" />'

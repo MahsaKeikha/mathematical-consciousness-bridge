@@ -147,7 +147,9 @@ def test_overview_orients_first_time_reader_before_theorem_frontier() -> None:
     overview = _text("website/index.html")
     assert overview.count('id="project-journey"') == 1
     assert overview.index('id="project-journey"') < overview.index(frontier_id)
-    assert "The whole research program in three stages" in overview
+    assert "The whole research program in four stages" in overview
+    assert overview.index('id="research-programs"') < overview.index('id="project-journey"')
+    assert "<span>Research IV</span>" in overview
     assert "<span>Research I</span>" in overview
     assert "<span>Research II</span>" in overview
     assert "<span>Research III</span>" in overview

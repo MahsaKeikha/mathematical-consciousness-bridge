@@ -318,7 +318,8 @@ html body.has-observatory main :is(.flow-node > span, .heading-anchor) { backgro
 html body.has-observatory :is(main,footer) a:not(.button) { color: var(--accent); }
 html body.has-observatory :is(main,footer) a:not(.button):hover { color: #c2f1ff; }
 html body.has-observatory main :is(.caption, figcaption, .lede) { color: var(--muted) !important; }
-html body.has-observatory :is(.button, #falsification > p:last-child a:not(.button)) {
+html body.has-observatory .button,
+html body.has-observatory #falsification > p:last-child a:not(.button) {
   background: var(--soft) !important;
   border-color: var(--line) !important;
   color: var(--ink) !important;
@@ -528,4 +529,128 @@ html body.has-observatory main .lower-research-art img { min-height: 0; }
   html body.has-observatory main .hero .platform-art img { max-height: 10.5rem; object-fit: cover; }
   html body.has-observatory main .hero .platform-art figcaption { padding-block: .5rem; }
   .obs-reading { padding: .8rem; }
+}
+
+/* The overview leads from the question to the programs, then to a working model. */
+html body.has-observatory main > .hero.platform-home {
+  background: radial-gradient(ellipse at 76% 42%, #233a63 0%, #131f37 36%, #0a1222 74%);
+  padding-block: clamp(1.1rem, 4vw, 3.15rem) !important;
+  border-bottom: 1px solid var(--line);
+}
+html body.has-observatory .platform-home .platform-visual-intro {
+  grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr);
+  align-items: center;
+  gap: clamp(1.2rem, 3.6vw, 3.5rem);
+}
+html body.has-observatory .platform-home .platform-art {
+  position: relative;
+  border: 1px solid #58718e;
+  border-radius: 1rem;
+  background: #081425;
+}
+html body.has-observatory .platform-home .platform-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 21rem;
+  aspect-ratio: 1.85;
+  object-fit: cover;
+}
+html body.has-observatory main .platform-home .platform-art figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25rem .65rem;
+  padding: .55rem .8rem;
+  background: #0a1426;
+  font-size: .85rem;
+}
+html body.has-observatory .platform-home .platform-art-caption { font-size: .85rem; color: #dcf1ff; }
+html body.has-observatory main > .research-program-index { padding-block: 1.2rem !important; }
+.research-program-index-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  margin-bottom: .75rem;
+}
+.research-program-index-head h2 { margin: 0; }
+.research-program-index-head > a { font-size: .88rem; }
+html body.has-observatory main .research-program-index .research-dashboard { margin: 0; gap: .65rem; }
+html body.has-observatory .research-program-index .research-program-card {
+  min-height: 0;
+  overflow: hidden;
+  padding: .8rem;
+  background: #111e34;
+  border: 1px solid #425873;
+  border-radius: .65rem;
+  color: #edf4ff;
+}
+html body.has-observatory .research-program-index .research-program-card:is(:hover,:focus-visible) {
+  background: #192942;
+  border-color: #8fdef5;
+}
+html body.has-observatory .research-program-index .program-art-preview { margin: -.8rem -.8rem .55rem; }
+html body.has-observatory .research-program-index .research-program-kicker {
+  min-height: 0;
+  color: #a9e8fc;
+  font-size: .82rem;
+  line-height: 1.35;
+}
+html body.has-observatory .research-program-index .research-program-metric { margin: .3rem 0; }
+html body.has-observatory .research-program-index .research-program-metric strong { color: #edf4ff; font-size: 1.45rem; }
+html body.has-observatory .research-program-index .research-program-cta { margin-top: auto; }
+html body.has-observatory .research-program-index .open-problem-card {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .35rem .8rem;
+}
+html body.has-observatory .research-program-index .open-problem-card .research-program-metric { margin: 0; }
+html body.has-observatory .research-program-index .open-problem-card .research-program-metric strong { font-size: 1rem; }
+
+.obs-reader-dock {
+  display: flex;
+  position: fixed;
+  z-index: 40;
+  right: max(.75rem, env(safe-area-inset-right));
+  bottom: max(.75rem, env(safe-area-inset-bottom));
+  align-items: center;
+  gap: .12rem;
+  padding: .2rem;
+  background: #0d192beF;
+  border: 1px solid #526b88;
+  border-radius: .75rem;
+  box-shadow: 0 .55rem 1.8rem #020711a8;
+}
+.obs-reader-dock :is(button,a) {
+  position: static;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: .4rem .62rem;
+  border: 0;
+  box-shadow: none;
+  border-radius: .55rem;
+  background: transparent;
+  color: #e0ecfd;
+  font: 650 .79rem/1.15 system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+.obs-reader-dock :is(button,a):is(:hover,:focus-visible) { background: #223954; color: #b5efff; }
+.obs-reader-dock .obs-explore { background: #1a2e49; }
+body.has-observatory:has(.obs-reader-dock) > .back-to-top { display: none; }
+html body.has-observatory footer { padding-bottom: clamp(3.5rem, 6vw, 4.5rem); }
+html body.has-observatory .obs-pathways { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+html body.has-observatory .obs-pathways strong { color: var(--accent); }
+.obs-dialog [aria-current="page"] { background: #233753; }
+@media (max-width: 780px) {
+  html body.has-observatory .platform-home .platform-visual-intro { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+  html body.has-observatory .platform-home .platform-art img { max-height: 10rem; }
+  html body.has-observatory main .research-program-index .research-dashboard { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  html body.has-observatory .obs-pathways { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }

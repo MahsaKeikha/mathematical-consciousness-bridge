@@ -118,11 +118,22 @@
   document.body.dataset.observatoryPage = slug;
 
   function addExplorer() {
+    const dock = element('nav', '', 'obs-reader-dock');
+    dock.setAttribute('aria-label', 'Reading tools');
     const open = element('button', 'Explore this site', 'obs-explore');
-    open.type = 'button';
-    open.setAttribute('aria-haspopup', 'dialog');
+    const contents = element('button', 'On this page');
+    const top = element('a', '↑');
+    top.href = '#' + (main.id ||= 'main');
+    top.setAttribute('aria-label', 'Back to top');
+    for (const button of [open, contents]) {
+      button.type = 'button';
+      button.setAttribute('aria-haspopup', 'dialog');
+      button.setAttribute('aria-controls', 'obs-reader-dialog');
+    }
+    dock.append(contents, open, top);
 
     const dialog = element('dialog', '', 'obs-dialog');
+    dialog.id = 'obs-reader-dialog';
     dialog.setAttribute('aria-labelledby', 'obs-dialog-title');
     const header = element('div', '', 'obs-dialog-head');
     const title = element('h2', 'Explore the research');
@@ -138,7 +149,8 @@
     const status = element('p');
     status.setAttribute('role', 'status');
     dialog.append(header, label, status, list);
-    document.body.append(open, dialog);
+    document.body.append(dock, dialog);
+    let sectionsOnly = false;
 
     function getSections() {
       return Array.from(main.querySelectorAll('h2')).filter(heading => heading.getClientRects().length).map((heading, index) => {
@@ -152,7 +164,7 @@
       list.replaceChildren();
       const options = [
         ...getSections().map(([name, href]) => [name, href, 'On this page']),
-        ...pages.map(([path, name]) => [name, path + '.html', 'Pages'])
+        ...(sectionsOnly ? [] : pages.map(([path, name]) => [name, path + '.html', 'Pages']))
       ];
       let count = 0;
       let group;
@@ -174,14 +186,19 @@
         });
         list.append(link);
       }
-      status.textContent = count ? `${count} matches` : 'No matching pages or sections.';
+      status.textContent = count ? `${count} ${sectionsOnly ? 'sections' : 'matches'}` : 'No matches.';
     }
-    open.addEventListener('click', () => {
+    function showExplorer(onlySections) {
+      sectionsOnly = onlySections;
+      title.textContent = onlySections ? 'On this page' : 'Explore the research';
+      label.firstChild.textContent = onlySections ? 'Filter sections' : 'Find a page or a section';
       input.value = '';
       dialog.showModal();
       update();
       input.focus();
-    });
+    }
+    open.addEventListener('click', () => showExplorer(false));
+    contents.addEventListener('click', () => showExplorer(true));
     close.addEventListener('click', () => dialog.close());
     input.addEventListener('input', update);
   }
@@ -316,7 +333,9 @@
 
   const intro = main.querySelector('.platform-visual-intro');
   const hero = main.querySelector('.hero, .rv-hero');
-  if (intro && slug === 'index') intro.after(lab);
+  const programIndex = document.getElementById('research-programs');
+  if (programIndex) programIndex.after(lab);
+  else if (intro && slug === 'index') intro.after(lab);
   else if (hero) hero.after(lab);
   else {
     const heading = main.querySelector('h1');
@@ -397,22 +416,24 @@
   showChapter(0);
 
   const onward = element('nav', '', 'obs-onward');
-  onward.setAttribute('aria-label', 'Continue exploring');
-  onward.append(element('h2', 'Continue with a research question'));
+  onward.setAttribute('aria-label', 'Research resources');
+  onward.append(element('h2', 'Research resources'));
   const pathways = element('div', '', 'obs-pathways');
-  models.forEach((model, index) => {
+  const resources = [
+    ['publications.html', 'Publications', 'Manuscripts and the research record', 'publications'],
+    ['visual-atlas.html', 'Visual atlas', 'Figures, models, and experimental results', 'visual-atlas'],
+    ['sources.html', 'Sources and reproducibility', 'Proofs, code, and data', 'sources'],
+    ['laboratory.html', 'Laboratory', 'Explore the models interactively', 'laboratory']
+  ];
+  resources.forEach(([href, name, description, art]) => {
+    if (href === slug + '.html') return;
     const link = element('a');
-    link.href = model.link + '#interactive-observatory';
-    link.style.setProperty('--obs-accent', model.color);
+    link.href = href;
     const image = element('img');
-    image.src = 'assets/research-art/' + model.art + '.webp';
+    image.src = 'assets/research-art/' + art + '.webp';
     image.alt = '';
     image.loading = 'lazy';
-    link.append(image, element('strong', model.name), element('span', model.title));
-    if (slug + '.html' === model.link) link.addEventListener('click', () => {
-      active = index;
-      selectModel();
-    });
+    link.append(image, element('strong', name), element('span', description));
     pathways.append(link);
   });
   onward.append(pathways);
@@ -484,7 +505,7 @@
   else window.addEventListener('load', collapseReading, {once: true});
 
   const figures = Array.from(main.querySelectorAll('figure img')).filter(image =>
-    !image.closest('button, .observatory, .obs-onward') && image.closest('figure').querySelector('figcaption')
+    !image.closest('button, .observatory, .obs-onward, .platform-art-open') && image.closest('figure').querySelector('figcaption')
   );
   if (figures.length) {
     const viewer = element('dialog', '', 'obs-dialog obs-figure-dialog');
