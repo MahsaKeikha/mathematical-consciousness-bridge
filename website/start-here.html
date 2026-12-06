@@ -11,8 +11,8 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 <link rel="stylesheet" href="platform.css?v=compact-links" />
 <link rel="icon" type="image/png" href="assets/nav/start-here.png" />
-<link rel="stylesheet" href="observatory.css?v=15">
-<script defer src="observatory.js?v=9"></script>
+<link rel="stylesheet" href="observatory.css?v=16">
+<script defer src="observatory.js?v=10"></script>
 </head>
 <body>
   <header class="topbar">
@@ -33,13 +33,11 @@
       <div class="platform-visual-intro">
         <div class="platform-visual-copy">
           <p class="eyebrow">First-reader guide</p>
-          <h1>From the simple question to the actual mathematics</h1>
-          <p class="lede">This page is the bridge between the public explanation and the formal research. The project asks what must be true before a physical description can support a scientifically testable claim about an independently specified experiential target. It does not assume a formula for consciousness. It builds mathematical tests for the assumptions that such a claim would have to survive.</p>
+          <h1>How could we test a claim about consciousness?</h1>
+          <p class="lede">Experience is what seeing a color or feeling pain is like. This research asks how we could test claims that connect experience to physical measurements.</p>
           <div class="hero-actions">
-          <a class="button primary" href="plain-language.html">Read the plain-language guide</a>
-          <a class="button" href="#chain">See the research chain</a>
-          <a class="button" href="research-map.html">Open all 100 Research II results</a>
-          <a class="button" href="visual-atlas.html">Browse the visual atlas</a>
+            <a class="button primary" href="#first-comparison">Try the comparison</a>
+            <a class="button" href="#reader-primer">Learn the key terms</a>
           </div>
         </div>
         <figure class="platform-art" data-research-art>
@@ -61,6 +59,31 @@
         <div><strong>Open</strong><span>physical-to-experiential bridge</span></div>
       </div>
       <p class="small-note"><strong>Formal repository release:</strong> v0.82.0. The documented theorem frontier can advance independently of the packaged release.</p>
+    </section>
+
+    <section class="first-comparison" id="first-comparison" aria-labelledby="first-comparison-title">
+      <div class="first-comparison-copy">
+        <h2 id="first-comparison-title">One description, two possible outcomes</h2>
+        <p>Both cases have the same recorded signal strength. Compare how often they produce a separately recorded response in this hypothetical example.</p>
+        <div class="first-comparison-controls" role="group" aria-label="Choose a comparison" hidden>
+          <button type="button" data-comparison-value="same" aria-pressed="true">Matching outcomes</button>
+          <button type="button" data-comparison-value="different" aria-pressed="false">Different outcomes</button>
+        </div>
+        <a href="laboratory.html#sufficiency-model">Try the full model with measurement noise</a>
+      </div>
+      <div class="first-comparison-figure">
+        <div class="first-comparison-case">
+          <h3>Case A</h3>
+          <p>Signal strength <strong>50 units</strong></p>
+          <div class="first-comparison-measure"><label for="comparison-reading-a">Response rate</label><meter id="comparison-reading-a" min="0" max="100" value="20">20%</meter><span aria-hidden="true">20%</span></div>
+        </div>
+        <div class="first-comparison-case">
+          <h3>Case B</h3>
+          <p>Signal strength <strong>50 units</strong></p>
+          <div class="first-comparison-measure"><label for="comparison-reading-b">Response rate</label><meter id="comparison-reading-b" min="0" max="100" value="20" data-second-reading>20%</meter><span aria-hidden="true">20%</span></div>
+        </div>
+        <p class="first-comparison-result" role="status">Both response rates match here. This comparison alone cannot tell us whether the description will be enough in other cases.</p>
+      </div>
     </section>
 
     <section class="boundary">

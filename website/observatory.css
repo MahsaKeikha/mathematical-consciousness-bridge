@@ -151,8 +151,8 @@
   .obs-explore { font-size: .82rem; }
 }
 
-.has-observatory .obs-onward { margin: 1rem auto; width: min(100%, 80rem); }
-html body.has-observatory main .obs-onward h2 { color: inherit; font-size: 1.15rem !important; margin: 0 0 .55rem; }
+.has-observatory .obs-onward { margin: 1rem auto; width: min(calc(100% - 2rem), 80rem); }
+html body.has-observatory .obs-onward h2 { color: inherit; font-size: 1.15rem !important; margin: 0 0 .55rem; }
 .obs-pathways { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; }
 .has-observatory .obs-pathways a {
   display: grid;
@@ -873,4 +873,126 @@ html body.has-observatory .research-program-index .research-program-card :is(.re
 }
 html body.has-observatory .research-program-index .research-program-card:is(:hover, :focus-visible) {
   border-color: var(--card-light);
+}
+
+html body.has-observatory main .obs-orientation {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .4rem 1.1rem;
+  width: min(calc(100% - 2rem), 74rem);
+  margin: .8rem auto;
+  padding: .6rem .85rem;
+  border-inline-start: 2px solid var(--program-light);
+  background: linear-gradient(110deg, color-mix(in srgb, var(--program-light) 8%, var(--bg)), var(--bg));
+}
+html body.has-observatory .obs-orientation p {
+  flex: 1 1 26rem;
+  margin: 0;
+  color: var(--ink);
+  font-size: .9rem;
+}
+.obs-orientation a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  color: var(--program-light);
+  font: 650 .84rem/1.4 system-ui, sans-serif;
+  text-underline-offset: .2rem;
+}
+
+html body.has-observatory main > .first-comparison {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(.8rem, 3vw, 2rem);
+  margin-block: 1rem;
+  padding: clamp(.9rem, 2.6vw, 1.65rem) !important;
+  border: 1px solid #405779;
+  border-radius: 1rem;
+  background: radial-gradient(ellipse at 88% 10%, #243655, transparent 72%), #111c2e;
+  scroll-margin-top: 7rem;
+}
+html body.has-observatory .first-comparison h2 { margin: 0 0 .5rem; }
+html body.has-observatory .first-comparison-copy p { margin: 0 0 .6rem; }
+.first-comparison-copy > a {
+  display: inline-block;
+  margin-top: .65rem;
+  color: var(--program-light);
+  font-size: .86rem;
+}
+.first-comparison-controls:not([hidden]) { display: flex; flex-wrap: wrap; gap: .45rem; }
+.first-comparison-controls button {
+  min-height: 44px;
+  padding: .35rem .65rem;
+  border: 1px solid #516885;
+  border-radius: .45rem;
+  background: #16253b;
+  color: #edf4ff;
+  font: 650 .8rem/1.3 system-ui, sans-serif;
+  cursor: pointer;
+}
+.first-comparison-controls button:is([aria-pressed="true"], :hover) {
+  border-color: #9de8fb;
+  color: #b5edff;
+  background: #203755;
+}
+.first-comparison-figure {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+}
+.first-comparison-case {
+  padding: .65rem .75rem;
+  border: 1px solid #486383;
+  border-radius: .6rem;
+  background: #0d192b;
+}
+html body.has-observatory .first-comparison-case h3 {
+  margin: 0;
+  font: 660 .85rem/1.3 system-ui, sans-serif;
+  color: #b5edff;
+}
+html body.has-observatory .first-comparison-case p {
+  margin: .3rem 0 .65rem;
+  font-size: .79rem;
+}
+.first-comparison-case strong { white-space: nowrap; }
+.first-comparison-measure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .2rem .5rem;
+  align-items: center;
+  color: var(--ink);
+  font: 600 .75rem/1.3 system-ui, sans-serif;
+}
+.first-comparison-measure label { grid-column: 1 / -1; }
+.first-comparison-measure meter { width: 100%; height: .7rem; }
+.first-comparison-measure meter::-webkit-meter-bar {
+  background: #293d59;
+  border: 0;
+  border-radius: 1rem;
+}
+.first-comparison-measure meter::-webkit-meter-optimum-value {
+  background: linear-gradient(90deg, #777cfa, #91e9fd);
+  border-radius: 1rem;
+}
+.first-comparison-measure meter::-moz-meter-bar {
+  background: linear-gradient(90deg, #777cfa, #91e9fd);
+  border-radius: 1rem;
+}
+html body.has-observatory .first-comparison-result {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: .5rem .65rem;
+  border-inline-start: 2px solid #9de8fb;
+  background: #111d31;
+  font-size: .82rem;
+  color: var(--ink);
+}
+@media (max-width: 740px) {
+  html body.has-observatory main > .first-comparison { grid-template-columns: minmax(0, 1fr); }
 }
