@@ -716,27 +716,48 @@ html body.has-observatory .obs-pathways strong { color: var(--accent); }
   block-size: 2.8rem;
   flex-shrink: 0;
 }
+.obs-illustrated-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, clamp(15rem, 30vw, 23rem));
+  align-items: center;
+  gap: clamp(.8rem, 2.75vw, 2.5rem);
+  margin-block-end: clamp(.75rem, 1.5vw, 1.25rem);
+}
+html body.has-observatory main .obs-illustrated-heading > .section-head {
+  margin-block-end: 0;
+}
 .obs-section-visual {
-  float: inline-end;
   position: relative;
-  margin: 0 0 .25rem .65rem;
-  padding: .15rem;
+  display: block;
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
   border: 1px solid #5a7594;
-  border-radius: .42rem;
-  background: #14243c;
+  border-radius: .55rem;
+  background: #0b1628;
   cursor: zoom-in;
 }
 .obs-section-visual .obs-thumbnail {
-  inline-size: clamp(4.35rem, 8vw, 7rem);
-  block-size: clamp(3rem, 4.5vw, 4rem);
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+@media (max-width: 680px) {
+  .obs-illustrated-heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .65rem;
+  }
+  .obs-section-visual { max-inline-size: 23rem; }
 }
 .obs-section-visual:is(:hover,:focus-visible) { border-color: var(--accent); }
 .obs-section-visual::after {
   content: '+';
   position: absolute;
-  inset: auto .23rem .22rem auto;
-  padding-inline: .25rem;
-  border-radius: .2rem;
+  inset: auto .55rem .55rem auto;
+  padding: .2rem .45rem;
+  border-radius: .25rem;
   background: #081425;
   color: #edf4ff;
   font: 700 .8rem/1.2 system-ui, sans-serif;
