@@ -247,7 +247,9 @@
   title.id = 'obs-title';
   const description = element('p');
   const source = element('a', 'Explore the underlying research →');
-  reading.append(caption, title, description, source);
+  const explanation = element('details', '', 'obs-disclosure');
+  explanation.append(element('summary', 'How this model works'), description);
+  reading.append(caption, title, explanation, source);
   const plot = element('div', '', 'obs-plot');
   const canvas = element('canvas');
   canvas.setAttribute('aria-hidden', 'true');
@@ -344,6 +346,47 @@
   onward.append(pathways);
   main.append(onward);
   addExplorer();
+
+  function collapseReading() {
+    const excluded = '.observatory, .obs-onward, details, figure, header, nav, form, [role="alert"], .boundary, .hero-actions, .research-dashboard';
+    const eligible = paragraph => paragraph?.matches('p:not(.eyebrow):not(.lede):not([class*="kicker"]):not([role]):not([aria-live])')
+      && !paragraph.closest(excluded)
+      && !paragraph.querySelector('button, input, select, a.button')
+      && paragraph.textContent.trim().split(/\s+/).length >= 12;
+
+    main.querySelectorAll('p').forEach(paragraph => {
+      if (!eligible(paragraph)) return;
+      const group = [paragraph];
+      for (let next = paragraph.nextElementSibling; eligible(next); next = next.nextElementSibling) group.push(next);
+      const words = group.reduce((total, item) => total + item.textContent.trim().split(/\s+/).length, 0);
+      if (words < 48) return;
+
+      const details = element('details', '', 'obs-disclosure obs-reading-notes');
+      details.append(element('summary', 'Read the explanation'));
+      paragraph.before(details);
+      details.append(...group);
+    });
+    openLinkedNotes();
+  }
+
+  function openLinkedNotes() {
+    if (!location.hash) return;
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    const target = document.getElementById(id);
+    if (!target) return;
+    let opened = false;
+    for (let panel = target.closest('.obs-reading-notes'); panel; panel = panel.parentElement.closest('.obs-reading-notes')) {
+      if (panel.open) continue;
+      panel.open = true;
+      opened = true;
+    }
+    if (opened) target.scrollIntoView();
+  }
+
+  window.addEventListener('hashchange', openLinkedNotes);
+  if (document.readyState === 'complete') collapseReading();
+  else window.addEventListener('load', collapseReading, {once: true});
 
   const figures = Array.from(main.querySelectorAll('figure img')).filter(image =>
     !image.closest('button, .observatory, .obs-onward') && image.closest('figure').querySelector('figcaption')

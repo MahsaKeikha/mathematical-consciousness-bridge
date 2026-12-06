@@ -200,3 +200,53 @@ body.has-observatory {
 }
 .obs-figure-viewport img { display: block; width: 100%; height: auto; }
 .obs-figure-viewport.is-zoomed img { width: 200%; max-width: none; }
+
+/* Keep the original reading hierarchy at a smaller scale across page templates. */
+html body.has-observatory main h1,
+html body.has-observatory main > .platform-home h1,
+html body.has-observatory main .platform-visual-intro h1 {
+  font-size: clamp(1.85rem, 3.4vw, 3.25rem) !important;
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+
+html body.has-observatory main h2,
+html body.has-observatory main .obs-reading h2 {
+  font-size: clamp(1.35rem, 2.1vw, 2rem) !important;
+  line-height: 1.2;
+}
+
+html body.has-observatory main .lede {
+  font-size: clamp(.98rem, 1.45vw, 1.1rem) !important;
+  line-height: 1.55;
+}
+
+html body.has-observatory .platform-home .research-program-metric strong {
+  font-size: 1.85rem;
+}
+
+.obs-disclosure {
+  box-sizing: border-box;
+  max-width: 76ch;
+  margin: .65rem 0;
+  padding: .15rem .8rem;
+  border: 1px solid #536987;
+  border-radius: .55rem;
+  background: #111d31;
+  color: #e8f1ff;
+}
+.obs-disclosure > summary {
+  min-height: 44px;
+  padding-block: .66rem;
+  cursor: pointer;
+  color: #c3e9ff;
+  font: 650 .9rem/1.45 system-ui, sans-serif;
+}
+.obs-disclosure > summary:focus-visible { outline: 2px solid #9bf1ff; outline-offset: 2px; }
+body.has-observatory main .obs-disclosure > p {
+  margin: .4rem 0 .85rem;
+  color: #e1eaf8;
+  line-height: 1.6;
+}
+.obs-disclosure a { color: #a8dcff; }
+.obs-reading .obs-disclosure { background: #0b1527ee; }
