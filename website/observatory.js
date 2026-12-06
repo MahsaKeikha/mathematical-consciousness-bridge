@@ -324,6 +324,78 @@
   }
   new ResizeObserver(updatePlot).observe(plot);
   selectModel();
+  const stories = [
+    {
+      title: 'Trace the physical observer',
+      chapters: [
+        ['Spacetime structure', 'spacetime-structure', 'Start with measurable positions and changes over time.'],
+        ['Moving boundary', 'observer-path', 'Compare possible boundaries as the observed system moves.'],
+        ['World-tube recovery', 'worldtube-handoff', 'Ask whether the selected boundary stays identifiable across observations.']
+      ]
+    },
+    {
+      title: 'Follow a bridge claim through a test',
+      chapters: [
+        ['Declare the descriptor', 'descriptor-projection', 'Choose which physical information the claim says is sufficient.'],
+        ['Look for collisions', 'shared-shadow', 'Compare cases that share a descriptor but may differ on an independently measured target.'],
+        ['Accumulate evidence', 'evidence-rounds', 'Use fresh certification rounds to update the evidence under the declared rules.']
+      ]
+    },
+    {
+      title: 'Follow a signal into an inference',
+      chapters: [
+        ['Observe the signal', 'cortical-probe', 'Begin with a measured channel and an explicit account of what it can observe.'],
+        ['Test identifiability', 'source-reconstruction', 'Ask which underlying sources could have generated the same observations.'],
+        ['Compare measurement contexts', 'transportability-art', 'Check whether an inference still holds when measurements or populations change.']
+      ]
+    },
+    {
+      title: 'Follow an embodied agent from action to evidence',
+      chapters: [
+        ['Sense the body', 'robotics-workspace', 'Use measurements to estimate the body and its surroundings.'],
+        ['Predict a response', 'predicted-motion', 'Change the body or environment and compare observed motion against the prediction.'],
+        ['Check the limits', 'assurance-envelope', 'Evaluate whether the system stays inside the declared operating limits.']
+      ]
+    }
+  ];
+  const story = stories[currentPage[2]];
+  const storySection = element('section', '', 'obs-visual-story');
+  storySection.setAttribute('aria-labelledby', 'obs-story-heading');
+  const storyHeading = element('h2', story.title);
+  storyHeading.id = 'obs-story-heading';
+  const storyLayout = element('div', '', 'obs-story-layout');
+  const storyFigure = element('figure', '', 'obs-story-figure');
+  const storyImage = element('img');
+  storyImage.loading = 'lazy';
+  storyImage.decoding = 'async';
+  const storyCaption = element('figcaption');
+  storyCaption.setAttribute('aria-live', 'polite');
+  storyFigure.append(storyImage, storyCaption);
+  const storyActions = element('div', '', 'obs-story-actions');
+  storyActions.setAttribute('role', 'group');
+  storyActions.setAttribute('aria-label', 'Illustrated research steps');
+  const storyButtons = story.chapters.map(([name], index) => {
+    const button = element('button', name);
+    button.type = 'button';
+    button.addEventListener('click', () => showChapter(index));
+    storyActions.append(button);
+    return button;
+  });
+  function showChapter(index) {
+    const [name, art, caption] = story.chapters[index];
+    storyImage.src = 'assets/research-art/' + art + '.webp';
+    storyImage.alt = '';
+    storyCaption.textContent = name + ' · ' + caption;
+    storyButtons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
+  }
+  storyLayout.append(storyFigure, storyActions);
+  storySection.append(storyHeading, storyLayout);
+  const sections = Array.from(main.querySelectorAll(':scope > section')).filter(section => section !== lab && section !== hero);
+  const midpoint = main.querySelector('#research-ii-frontier-archive') || sections[Math.floor(sections.length / 2)];
+  if (midpoint) midpoint.before(storySection);
+  else lab.after(storySection);
+  showChapter(0);
+
   const onward = element('nav', '', 'obs-onward');
   onward.setAttribute('aria-label', 'Continue exploring');
   onward.append(element('h2', 'Continue with a research question'));
@@ -359,7 +431,8 @@
       const group = [paragraph];
       for (let next = paragraph.nextElementSibling; eligible(next); next = next.nextElementSibling) group.push(next);
       const words = group.reduce((total, item) => total + item.textContent.trim().split(/\s+/).length, 0);
-      if (words < 48) return;
+      const compactCard = paragraph.closest('.flow-node, .frontier-summary-card');
+      if (words < (compactCard ? 24 : 36)) return;
 
       const details = element('details', '', 'obs-disclosure obs-reading-notes');
       details.append(element('summary', 'Read the explanation'));
