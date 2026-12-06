@@ -53,7 +53,7 @@
     {
       name: 'Measure evidence',
       title: 'How much information do 40 observations carry?',
-      art: 'readout-channel',
+      art: 'human-measurement',
       color: '#adf2ba',
       input: 'Pairwise correlation (%)',
       min: 0, max: 90, initial: 35,
@@ -117,28 +117,6 @@
   document.body.classList.add('has-observatory');
   document.body.dataset.observatoryPage = slug;
 
-  const visualTopics = [
-    [/assurance|safety|constraint/, 'assurance-envelope'],
-    [/robot|embodied|actuator|kinematic|navigation|motion/, 'robotics-workspace'],
-    [/neural|neuro|cortical|cognitive/, 'cortical-probe'],
-    [/electromagnet|source identifi|inverse|reconstruction/, 'source-reconstruction'],
-    [/transport|replication|multisite|missingness/, 'transportability-art'],
-    [/sequential|certification|anytime|e-values|p100/, 'evidence-rounds'],
-    [/falsif|sufficien|counterexample|collision/, 'shared-shadow'],
-    [/theorem|proposition|frontier|dependency/, 'theorem-branches'],
-    [/source|provenance|citation|publication|reproducib/, 'provenance-archive'],
-    [/observer|world.tube|stochastic|subsystem/, 'observer-path'],
-    [/spacetime|physics|quantum/, 'spacetime-structure'],
-    [/measurement|signal|channel|identifi/, 'readout-channel'],
-    [/experiment|laboratory|simulation|test/, 'verification-workbench'],
-    [/lineage|program|connect/, 'scientific-handoff'],
-    [/guide|reading|overview|question/, 'reading-steps']
-  ];
-
-  function visualFor(text) {
-    return visualTopics.find(([pattern]) => pattern.test(text.toLowerCase()))?.[1] || currentPage[0];
-  }
-
   function artThumbnail(art, folder = 'research-art') {
     const image = element('img', '', 'obs-thumbnail');
     image.src = `assets/${folder}/${art}.webp`;
@@ -190,14 +168,14 @@
         const target = heading;
         target.id ||= `observatory-section-${index}`;
         const name = heading.textContent.replace(/#$/, '').trim();
-        return [name, '#' + target.id, visualFor(`${name} ${heading.closest('section')?.id || ''}`)];
+        return [name, '#' + target.id];
       }).filter(([name]) => name);
     }
     function update() {
       const term = input.value.trim().toLowerCase();
       list.replaceChildren();
       const options = [
-        ...getSections().map(([name, href, art]) => [name, href, 'On this page', art]),
+        ...getSections().map(([name, href]) => [name, href, 'On this page']),
         ...(sectionsOnly ? [] : pages.map(([path, name]) => [name, path + '.html', 'Pages', path]))
       ];
       let count = 0;
@@ -208,7 +186,8 @@
         group = category;
         count++;
         const link = element('a');
-        link.append(artThumbnail(art), element('span', name));
+        if (art) link.append(artThumbnail(art));
+        link.append(element('span', name));
         link.href = href;
         if (href === slug + '.html') link.setAttribute('aria-current', 'page');
         if (href.startsWith('#')) link.addEventListener('click', () => {
@@ -325,7 +304,8 @@
   const settings = models.map(model => model.initial);
   const buttons = models.map((model, index) => {
     const button = element('button');
-    button.append(artThumbnail(model.art), element('span', model.name));
+    if (slug === 'laboratory') button.append(artThumbnail(model.art));
+    button.append(element('span', model.name));
     button.type = 'button';
     button.addEventListener('click', () => {
       active = index;
@@ -391,7 +371,7 @@
     {
       title: 'Follow a bridge claim through a test',
       chapters: [
-        ['Declare the descriptor', 'descriptor-projection', 'Choose which physical information the claim says is sufficient.'],
+        ['Declare the descriptor', 'bridge-observables', 'Choose which physical information the claim says is sufficient.'],
         ['Look for collisions', 'shared-shadow', 'Compare cases that share a descriptor but may differ on an independently measured target.'],
         ['Accumulate evidence', 'evidence-rounds', 'Use fresh certification rounds to update the evidence under the declared rules.']
       ]
@@ -413,64 +393,63 @@
       ]
     }
   ];
-  const story = stories[currentPage[2]];
-  const storySection = element('section', '', 'obs-visual-story');
-  storySection.setAttribute('aria-labelledby', 'obs-story-heading');
-  const storyHeading = element('h2', story.title);
-  storyHeading.id = 'obs-story-heading';
-  const storyLayout = element('div', '', 'obs-story-layout');
-  const storyFigure = element('figure', '', 'obs-story-figure');
-  const storyImage = element('img');
-  storyImage.loading = 'lazy';
-  storyImage.decoding = 'async';
-  const storyCaption = element('figcaption');
-  storyCaption.setAttribute('aria-live', 'polite');
-  storyFigure.append(storyImage, storyCaption);
-  const storyActions = element('div', '', 'obs-story-actions');
-  storyActions.setAttribute('role', 'group');
-  storyActions.setAttribute('aria-label', 'Illustrated research steps');
-  const storyButtons = story.chapters.map(([name, art], index) => {
-    const button = element('button');
-    button.append(artThumbnail(art), element('span', name));
-    button.type = 'button';
-    button.addEventListener('click', () => showChapter(index));
-    storyActions.append(button);
-    return button;
-  });
-  function showChapter(index) {
-    const [name, art, caption] = story.chapters[index];
-    storyImage.src = 'assets/research-art/' + art + '.webp';
-    storyImage.alt = '';
-    storyCaption.textContent = name + ' · ' + caption;
-    storyButtons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
+  const storyPages = ['observer-research', 'research-map', 'measurement-science', 'research-iv'];
+  if (storyPages[currentPage[2]] === slug) {
+    const story = stories[currentPage[2]];
+    const storySection = element('section', '', 'obs-visual-story');
+    storySection.setAttribute('aria-labelledby', 'obs-story-heading');
+    const storyHeading = element('h2', story.title);
+    storyHeading.id = 'obs-story-heading';
+    const storyLayout = element('div', '', 'obs-story-layout');
+    const storyFigure = element('figure', '', 'obs-story-figure');
+    const storyImage = element('img');
+    storyImage.loading = 'lazy';
+    storyImage.decoding = 'async';
+    const storyCaption = element('figcaption');
+    storyCaption.setAttribute('aria-live', 'polite');
+    storyFigure.append(storyImage, storyCaption);
+    const storyActions = element('div', '', 'obs-story-actions');
+    storyActions.setAttribute('role', 'group');
+    storyActions.setAttribute('aria-label', 'Illustrated research steps');
+    const storyButtons = story.chapters.map(([name], index) => {
+      const button = element('button');
+      button.textContent = name;
+      button.type = 'button';
+      button.addEventListener('click', () => showChapter(index));
+      storyActions.append(button);
+      return button;
+    });
+    function showChapter(index) {
+      const [name, art, caption] = story.chapters[index];
+      storyImage.src = 'assets/research-art/' + art + '.webp';
+      storyImage.alt = '';
+      storyCaption.textContent = name + ' · ' + caption;
+      storyButtons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
+    }
+    storyLayout.append(storyFigure, storyActions);
+    storySection.append(storyHeading, storyLayout);
+    const sections = Array.from(main.querySelectorAll(':scope > section')).filter(section => section !== lab && section !== hero);
+    const midpoint = main.querySelector('#research-ii-frontier-archive') || sections[Math.floor(sections.length / 2)];
+    if (midpoint) midpoint.before(storySection);
+    else lab.after(storySection);
+    showChapter(0);
   }
-  storyLayout.append(storyFigure, storyActions);
-  storySection.append(storyHeading, storyLayout);
-  const sections = Array.from(main.querySelectorAll(':scope > section')).filter(section => section !== lab && section !== hero);
-  const midpoint = main.querySelector('#research-ii-frontier-archive') || sections[Math.floor(sections.length / 2)];
-  if (midpoint) midpoint.before(storySection);
-  else lab.after(storySection);
-  showChapter(0);
 
   const onward = element('nav', '', 'obs-onward');
   onward.setAttribute('aria-label', 'Research resources');
   onward.append(element('h2', 'Research resources'));
   const pathways = element('div', '', 'obs-pathways');
   const resources = [
-    ['publications.html', 'Publications', 'Manuscripts and the research record', 'publications'],
-    ['visual-atlas.html', 'Visual atlas', 'Figures, models, and experimental results', 'visual-atlas'],
-    ['sources.html', 'Sources and reproducibility', 'Proofs, code, and data', 'sources'],
-    ['laboratory.html', 'Laboratory', 'Explore the models interactively', 'laboratory']
+    ['publications.html', 'Publications', 'Manuscripts and the research record'],
+    ['visual-atlas.html', 'Visual atlas', 'Figures, models, and experimental results'],
+    ['sources.html', 'Sources and reproducibility', 'Proofs, code, and data'],
+    ['laboratory.html', 'Laboratory', 'Explore the models interactively']
   ];
-  resources.forEach(([href, name, description, art]) => {
+  resources.forEach(([href, name, description]) => {
     if (href === slug + '.html') return;
     const link = element('a');
     link.href = href;
-    const image = element('img');
-    image.src = 'assets/research-art/' + art + '.webp';
-    image.alt = '';
-    image.loading = 'lazy';
-    link.append(image, element('strong', name), element('span', description));
+    link.append(element('strong', name), element('span', description));
     pathways.append(link);
   });
   onward.append(pathways);
@@ -589,18 +568,16 @@
     });
 
     function illustrateSections() {
-      const exclusions = '.hero, .rv-hero, .observatory, .obs-visual-story, .reader-trail';
-      const headings = main.querySelectorAll(':scope > h2, article > h2, section > h2, section > .section-head > h2');
-      for (const heading of headings) {
-        if (heading.closest(exclusions)) continue;
+      for (const section of main.querySelectorAll('section[data-section-art]')) {
+        const heading = section.querySelector(':scope > h2, :scope > .section-head > h2');
+        if (!heading) continue;
         const name = heading.textContent.replace(/#$/, '').trim();
-        if (!name) continue;
-        const art = visualFor(`${name} ${heading.closest('section')?.id || ''}`);
+        const art = section.dataset.sectionArt;
         const trigger = element('button', '', 'obs-section-visual');
         trigger.type = 'button';
         trigger.setAttribute('aria-label', 'View illustration for ' + name);
         trigger.setAttribute('aria-haspopup', 'dialog');
-        const image = artThumbnail(art);
+        const image = artThumbnail(art, 'section-art');
         trigger.append(image);
         trigger.addEventListener('click', () => showFigure(image, `Conceptual artwork for ${name}`));
         const introduction = heading.parentElement.matches('.section-head')

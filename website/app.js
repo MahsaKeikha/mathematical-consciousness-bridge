@@ -330,7 +330,7 @@
       </a>`;
     const previousHtml = previous
       ? card(previous.file, previous.file.replace(/\.html$/, ''), 'Previous', previous.label)
-      : card(OBSERVER_REPO, 'observer-research', 'Research I', 'Observer Mathematics');
+      : card(OBSERVER_REPO, 'worldtube-handoff', 'Research I', 'Observer Mathematics');
     const nextHtml = next
       ? card(next.file, next.file.replace(/\.html$/, ''), 'Next', next.label)
       : card(MEASUREMENT_REPO, 'measurement-science', 'Research III', 'Measurement Science Repository');

@@ -156,12 +156,11 @@ html body.has-observatory main .obs-onward h2 { color: inherit; font-size: 1.15r
 .obs-pathways { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; }
 .has-observatory .obs-pathways a {
   display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr);
   align-content: center;
   align-items: center;
   min-width: 0;
   gap: .12rem .45rem;
-  padding: .35rem;
+  padding: .55rem .7rem;
   background: #121e31;
   border: 1px solid #415573;
   border-radius: .65rem;
@@ -169,7 +168,6 @@ html body.has-observatory main .obs-onward h2 { color: inherit; font-size: 1.15r
   text-decoration: none;
 }
 .has-observatory .obs-pathways a:is(:hover,:focus-visible) { border-color: var(--obs-accent); }
-.obs-pathways img { display: block; grid-row: span 2; width: 100%; height: 2.85rem; object-fit: cover; border-radius: .35rem; }
 .obs-pathways strong { color: var(--obs-accent); font: 700 .87rem/1.25 system-ui, sans-serif; }
 .obs-pathways span { font-size: .74rem; line-height: 1.25; }
 
@@ -663,13 +661,12 @@ html body.has-observatory .obs-pathways strong { color: var(--accent); }
   object-fit: cover;
   border-radius: .25rem;
 }
-.has-observatory .obs-story-actions button,
 .has-observatory .obs-search-list a:has(.obs-thumbnail) {
   display: flex;
   align-items: center;
   gap: .65rem;
 }
-.has-observatory .obs-modes button,
+.has-observatory .obs-modes button:has(img),
 .has-observatory #iv-explorer .iv-tabs button,
 .has-observatory #processor-modes button {
   position: relative;
@@ -693,7 +690,7 @@ html body.has-observatory .obs-pathways strong { color: var(--accent); }
   object-fit: cover;
   border-radius: 0;
 }
-.has-observatory :is(.obs-modes, #iv-explorer .iv-tabs, #processor-modes) button::before {
+.has-observatory :is(.obs-modes, #iv-explorer .iv-tabs, #processor-modes) button:has(img)::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -710,15 +707,9 @@ html body.has-observatory .obs-pathways strong { color: var(--accent); }
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
 }
-.has-observatory .obs-story-actions button { padding: .3rem .5rem; }
-.obs-story-actions button .obs-thumbnail {
-  inline-size: clamp(4.15rem, 8vw, 6.25rem);
-  block-size: 2.8rem;
-  flex-shrink: 0;
-}
 .obs-illustrated-heading {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, clamp(15rem, 30vw, 23rem));
+  grid-template-columns: minmax(0, 1fr) minmax(0, clamp(15rem, 27vw, 19rem));
   align-items: center;
   gap: clamp(.8rem, 2.75vw, 2.5rem);
   margin-block-end: clamp(.75rem, 1.5vw, 1.25rem);
@@ -741,7 +732,7 @@ html body.has-observatory main .obs-illustrated-heading > .section-head {
 .obs-section-visual .obs-thumbnail {
   inline-size: 100%;
   block-size: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 1;
   object-fit: contain;
 }
 @media (max-width: 680px) {
@@ -749,7 +740,7 @@ html body.has-observatory main .obs-illustrated-heading > .section-head {
     grid-template-columns: minmax(0, 1fr);
     gap: .65rem;
   }
-  .obs-section-visual { max-inline-size: 23rem; }
+  .obs-section-visual { max-inline-size: 19rem; }
 }
 .obs-section-visual:is(:hover,:focus-visible) { border-color: var(--accent); }
 .obs-section-visual::after {
@@ -761,4 +752,12 @@ html body.has-observatory main .obs-illustrated-heading > .section-head {
   background: #081425;
   color: #edf4ff;
   font: 700 .8rem/1.2 system-ui, sans-serif;
+}
+
+/* The active processor stage already displays its artwork in the panel below. */
+#processor-modes button[aria-pressed="true"] > img { visibility: hidden; }
+
+.obs-related-reading {
+  width: min(calc(100% - 2rem), 68rem);
+  margin: .75rem auto;
 }
