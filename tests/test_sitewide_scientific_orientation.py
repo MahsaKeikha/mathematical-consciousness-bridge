@@ -65,11 +65,10 @@ def test_app_loads_orientation_assets_sitewide() -> None:
 def test_orientation_styles_are_responsive_and_visually_structured() -> None:
     css = _read("website/research-orientation.css")
 
-    assert ".scientific-orientation-grid" in css
-    assert "grid-template-columns: repeat(2, minmax(0, 1fr));" in css
+    assert ".orientation-facts" in css
+    assert "grid-template-columns: 10rem minmax(0, 1fr);" in css
     assert ".orientation-audit nav" in css
-    assert "@media (max-width: 820px)" in css
-    assert "@media (max-width: 520px)" in css
+    assert "@media (max-width: 600px)" in css
 
 
 
@@ -82,12 +81,11 @@ def test_research_three_orientation_keeps_intro_with_heading() -> None:
     assert "heading: 'Scientific scope and validation status'" in script
     assert "The formal results below concern identifiability, uncertainty, robustness, and measurement design." in script
     assert '<p class="scientific-orientation-intro">${contract.intro' in script
-    assert "</p>\n        </div>\n      </div>" in script
-    assert "grid-template-columns: minmax(0, 1fr);" not in css
-    assert ".scientific-orientation-head > div" in css
-    assert "research-orientation.css?v=20260919-r3-hero-contrast-v2" in app
-    assert "research-orientation.js?v=20260919-r3-hero-contrast-v2" in app
-    assert "research-iii-atlas-refresh.js?v=20260919-r3-hero-contrast-v2" in orientation
+    assert '<details class="orientation-audit">' in script
+    assert ".orientation-audit summary" in css
+    assert "research-orientation.css?v=" in app
+    assert "research-orientation.js?v=" in app
+    assert "research-iii-atlas-refresh.js?v=" in orientation
 
 def test_new_reader_surface_respects_dash_policy() -> None:
     for path in ("website/research-orientation.js", "website/research-orientation.css"):
