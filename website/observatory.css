@@ -264,13 +264,21 @@ html body.has-observatory :is(.topbar, .rv-header, footer, .nav-dropdown-menu) {
   color: var(--ink);
   border-color: var(--line);
 }
-html body.has-observatory :is(.topbar .brand, .top-level-link, .nav-dropbtn, .nav-dropdown-item, .nav-dropdown-item > small) {
+html body.has-observatory :is(.topbar .brand, .top-level-link, .nav-dropbtn, .nav-dropdown-item) {
   color: var(--ink) !important;
 }
 html body.has-observatory :is(.top-level-link, .nav-dropbtn, .nav-dropdown-item):is(:hover, :focus-visible, [aria-current="page"]) {
   background: var(--soft) !important;
   color: var(--accent) !important;
 }
+
+html body.has-observatory .nav-dropdown-item .nav-card-copy > span,
+html body.has-observatory .nav-dropdown-item > span:not(.nav-card-copy) {
+  color: var(--accent) !important;
+}
+html body.has-observatory .nav-dropdown-item strong { color: var(--ink) !important; }
+html body.has-observatory .nav-dropdown-item small { color: var(--muted) !important; }
+html body.has-observatory .nav-dropdown-item[aria-current="page"] strong { color: var(--accent) !important; }
 
 html body.has-observatory main :is(
   .compact-hero, .platform-method, .boundary, .card, .result, .flow-node,
