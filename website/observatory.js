@@ -603,7 +603,12 @@
         const image = artThumbnail(art);
         trigger.append(image);
         trigger.addEventListener('click', () => showFigure(image, `Conceptual artwork for ${name}`));
-        heading.before(trigger);
+        const introduction = heading.parentElement.matches('.section-head')
+          ? heading.parentElement
+          : heading;
+        const layout = element('div', '', 'obs-illustrated-heading');
+        introduction.before(layout);
+        layout.append(introduction, trigger);
       }
 
       main.querySelectorAll('#iv-explorer .iv-tabs button[data-ivmodule]').forEach((button, index) => {

@@ -61,7 +61,7 @@ ASSET_VERSION = "20261204-illustrated-endings-v2"
 SCRIPT_TAG = f'<script defer src="app.js?v={ASSET_VERSION}-illustrated-workbenches"></script>'
 READER_LINKS_SCRIPT_TAG = f'<script defer src="reader-links.js?v={ASSET_VERSION}-overview-hierarchy"></script>'
 FOOTER_SCRIPT_TAG = '<script defer src="footer.js"></script>'
-BASE_STYLE_TAG = f'<link rel="stylesheet" href="styles.css?v={ASSET_VERSION}" />'
+BASE_STYLE_TAG = f'<link rel="stylesheet" href="styles.css?v={ASSET_VERSION}-section-art" />'
 NAVIGATION_STYLE_TAG = '<link rel="stylesheet" href="navigation.css" />'
 NAVIGATION_V2_STYLE_TAG = (
     f'<link rel="stylesheet" href="navigation-v2.css?v={ASSET_VERSION}" />'
