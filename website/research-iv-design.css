@@ -227,7 +227,6 @@ body.research-iv {
 .research-iv.rv-lab-page .rv-module-grid p { margin-block: .3rem; }
 .research-iv.rv-lab-page .iv-tabs { margin-block: .7rem .55rem; gap: .4rem; }
 .research-iv.rv-lab-page .iv-tabs button { min-height: 44px; padding: .35rem .6rem; }
-.research-iv.rv-lab-page #processor-modes img { width: 2.3rem; height: 1.6rem; object-fit: cover; }
 .research-iv.rv-lab-page .iv-foundation-card .rv-card-image { height: clamp(4rem, 9vw, 7rem); }
 .research-iv.rv-lab-page .iv-foundation-card h3 { min-height: 0; font-size: 1rem !important; margin-block: .7rem .35rem; }
 .research-iv.rv-lab-page .rv-experiment-image {

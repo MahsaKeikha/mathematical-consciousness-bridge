@@ -44,9 +44,8 @@
   cursor: pointer;
 }
 .has-observatory .obs-modes button[aria-pressed="true"] {
-  background: var(--obs-accent);
-  color: #0c1726;
-  border-color: transparent;
+  border-color: var(--obs-accent);
+  box-shadow: inset 0 -3px var(--obs-accent);
 }
 .obs-stage {
   display: grid;
@@ -664,14 +663,59 @@ html body.has-observatory .obs-pathways strong { color: var(--accent); }
   object-fit: cover;
   border-radius: .25rem;
 }
-.has-observatory :is(.obs-modes,.obs-story-actions) button,
-.has-observatory .obs-search-list a:has(.obs-thumbnail),
-.has-observatory #iv-explorer .iv-tabs button:has(.obs-thumbnail) {
+.has-observatory .obs-story-actions button,
+.has-observatory .obs-search-list a:has(.obs-thumbnail) {
   display: flex;
   align-items: center;
-  gap: .5rem;
+  gap: .65rem;
 }
-.has-observatory .obs-modes button { text-align: start; padding-inline: .5rem; }
+.has-observatory .obs-modes button,
+.has-observatory #iv-explorer .iv-tabs button,
+.has-observatory #processor-modes button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: end;
+  text-align: start;
+  min-height: clamp(3.7rem, 6vw, 5.25rem);
+  padding: .52rem .65rem;
+  color: #f3f9ff;
+  background: #14243c;
+}
+
+.has-observatory :is(.obs-modes, #iv-explorer .iv-tabs, #processor-modes) button > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+.has-observatory :is(.obs-modes, #iv-explorer .iv-tabs, #processor-modes) button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, #060d19 10%, #081529c9 43%, #0d213135 80%);
+}
+.has-observatory :is(#iv-explorer .iv-tabs, #processor-modes) button[aria-pressed="true"] {
+  color: #f3f9ff;
+  background: #172b40;
+  border-color: var(--accent);
+  box-shadow: inset 0 -3px var(--accent);
+}
+.has-observatory :is(#iv-explorer .iv-tabs, #processor-modes) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+}
+.has-observatory .obs-story-actions button { padding: .3rem .5rem; }
+.obs-story-actions button .obs-thumbnail {
+  inline-size: clamp(4.15rem, 8vw, 6.25rem);
+  block-size: 2.8rem;
+  flex-shrink: 0;
+}
 .obs-section-visual {
   float: inline-end;
   position: relative;
@@ -683,8 +727,8 @@ html body.has-observatory .obs-pathways strong { color: var(--accent); }
   cursor: zoom-in;
 }
 .obs-section-visual .obs-thumbnail {
-  inline-size: clamp(3.5rem, 6vw, 5.5rem);
-  block-size: 2.9rem;
+  inline-size: clamp(4.35rem, 8vw, 7rem);
+  block-size: clamp(3rem, 4.5vw, 4rem);
 }
 .obs-section-visual:is(:hover,:focus-visible) { border-color: var(--accent); }
 .obs-section-visual::after {
@@ -696,7 +740,4 @@ html body.has-observatory .obs-pathways strong { color: var(--accent); }
   background: #081425;
   color: #edf4ff;
   font: 700 .8rem/1.2 system-ui, sans-serif;
-}
-@media (max-width: 430px) {
-  .obs-modes .obs-thumbnail { inline-size: 1.85rem; block-size: 1.35rem; }
 }
