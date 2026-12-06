@@ -761,3 +761,116 @@ html body.has-observatory main .obs-illustrated-heading > .section-head {
   width: min(calc(100% - 2rem), 68rem);
   margin: .75rem auto;
 }
+
+/* Keep the reading surfaces consistent while giving each program its own accent. */
+html body.has-observatory {
+  --program-light: #8fdef5;
+  --program-halo: #163a57;
+  background:
+    radial-gradient(ellipse 65rem 35rem at 82% 0%, var(--program-halo), transparent),
+    var(--bg);
+}
+html body.has-observatory[data-research-program="2"] {
+  --program-light: #ffcf98;
+  --program-halo: #45304b;
+}
+html body.has-observatory[data-research-program="3"] {
+  --program-light: #a8efcb;
+  --program-halo: #193d42;
+}
+html body.has-observatory[data-research-program="4"] {
+  --program-light: #d1bcff;
+  --program-halo: #322653;
+}
+html body.has-observatory main :is(.platform-visual-intro .eyebrow, .obs-visual-story .obs-kicker) {
+  color: var(--program-light);
+}
+html body.has-observatory :focus-visible {
+  outline: 2px solid var(--program-light);
+  outline-offset: 3px;
+}
+
+.obs-reading-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .obs-reading-progress {
+      display: block;
+      position: fixed;
+      z-index: 100;
+      inset: 0 0 auto;
+      height: 3px;
+      pointer-events: none;
+      background: linear-gradient(90deg, var(--program-light), #b8bdfd);
+      transform-origin: left;
+      animation: obs-page-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+    @keyframes obs-page-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+  }
+}
+
+html body.has-observatory main > .hero.platform-home {
+  background:
+    radial-gradient(ellipse 55% 105% at 78% 30%, #293a6a 0%, transparent 90%),
+    linear-gradient(115deg, #0b1220, #111f36 70%, #0a1324);
+}
+html body.has-observatory .platform-home .platform-art {
+  border-color: #5b7194;
+  box-shadow: 0 1.5rem 3.5rem #040810c9, 0 0 2.25rem #70b1ff28;
+}
+html body.has-observatory .platform-home .platform-art img {
+  max-height: 25rem;
+}
+html body.has-observatory .research-program-index .program-art-preview {
+  height: clamp(5.6rem, 10vw, 9rem);
+}
+html body.has-observatory .research-program-index .research-program-card:is(:hover, :focus-visible) .program-art-preview img {
+  transform: scale(1.04);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .research-program-index .program-art-preview img { transition: transform .25s ease, opacity .25s ease; }
+}
+
+.has-observatory .observatory {
+  border-color: color-mix(in srgb, var(--obs-accent) 28%, #34455d);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--obs-accent) 9%, #111a2b), #0b1424 65%);
+}
+.obs-presets {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: .25rem 0 .55rem;
+}
+.obs-presets button {
+  min-height: 44px;
+  padding: .3rem .7rem;
+  border: 1px solid #4e6380;
+  border-radius: .45rem;
+  background: #16263d;
+  color: #ecf4ff;
+  font: 650 .8rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+.obs-presets button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  border-color: var(--obs-accent);
+  color: var(--obs-accent);
+  background: #1a2a42;
+}
+.obs-presets button:last-child { margin-inline-start: auto; }
+
+html body.has-observatory .research-program-index .research-program-card {
+  --card-light: #9ce6ff;
+}
+html body.has-observatory .research-program-index .research-program-card:nth-child(2) { --card-light: #ffcf98; }
+html body.has-observatory .research-program-index .research-program-card:nth-child(3) { --card-light: #a8efcb; }
+html body.has-observatory .research-program-index .research-program-card:nth-child(4) { --card-light: #d1bcff; }
+html body.has-observatory .research-program-index .research-program-card :is(.research-program-kicker, .research-program-cta) {
+  color: var(--card-light);
+}
+html body.has-observatory .research-program-index .research-program-card:is(:hover, :focus-visible) {
+  border-color: var(--card-light);
+}

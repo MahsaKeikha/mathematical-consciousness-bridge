@@ -18,6 +18,7 @@
       color: '#68e9fa',
       input: 'Measurement noise',
       min: 2, max: 28, initial: 8,
+      presets: [['Clear readings', 3], ['Noisy readings', 22]],
       axes: 'Position across the observed field · Relative likelihood',
       description: 'Two noisy sensors observe a point at positions 42 and 58. Adjust their shared uncertainty to see how combining both readings changes localization.',
       link: 'observer-research.html',
@@ -37,6 +38,7 @@
       color: '#f8cb8a',
       input: 'Difference between target means',
       min: 0, max: 60, initial: 32,
+      presets: [['Matching targets', 0], ['Separated targets', 45]],
       axes: 'Independently measured target · Relative density',
       description: 'Two hypothetical groups share a physical descriptor. Move their target distributions apart to construct a counterexample to sufficiency in this toy model.',
       link: 'research-map.html',
@@ -57,6 +59,7 @@
       color: '#adf2ba',
       input: 'Pairwise correlation (%)',
       min: 0, max: 90, initial: 35,
+      presets: [['Independent', 0], ['Strong dependence', 75]],
       axes: 'Sample mean · Relative density',
       description: 'Compare the sampling distribution of a mean under independence and under shared dependence. This model uses 40 equal-variance Gaussian observations.',
       link: 'measurement-science.html',
@@ -77,6 +80,7 @@
       color: '#cbb7ff',
       input: 'Disturbance strength',
       min: 0, max: 20, initial: 16,
+      presets: [['Calm conditions', 0], ['Strong disturbance', 20]],
       axes: 'Time steps · Position (dashed line is the travel limit)',
       description: 'Compare a controller with no travel limit against one whose actuator can brake to enforce a limit. The rollout illustrates a bounded control model used to pose questions about embodied systems.',
       link: 'research-iv.html',
@@ -116,6 +120,10 @@
   const currentPage = pages.find(([path]) => path === slug) || pages[0];
   document.body.classList.add('has-observatory');
   document.body.dataset.observatoryPage = slug;
+  document.body.dataset.researchProgram = String(currentPage[2] + 1);
+  const progress = element('div', '', 'obs-reading-progress');
+  progress.setAttribute('aria-hidden', 'true');
+  document.body.prepend(progress);
 
   function artThumbnail(art, folder = 'research-art') {
     const image = element('img', '', 'obs-thumbnail');
@@ -296,7 +304,22 @@
   label.append(parameter, value, slider);
   const result = element('p', '', 'obs-result');
   result.setAttribute('role', 'status');
-  plot.append(canvas, axes, legend, label, result);
+  const presets = element('div', '', 'obs-presets');
+  presets.setAttribute('role', 'group');
+  presets.setAttribute('aria-label', 'Model scenarios');
+  const presetValues = () => [...models[active].presets, ['Reset', models[active].initial]];
+  const presetButtons = Array.from({length: models[0].presets.length + 1}, (_, index) => {
+    const button = element('button');
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      settings[active] = presetValues()[index][1];
+      slider.value = settings[active];
+      updatePlot();
+    });
+    presets.append(button);
+    return button;
+  });
+  plot.append(canvas, axes, legend, label, presets, result);
   stage.append(reading, plot);
   lab.append(navigation, stage);
 
@@ -320,6 +343,9 @@
     const data = model.calculate(settings[active]);
     value.value = settings[active];
     result.textContent = data.result;
+    presetValues().slice(0, -1).forEach(([, setting], index) => {
+      presetButtons[index].setAttribute('aria-pressed', String(settings[active] === setting));
+    });
     draw(canvas, model, data);
   }
 
@@ -339,6 +365,9 @@
     slider.max = model.max;
     slider.value = settings[active];
     legend.replaceChildren(...data.legend.map(name => element('li', name)));
+    presetValues().forEach(([label], index) => {
+      presetButtons[index].textContent = label;
+    });
     updatePlot();
   }
 
