@@ -8,9 +8,9 @@
   <link rel="stylesheet" href="styles.css" />
   <script defer src="app.js"></script>
   <script defer src="laboratory.js?v=1"></script>
-  <link rel="stylesheet" href="platform.css?v=compact-links" />
+  <link rel="stylesheet" href="platform.css?v=illustrated-workbenches" />
 <link rel="icon" type="image/png" href="assets/nav/laboratory.png" />
-<link rel="stylesheet" href="observatory.css?v=11">
+<link rel="stylesheet" href="observatory.css?v=12">
 <script defer src="observatory.js?v=6"></script>
 </head>
 <body class="platform-page">
@@ -52,44 +52,46 @@
       <div class="section-head">
         <p class="eyebrow">Research II · Illustrative model</p>
         <h2>When does a descriptor lose target-relevant information?</h2>
-        <p>Two physical states share a descriptor <var>D</var> = <var>d</var>. Change the difference between their target rates and vary the accuracy of a separate readout. The chart shows exact population probabilities for this binary model.</p>
+        <p>Two states share descriptor <var>D</var> = <var>d</var>. Change the target gap and readout noise to see the exact probabilities for each state.</p>
       </div>
-      <div class="platform-model">
-        <fieldset class="model-controls">
-          <legend>Model parameters</legend>
-          <label for="model-gap">Target probability difference <output id="model-gap-value" for="model-gap">0.60</output></label>
-          <input id="model-gap" type="range" min="0" max="1" value="0.60" step="0.01" />
-          <label for="model-flip">Readout flip probability <output id="model-flip-value" for="model-flip">0.15</output></label>
-          <input id="model-flip" type="range" min="0" max="0.5" value="0.15" step="0.01" />
-          <button type="button" id="model-reset" class="button">Reset parameters</button>
-        </fieldset>
-        <div class="model-results">
-          <div class="model-gaps" aria-live="polite" aria-atomic="true">
-            <div><span>Target difference</span><strong id="model-true-gap">0.60</strong></div>
-            <div><span>Readout difference</span><strong id="model-observed-gap">0.42</strong></div>
+      <div class="model-workbench">
+        <div class="platform-model">
+          <fieldset class="model-controls">
+            <legend>Model parameters</legend>
+            <label for="model-gap">Target probability difference <output id="model-gap-value" for="model-gap">0.60</output></label>
+            <input id="model-gap" type="range" min="0" max="1" value="0.60" step="0.01" />
+            <label for="model-flip">Readout flip probability <output id="model-flip-value" for="model-flip">0.15</output></label>
+            <input id="model-flip" type="range" min="0" max="0.5" value="0.15" step="0.01" />
+            <button type="button" id="model-reset" class="button">Reset parameters</button>
+          </fieldset>
+          <div class="model-results">
+            <div class="model-gaps" aria-live="polite" aria-atomic="true">
+              <div><span>Target difference</span><strong id="model-true-gap">0.60</strong></div>
+              <div><span>Readout difference</span><strong id="model-observed-gap">0.42</strong></div>
+            </div>
+            <table class="model-chart">
+              <caption>Probability of a positive target or readout</caption>
+              <thead><tr><th scope="col">Physical state</th><th scope="col">Target</th><th scope="col">Readout</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">State −</th><td style="--probability:20%">20%</td><td style="--probability:29%">29%</td></tr>
+                <tr><th scope="row">State +</th><td style="--probability:80%">80%</td><td style="--probability:71%">71%</td></tr>
+              </tbody>
+            </table>
           </div>
-          <table class="model-chart">
-            <caption>Probability of a positive target or readout</caption>
-            <thead><tr><th scope="col">Physical state</th><th scope="col">Target</th><th scope="col">Readout</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">State −</th><td style="--probability:20%">20%</td><td style="--probability:29%">29%</td></tr>
-              <tr><th scope="row">State +</th><td style="--probability:80%">80%</td><td style="--probability:71%">71%</td></tr>
-            </tbody>
-          </table>
         </div>
+        <figure class="platform-art platform-context-art" data-research-art>
+          <a class="platform-art-open" href="assets/research-art/readout-channel.webp" aria-label="Enlarge artwork: How a noisy readout can obscure a target difference">
+            <img data-static-image src="assets/research-art/readout-channel.webp" width="830" height="464" alt="Cyan and violet peaks converge across an illustrated readout plane." loading="lazy" decoding="async" />
+            <span class="platform-art-enlarge" aria-hidden="true">Enlarge artwork</span>
+          </a>
+          <figcaption>
+            <span class="platform-art-caption">How a noisy readout can obscure a target difference</span>
+            <span class="platform-art-credit">Concept illustration</span>
+            <a class="platform-art-related" href="research-ii-paper.html">Read the sufficiency evidence guide</a>
+          </figcaption>
+        </figure>
       </div>
-      <figure class="platform-art platform-context-art" data-research-art>
-        <a class="platform-art-open" href="assets/research-art/readout-channel.webp" aria-label="Enlarge artwork: How a noisy readout can obscure a target difference">
-          <img data-static-image src="assets/research-art/readout-channel.webp" width="830" height="464" alt="Cyan and violet peaks converge across an illustrated readout plane." loading="lazy" decoding="async" />
-          <span class="platform-art-enlarge" aria-hidden="true">Enlarge artwork</span>
-        </a>
-        <figcaption>
-          <span class="platform-art-caption">How a noisy readout can obscure a target difference</span>
-          <span class="platform-art-credit">Concept illustration</span>
-          <a class="platform-art-related" href="research-ii-paper.html">Read the sufficiency evidence guide</a>
-        </figcaption>
-      </figure>
-      <details class="platform-method" open>
+      <details class="platform-method">
         <summary>Derivation and interpretation</summary>
         <p>Let the target <var>T</var> have conditional rates <var>p</var><sub>−</sub> = (1 − δ)/2 and <var>p</var><sub>+</sub> = (1 + δ)/2, with δ between 0 and 1. A symmetric channel independently flips the target with probability η between 0 and ½.</p>
         <div class="equation">

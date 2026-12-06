@@ -58,7 +58,7 @@ FULL_SITE_SURFACES = (
 )
 
 ASSET_VERSION = "20261204-illustrated-endings-v2"
-SCRIPT_TAG = f'<script defer src="app.js?v={ASSET_VERSION}-overview-hierarchy"></script>'
+SCRIPT_TAG = f'<script defer src="app.js?v={ASSET_VERSION}-illustrated-workbenches"></script>'
 READER_LINKS_SCRIPT_TAG = f'<script defer src="reader-links.js?v={ASSET_VERSION}-overview-hierarchy"></script>'
 FOOTER_SCRIPT_TAG = '<script defer src="footer.js"></script>'
 BASE_STYLE_TAG = f'<link rel="stylesheet" href="styles.css?v={ASSET_VERSION}" />'
@@ -78,7 +78,7 @@ READER_EXPERIENCE_STYLE_TAG = (
     f'<link rel="stylesheet" href="reader-experience-v2.css?v={ASSET_VERSION}" />'
 )
 
-PLATFORM_STYLE_TAG = f'<link rel="stylesheet" href="platform.css?v={ASSET_VERSION}-compact-links" />'
+PLATFORM_STYLE_TAG = f'<link rel="stylesheet" href="platform.css?v={ASSET_VERSION}-illustrated-workbenches" />'
 PLATFORM_STYLE_PATTERN = re.compile(
     r'<link\s+rel="stylesheet"\s+href="platform\.css(?:\?v=[^"]+)?"\s*/?>'
 )

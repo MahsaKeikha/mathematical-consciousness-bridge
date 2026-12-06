@@ -213,34 +213,42 @@ body.research-iv main > .rv-hero h1 em { color: #d7f590; }
 .platform-cards a { text-decoration: underline; }
 .platform-protocol { padding-left: 1.5rem; max-width: 77ch; }
 .platform-protocol li { padding: .7rem 0 .7rem .3rem; border-bottom: 1px solid var(--line); }
+.model-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: start;
+  gap: .85rem;
+}
+
 .platform-model {
   display: grid;
-  grid-template-columns: minmax(220px, 1fr) minmax(0, 1.6fr);
-  gap: clamp(1.25rem, 3.5vw, 3.25rem);
-  padding: clamp(1rem, 3.3vw, 2.75rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: .85rem;
+  padding: .9rem;
+  font-size: .88rem;
   background: #102238;
   color: #edf6ff;
   border-radius: .7rem;
 }
 .model-controls { padding: 0; margin: 0; min-width: 0; border: 0; }
-.model-controls legend { margin-bottom: .75rem; color: #95dce9; font-weight: 700; }
+.model-controls legend { margin-bottom: .4rem; color: #95dce9; font-weight: 700; }
 .model-controls label { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
 .model-controls output { color: #95dce9; font-variant-numeric: tabular-nums; }
-.model-controls input { display: block; width: 100%; margin: .6rem 0 1.2rem; accent-color: #91e2ea; }
-.model-controls button { cursor: pointer; }
-.model-gaps { display: grid; grid-template-columns: repeat(2, 1fr); gap: .8rem; margin-bottom: 1rem; }
-.model-gaps > div { padding: .65rem .8rem; border: 1px solid #5d768e; border-radius: .4rem; }
-.model-gaps strong { display: block; font: 2rem/1.2 Georgia, serif; color: #95dce9; }
-.model-gaps span { font-size: .88rem; }
+.model-controls input { display: block; width: 100%; margin: 0 0 .2rem; min-height: 30px; accent-color: #91e2ea; }
+.model-controls button { cursor: pointer; font-size: .85rem; min-height: 44px; padding: .35rem .65rem; }
+.model-gaps { display: grid; grid-template-columns: repeat(2, 1fr); gap: .55rem; margin-bottom: .4rem; }
+.model-gaps > div { padding: .25rem .45rem; border-left: 2px solid #55819c; background: #132a42; }
+.model-gaps strong { display: block; font: 650 1.2rem/1.2 system-ui, sans-serif; font-variant-numeric: tabular-nums; color: #95dce9; }
+.model-gaps span { font-size: .76rem; }
 body main .platform-model .model-chart { width: 100%; min-width: 0; color: #edf6ff; border-collapse: collapse; background: transparent; }
 body main .platform-model .model-chart :is(th, td) {
   color: inherit;
   text-align: left;
-  padding: .55rem .4rem;
+  padding: .3rem .35rem .45rem;
   border: 0;
   border-bottom: 1px solid #5d768e;
   background: transparent;
-  font-size: .92rem;
+  font-size: .8rem;
 }
 body main .platform-model .model-chart td {
   width: 34%;
@@ -250,7 +258,7 @@ body main .platform-model .model-chart td {
 body main .platform-model .model-chart td:last-child {
   background-image: linear-gradient(to right, #91e2ea var(--probability), transparent var(--probability));
 }
-.model-chart caption { text-align: left; color: #c8d9e9; padding-bottom: .45rem; }
+.model-chart caption { text-align: left; color: #c8d9e9; padding-bottom: .22rem; font-size: .8rem; }
 .platform-method { margin-top: 1.5rem; border: 1px solid var(--line); padding: 1rem 1.25rem; background: white; border-radius: .5rem; }
 .platform-method summary { cursor: pointer; font-weight: 700; }
 .platform-method[open] summary { margin-bottom: .85rem; }
@@ -421,7 +429,7 @@ body main > .hero[data-research-theme] .platform-visual-copy > .eyebrow {
 .platform-art-dialog-controls {
   display: flex;
   justify-content: flex-end;
-  padding: .55rem .75rem;
+  padding: clamp(.75rem, 2vw, 1.5rem);
 }
 
 .platform-art-dialog-controls button {
@@ -498,8 +506,13 @@ body main > .hero[data-research-theme] .platform-visual-copy > .eyebrow {
   max-width: 40rem;
 }
 
-.platform-model + .platform-context-art {
-  margin: 1.5rem auto;
+.model-workbench .platform-context-art {
+  margin: 0;
+}
+
+@media (max-width: 1000px) {
+  .model-workbench { grid-template-columns: minmax(0, 1fr); }
+  .model-workbench .platform-context-art { justify-self: center; }
 }
 
 @media (max-width: 760px) {
@@ -701,10 +714,10 @@ body .has-illustrated-nav .brand {
   .research-iv .rv-header nav img { width: 45px; height: 25px; }
 }
 
-/* Compact illustrated links at section transitions and page endings. */
+/* Prominent research artwork and illustrated links at page endings. */
 main .lower-research-art {
   display: grid;
-  grid-template-columns: minmax(0, clamp(6rem, 20vw, 13rem)) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   width: min(calc(100% - 2rem), 68rem);
   margin: 1rem auto;
   background: linear-gradient(145deg, #142942, #081527);
@@ -714,7 +727,7 @@ main .lower-research-art {
 main .lower-research-art .platform-art-open { align-self: stretch; }
 
 main .lower-research-art img {
-  height: clamp(6rem, 12vw, 8rem);
+  height: clamp(10rem, 19vw, 16rem);
   object-fit: cover;
 }
 
@@ -731,11 +744,11 @@ main .lower-research-art figcaption {
   align-items: flex-start;
   justify-content: center;
   gap: .25rem;
-  padding: .55rem .75rem;
+  padding: clamp(.75rem, 2vw, 1.5rem);
 }
 
 main .lower-research-art .platform-art-caption {
-  font: 600 clamp(.9rem, 1.3vw, 1.15rem)/1.25 system-ui, sans-serif;
+  font: 600 clamp(1rem, 1.7vw, 1.35rem)/1.25 system-ui, sans-serif;
 }
 
 main .lower-research-art :is(.platform-art-credit, .platform-art-related) {
@@ -771,7 +784,7 @@ main .reader-trail-illustrated .reader-trail-grid {
 
 main .reader-trail-illustrated .trail-card {
   display: grid;
-  grid-template-columns: 3.35rem minmax(0, 1fr);
+  grid-template-columns: clamp(4.75rem, 8vw, 7rem) minmax(0, 1fr);
   align-items: center;
   gap: .55rem;
   min-height: 0;
@@ -791,7 +804,7 @@ main .reader-trail-illustrated .trail-card:is(:hover, :focus-visible) {
 .reader-trail-illustrated .trail-card img {
   display: block;
   width: 100%;
-  height: 2.9rem;
+  height: clamp(3.6rem, 5.8vw, 4.75rem);
   object-fit: cover;
   border-radius: .3rem;
 }
@@ -814,5 +827,6 @@ main .reader-trail-illustrated .trail-card span {
 }
 
 @media (max-width: 670px) {
+  main .lower-research-art { grid-template-columns: minmax(0, 1fr); }
   main .reader-trail-illustrated .reader-trail-grid { grid-template-columns: 1fr; }
 }
