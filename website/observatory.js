@@ -117,6 +117,39 @@
   document.body.classList.add('has-observatory');
   document.body.dataset.observatoryPage = slug;
 
+  const visualTopics = [
+    [/assurance|safety|constraint/, 'assurance-envelope'],
+    [/robot|embodied|actuator|kinematic|navigation|motion/, 'robotics-workspace'],
+    [/neural|neuro|cortical|cognitive/, 'cortical-probe'],
+    [/electromagnet|source identifi|inverse|reconstruction/, 'source-reconstruction'],
+    [/transport|replication|multisite|missingness/, 'transportability-art'],
+    [/sequential|certification|anytime|e-values|p100/, 'evidence-rounds'],
+    [/falsif|sufficien|counterexample|collision/, 'shared-shadow'],
+    [/theorem|proposition|frontier|dependency/, 'theorem-branches'],
+    [/source|provenance|citation|publication|reproducib/, 'provenance-archive'],
+    [/observer|world.tube|stochastic|subsystem/, 'observer-path'],
+    [/spacetime|physics|quantum/, 'spacetime-structure'],
+    [/measurement|signal|channel|identifi/, 'readout-channel'],
+    [/experiment|laboratory|simulation|test/, 'verification-workbench'],
+    [/lineage|program|connect/, 'scientific-handoff'],
+    [/guide|reading|overview|question/, 'reading-steps']
+  ];
+
+  function visualFor(text) {
+    return visualTopics.find(([pattern]) => pattern.test(text.toLowerCase()))?.[1] || currentPage[0];
+  }
+
+  function artThumbnail(art, folder = 'research-art') {
+    const image = element('img', '', 'obs-thumbnail');
+    image.src = `assets/${folder}/${art}.webp`;
+    image.alt = '';
+    image.width = 80;
+    image.height = 48;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    return image;
+  }
+
   function addExplorer() {
     const dock = element('nav', '', 'obs-reader-dock');
     dock.setAttribute('aria-label', 'Reading tools');
@@ -156,24 +189,26 @@
       return Array.from(main.querySelectorAll('h2')).filter(heading => heading.getClientRects().length).map((heading, index) => {
         const target = heading;
         target.id ||= `observatory-section-${index}`;
-        return [heading.textContent.trim(), '#' + target.id];
+        const name = heading.textContent.replace(/#$/, '').trim();
+        return [name, '#' + target.id, visualFor(`${name} ${heading.closest('section')?.id || ''}`)];
       }).filter(([name]) => name);
     }
     function update() {
       const term = input.value.trim().toLowerCase();
       list.replaceChildren();
       const options = [
-        ...getSections().map(([name, href]) => [name, href, 'On this page']),
-        ...(sectionsOnly ? [] : pages.map(([path, name]) => [name, path + '.html', 'Pages']))
+        ...getSections().map(([name, href, art]) => [name, href, 'On this page', art]),
+        ...(sectionsOnly ? [] : pages.map(([path, name]) => [name, path + '.html', 'Pages', path]))
       ];
       let count = 0;
       let group;
-      for (const [name, href, category] of options) {
+      for (const [name, href, category, art] of options) {
         if (!`${name} ${href}`.toLowerCase().includes(term)) continue;
         if (category !== group) list.append(element('h3', category));
         group = category;
         count++;
-        const link = element('a', name);
+        const link = element('a');
+        link.append(artThumbnail(art), element('span', name));
         link.href = href;
         if (href === slug + '.html') link.setAttribute('aria-current', 'page');
         if (href.startsWith('#')) link.addEventListener('click', () => {
@@ -289,7 +324,8 @@
   let active = currentPage[2];
   const settings = models.map(model => model.initial);
   const buttons = models.map((model, index) => {
-    const button = element('button', model.name);
+    const button = element('button');
+    button.append(artThumbnail(model.art), element('span', model.name));
     button.type = 'button';
     button.addEventListener('click', () => {
       active = index;
@@ -393,8 +429,9 @@
   const storyActions = element('div', '', 'obs-story-actions');
   storyActions.setAttribute('role', 'group');
   storyActions.setAttribute('aria-label', 'Illustrated research steps');
-  const storyButtons = story.chapters.map(([name], index) => {
-    const button = element('button', name);
+  const storyButtons = story.chapters.map(([name, art], index) => {
+    const button = element('button');
+    button.append(artThumbnail(art), element('span', name));
     button.type = 'button';
     button.addEventListener('click', () => showChapter(index));
     storyActions.append(button);
@@ -507,7 +544,7 @@
   const figures = Array.from(main.querySelectorAll('figure img')).filter(image =>
     !image.closest('button, .observatory, .obs-onward, .platform-art-open') && image.closest('figure').querySelector('figcaption')
   );
-  if (figures.length) {
+  function addFigureViewer() {
     const viewer = element('dialog', '', 'obs-dialog obs-figure-dialog');
     viewer.setAttribute('aria-label', 'Research figure viewer');
     const controls = element('div', '', 'obs-dialog-head');
@@ -531,22 +568,51 @@
       zoom.setAttribute('aria-pressed', String(expanded));
     });
     close.addEventListener('click', () => viewer.close());
+    function showFigure(image, caption) {
+      viewport.classList.remove('is-zoomed');
+      zoom.textContent = 'Zoom in';
+      zoom.setAttribute('aria-pressed', 'false');
+      display.alt = image.alt;
+      display.src = image.currentSrc || image.src;
+      explanation.textContent = caption;
+      viewer.showModal();
+      viewport.scrollTo(0, 0);
+    }
+
     figures.forEach(image => {
       const caption = image.closest('figure').querySelector('figcaption');
       const trigger = element('button', 'Inspect figure', 'obs-figure-trigger');
       trigger.type = 'button';
       trigger.setAttribute('aria-haspopup', 'dialog');
       caption.after(trigger);
-      trigger.addEventListener('click', () => {
-        viewport.classList.remove('is-zoomed');
-        zoom.textContent = 'Zoom in';
-        zoom.setAttribute('aria-pressed', 'false');
-        display.alt = image.alt;
-        display.src = image.currentSrc || image.src;
-        explanation.textContent = caption.textContent.trim();
-        viewer.showModal();
-        viewport.scrollTo(0, 0);
-      });
+      trigger.addEventListener('click', () => showFigure(image, caption.textContent.trim()));
     });
+
+    function illustrateSections() {
+      const exclusions = '.hero, .rv-hero, .observatory, .obs-visual-story, .reader-trail';
+      const headings = main.querySelectorAll(':scope > h2, article > h2, section > h2, section > .section-head > h2');
+      for (const heading of headings) {
+        if (heading.closest(exclusions)) continue;
+        const name = heading.textContent.replace(/#$/, '').trim();
+        if (!name) continue;
+        const art = visualFor(`${name} ${heading.closest('section')?.id || ''}`);
+        const trigger = element('button', '', 'obs-section-visual');
+        trigger.type = 'button';
+        trigger.setAttribute('aria-label', 'View illustration for ' + name);
+        trigger.setAttribute('aria-haspopup', 'dialog');
+        const image = artThumbnail(art);
+        trigger.append(image);
+        trigger.addEventListener('click', () => showFigure(image, `Conceptual artwork for ${name}`));
+        heading.before(trigger);
+      }
+
+      main.querySelectorAll('#iv-explorer .iv-tabs button[data-ivmodule]').forEach((button, index) => {
+        button.prepend(artThumbnail(`module-${index + 1}`, 'research-iv'));
+      });
+    }
+
+    if (document.readyState === 'complete') illustrateSections();
+    else window.addEventListener('load', illustrateSections, {once: true});
   }
+  addFigureViewer();
 })();

@@ -656,3 +656,47 @@ html body.has-observatory .obs-pathways strong { color: var(--accent); }
 
 /* Long source filenames must fit within reading panels on narrow screens. */
 .has-observatory main .boundary a { overflow-wrap: anywhere; }
+
+.obs-thumbnail {
+  display: block;
+  inline-size: 2.55rem;
+  block-size: 1.7rem;
+  object-fit: cover;
+  border-radius: .25rem;
+}
+.has-observatory :is(.obs-modes,.obs-story-actions) button,
+.has-observatory .obs-search-list a:has(.obs-thumbnail),
+.has-observatory #iv-explorer .iv-tabs button:has(.obs-thumbnail) {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.has-observatory .obs-modes button { text-align: start; padding-inline: .5rem; }
+.obs-section-visual {
+  float: inline-end;
+  position: relative;
+  margin: 0 0 .25rem .65rem;
+  padding: .15rem;
+  border: 1px solid #5a7594;
+  border-radius: .42rem;
+  background: #14243c;
+  cursor: zoom-in;
+}
+.obs-section-visual .obs-thumbnail {
+  inline-size: clamp(3.5rem, 6vw, 5.5rem);
+  block-size: 2.9rem;
+}
+.obs-section-visual:is(:hover,:focus-visible) { border-color: var(--accent); }
+.obs-section-visual::after {
+  content: '+';
+  position: absolute;
+  inset: auto .23rem .22rem auto;
+  padding-inline: .25rem;
+  border-radius: .2rem;
+  background: #081425;
+  color: #edf4ff;
+  font: 700 .8rem/1.2 system-ui, sans-serif;
+}
+@media (max-width: 430px) {
+  .obs-modes .obs-thumbnail { inline-size: 1.85rem; block-size: 1.35rem; }
+}
