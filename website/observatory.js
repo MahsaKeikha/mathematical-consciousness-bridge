@@ -346,7 +346,7 @@
   addExplorer();
 
   const figures = Array.from(main.querySelectorAll('figure img')).filter(image =>
-    !image.closest('a, button, .observatory, .obs-onward') && image.closest('figure').querySelector('figcaption')
+    !image.closest('button, .observatory, .obs-onward') && image.closest('figure').querySelector('figcaption')
   );
   if (figures.length) {
     const viewer = element('dialog', '', 'obs-dialog obs-figure-dialog');
