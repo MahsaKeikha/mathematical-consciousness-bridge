@@ -116,6 +116,29 @@
     ['visual-atlas', 'Visual atlas', 1], ['research-lineage', 'Research lineage', 0], ['implementation', 'Implementation', 3],
     ['publications', 'Publications', 2], ['sources', 'Sources and reproducibility', 2], ['about', 'About Mahsa Keikha', 0]
   ];
+  const readingGuide = {
+    index: ['The four programs connect physical systems, testable claims, evidence, and embodied behavior.', 'See how the programs connect', 'research-lineage.html'],
+    'start-here': ['Begin with a simple comparison. The program guide shows how that logic becomes mathematics.', 'See the research stages', '#program-stages'],
+    'plain-language': ['Follow a claim from a physical description to the separate evidence used to test it.', 'Try the model', 'laboratory.html#sufficiency-model'],
+    'observer-research': ['Before asking what a system experiences, ask how we identify the same physical system as it moves and changes.', 'See how the programs connect', 'research-lineage.html'],
+    'physics-mathematics': ['See which parts of a physical description matter when deciding what it can explain.', 'See how sufficiency is tested', 'research-ii-paper.html'],
+    'research-map': ['Follow the mathematical tests for when a physical description determines a separately defined target.', 'Read the bridge paper guide', 'research-ii-paper.html'],
+    'research-ii-paper': ['See why two cases that share a physical description can still challenge a claim about what that description explains.', 'Try a counterexample', 'laboratory.html#sufficiency-model'],
+    'research-ii-c-paper': ['See how evidence can accumulate when researchers inspect results over time.', 'Find proofs and code', 'sources.html'],
+    'measurement-science': ['See how noisy measurements constrain what we can infer about a target we cannot observe directly.', 'Explore neural measurements', 'neural-interfaces.html'],
+    'neural-interfaces': ['Trace the step from recorded neural signals to claims about what generated them.', 'See the measurement program', 'measurement-science.html'],
+    'research-iv': ['Test whether an embodied agent can predict its own behavior and stay within declared safety limits.', 'Try embodied control', 'laboratory.html#embodied-lab'],
+    'research-iv-frontier': ['Explore how prediction, intervention, and independent safety checks fit together in physical AI.', 'Open the robotics program', 'research-iv.html'],
+    'research-iv-literature': ['Find the robotics and control research behind the proposed experiments.', 'See the research questions', 'research-iv-frontier.html'],
+    laboratory: ['Change a model assumption and watch what happens to the evidence or the controller.', 'Test a shared description', '#sufficiency-model'],
+    'visual-atlas': ['Browse figures that explain how the research moves from physical systems to testable evidence.', 'Read the program map', 'research-lineage.html'],
+    'research-lineage': ['Follow what each research program hands to the next, including the questions that remain open.', 'Start with the basic idea', 'start-here.html'],
+    implementation: ['Trace a formal result through its assumptions, implementation, and reproducible checks.', 'Find the source record', 'sources.html'],
+    publications: ['Find the manuscripts and choose a paper guide to see its claim, assumptions, and evidence.', 'Start with the bridge paper', 'research-ii-paper.html'],
+    sources: ['Trace the research claims back to their proofs, code, and validation records.', 'See how to reproduce the work', 'implementation.html'],
+    about: ['Meet Mahsa Keikha and see how the four research programs connect.', 'Explore the research programs', 'index.html#research-programs']
+  };
+
   const slug = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
   const currentPage = pages.find(([path]) => path === slug) || pages[0];
   document.body.classList.add('has-observatory');
@@ -376,16 +399,24 @@
     updatePlot();
   });
 
-  const intro = main.querySelector('.platform-visual-intro');
   const hero = main.querySelector('.hero, .rv-hero');
-  const programIndex = document.getElementById('research-programs');
-  if (programIndex) programIndex.after(lab);
-  else if (intro && slug === 'index') intro.after(lab);
-  else if (hero) hero.after(lab);
-  else {
-    const heading = main.querySelector('h1');
-    (heading || main.firstElementChild)?.after(lab);
+  const entry = hero || main.querySelector('h1') || main.firstElementChild;
+  const guide = readingGuide[slug];
+  if (guide && entry) {
+    const [summary, nextLabel, nextHref] = guide;
+    const orientation = element('aside', '', 'obs-orientation');
+    orientation.setAttribute('aria-label', 'Page introduction');
+    const next = element('a', nextLabel);
+    next.href = nextHref;
+    orientation.append(element('p', summary), next);
+    entry.after(orientation);
   }
+
+  const laboratoryEntry = document.getElementById('research-programs')
+    || document.getElementById('first-comparison')
+    || main.querySelector('.obs-orientation')
+    || entry;
+  laboratoryEntry?.after(lab);
   new ResizeObserver(updatePlot).observe(plot);
   selectModel();
   const stories = [
@@ -466,13 +497,14 @@
 
   const onward = element('nav', '', 'obs-onward');
   onward.setAttribute('aria-label', 'Research resources');
-  onward.append(element('h2', 'Research resources'));
+  onward.append(element('h2', 'Explore the evidence and follow the work'));
   const pathways = element('div', '', 'obs-pathways');
   const resources = [
     ['publications.html', 'Publications', 'Manuscripts and the research record'],
     ['visual-atlas.html', 'Visual atlas', 'Figures, models, and experimental results'],
     ['sources.html', 'Sources and reproducibility', 'Proofs, code, and data'],
-    ['laboratory.html', 'Laboratory', 'Explore the models interactively']
+    ['laboratory.html', 'Laboratory', 'Explore the models interactively'],
+    ['https://github.com/MahsaKeikha/mathematical-consciousness-bridge/releases', 'Follow research releases', 'Read release notes on GitHub']
   ];
   resources.forEach(([href, name, description]) => {
     if (href === slug + '.html') return;
@@ -482,11 +514,31 @@
     pathways.append(link);
   });
   onward.append(pathways);
-  main.append(onward);
+  main.after(onward);
   addExplorer();
 
+  const comparison = document.getElementById('first-comparison');
+  if (comparison) {
+    const choices = Array.from(comparison.querySelectorAll('[data-comparison-value]'));
+    const secondReading = comparison.querySelector('[data-second-reading]');
+    const interpretation = comparison.querySelector('.first-comparison-result');
+    comparison.querySelector('.first-comparison-controls').hidden = false;
+
+    for (const choice of choices) {
+      choice.addEventListener('click', () => {
+        const differs = choice.dataset.comparisonValue === 'different';
+        choices.forEach(button => button.setAttribute('aria-pressed', String(button === choice)));
+        secondReading.value = differs ? 80 : 20;
+        secondReading.nextElementSibling.textContent = differs ? '80%' : '20%';
+        interpretation.textContent = differs
+          ? 'The same physical description accompanies two different response rates. In this example, the description alone cannot determine the response rate.'
+          : 'Both response rates match here. This comparison alone cannot tell us whether the description will be enough in other cases.';
+      });
+    }
+  }
+
   function collapseReading() {
-    const excluded = '.observatory, .obs-onward, details, figure, header, nav, form, [role="alert"], .boundary, .hero-actions, .research-dashboard';
+    const excluded = '.observatory, .obs-onward, .obs-orientation, .first-comparison, details, figure, header, nav, form, [role="alert"], .boundary, .hero-actions, .research-dashboard';
     const eligible = paragraph => paragraph?.matches('p:not(.eyebrow):not(.lede):not([class*="kicker"]):not([role]):not([aria-live])')
       && !paragraph.closest(excluded)
       && !paragraph.querySelector('button, input, select, a.button')
