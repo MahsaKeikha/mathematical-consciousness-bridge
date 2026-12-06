@@ -1,0 +1,202 @@
+body.has-observatory {
+  background: #0a1020;
+  color: #eef3ff;
+}
+.has-observatory main {
+  background-image: radial-gradient(ellipse at 82% 0%, #27325255, transparent 34rem);
+}
+.has-observatory main :is(h2,h3)[tabindex="-1"] { scroll-margin-top: 9rem; }
+.has-observatory .platform-visual-intro h1 {
+  font-size: clamp(2.35rem, 5.6vw, 6rem);
+  letter-spacing: -.065em;
+  line-height: .99;
+  text-wrap: balance;
+}
+.has-observatory .platform-visual-intro .platform-art {
+  border-radius: 2rem .6rem 2rem .6rem;
+  box-shadow: 0 1.6rem 5rem #0507199c;
+  overflow: hidden;
+}
+.has-observatory .platform-visual-intro .platform-art-credit { display: none; }
+
+.has-observatory .observatory {
+  --obs-accent: #68e9fa;
+  box-sizing: border-box;
+  width: min(100%, 80rem);
+  max-width: 100%;
+  margin: clamp(1.5rem, 4vw, 3.6rem) auto;
+  padding: clamp(.6rem, 2vw, 1.15rem);
+  border-radius: 1.25rem;
+  border: 1px solid #3c506b;
+  background: #111a2b;
+  box-shadow: 0 1rem 3.5rem #0307127a;
+  color: #eef3ff;
+  scroll-margin-top: 8rem;
+  font-family: system-ui, sans-serif;
+}
+.obs-modes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .35rem;
+  margin-bottom: .75rem;
+}
+.has-observatory .obs-modes button, .obs-dialog button, .obs-explore {
+  min-height: 44px;
+  font: 650 .92rem/1.25 system-ui, sans-serif;
+  padding: .5rem .8rem;
+  border: 1px solid #526682;
+  border-radius: .55rem;
+  background: #18243a;
+  color: #eef3ff;
+  cursor: pointer;
+}
+.has-observatory .obs-modes button[aria-pressed="true"] {
+  background: var(--obs-accent);
+  color: #0c1726;
+  border-color: transparent;
+}
+.obs-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+  gap: .65rem;
+}
+.obs-reading {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: start;
+  min-height: 20rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border-radius: .85rem;
+  background: linear-gradient(0deg, #08101e 9%, #08101edc 39%, #08101e18 94%), var(--obs-art) center / cover;
+}
+.has-observatory .obs-reading h2 {
+  color: #fff;
+  font: 680 clamp(1.65rem, 3.6vw, 3.1rem)/1.06 system-ui, sans-serif;
+  letter-spacing: -.045em;
+  margin: .4rem 0;
+}
+.has-observatory .obs-reading p { color: #d6e1f4; margin: .35rem 0 .65rem; }
+.has-observatory .obs-reading .obs-kicker {
+  color: var(--obs-accent);
+  font: 650 .76rem/1.35 ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: .105em;
+}
+.has-observatory .obs-reading a { color: var(--obs-accent); text-underline-offset: .25rem; }
+.obs-plot { min-width: 0; border-radius: .85rem; background: #0a1221; padding: .8rem; }
+.obs-plot canvas { display: block; width: 100%; height: clamp(8.75rem, 20vw, 15rem); }
+.has-observatory .obs-axes, .has-observatory .obs-legend {
+  color: #bed0e6;
+  font-size: .79rem;
+  margin: .2rem 0 .55rem;
+}
+.obs-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; padding: 0; list-style: none; }
+.obs-legend li::before {
+  display: inline-block; content: ''; width: .85rem; border-top: 2px solid var(--obs-accent);
+  margin: 0 .35rem .2rem 0;
+}
+.obs-legend li:first-child::before { border-top: 2px dashed #84aaff; }
+.obs-legend li:nth-child(3)::before { border-color: #f4f6ff; }
+.obs-control {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .2rem .75rem;
+  color: #eef3ff;
+  align-items: center;
+}
+.obs-control output { color: var(--obs-accent); font: 700 1.25rem ui-monospace, monospace; }
+.obs-control input { grid-column: 1 / -1; width: 100%; min-height: 30px; accent-color: var(--obs-accent); }
+.has-observatory .obs-result {
+  color: #eef3ff;
+  margin: .35rem 0 0;
+  border-left: 2px solid var(--obs-accent);
+  padding-left: .65rem;
+  min-height: 3em;
+  font-size: .9rem;
+}
+.obs-explore {
+  position: fixed;
+  z-index: 40;
+  right: max(.85rem, env(safe-area-inset-right));
+  bottom: max(.85rem, env(safe-area-inset-bottom));
+  border-radius: 2rem;
+  box-shadow: 0 .5rem 2rem #050918a6;
+}
+.obs-dialog {
+  box-sizing: border-box;
+  width: min(38rem, calc(100% - 1.5rem));
+  max-height: 82vh;
+  padding: 1.2rem;
+  border: 1px solid #55708e;
+  border-radius: 1rem;
+  background: #0e1729;
+  color: #eef3ff;
+}
+.obs-dialog::backdrop { background: #060a16d9; }
+.obs-dialog-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.has-observatory .obs-dialog :is(h2,h3,p,label) { color: #e6eeff; }
+.obs-dialog-head h2 { margin: 0; font-size: 1.35rem; }
+.obs-dialog label { display: grid; gap: .35rem; margin-top: 1rem; }
+.obs-dialog input {
+  width: 100%; min-height: 44px; padding: .5rem .75rem; border: 1px solid #55708e;
+  background: #18243a; color: #fff; border-radius: .4rem; font: inherit;
+}
+.obs-search-list { display: grid; gap: .2rem; }
+.has-observatory .obs-search-list h3 { margin: .45rem 0 .25rem; font-size: .9rem; }
+.has-observatory .obs-search-list a {
+  display: block; padding: .55rem; color: #bce8ff;
+  border: 1px solid #304763; border-radius: .35rem; text-decoration: none;
+}
+.has-observatory .obs-search-list a:hover { background: #253753; }
+.has-observatory :is(.observatory,.obs-dialog,.obs-explore) :focus-visible,
+.has-observatory .obs-explore:focus-visible { outline: 2px solid #9bf1ff; outline-offset: 3px; }
+
+@media (max-width: 720px) {
+  .obs-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .obs-stage { grid-template-columns: minmax(0, 1fr); }
+  .obs-reading { min-height: 13rem; }
+  .obs-explore { font-size: .82rem; }
+}
+
+.has-observatory .obs-onward { margin: 2rem auto; width: min(100%, 80rem); }
+.has-observatory .obs-onward h2 { color: #eef3ff; font-size: clamp(1.4rem, 3vw, 2.2rem); }
+.obs-pathways { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; }
+.has-observatory .obs-pathways a {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: .25rem;
+  padding: .55rem;
+  background: #121e31;
+  border: 1px solid #415573;
+  border-radius: .65rem;
+  color: #e1e9fa;
+  text-decoration: none;
+}
+.has-observatory .obs-pathways a:is(:hover,:focus-visible) { border-color: var(--obs-accent); }
+.obs-pathways img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: .35rem; }
+.obs-pathways strong { color: var(--obs-accent); font: 700 1rem/1.3 system-ui, sans-serif; }
+.obs-pathways span { font-size: .85rem; }
+@media (max-width: 720px) { .obs-pathways { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+
+.obs-figure-trigger {
+  margin-top: .4rem;
+  padding: .45rem .75rem;
+  min-height: 44px;
+  border: 1px solid #567198;
+  border-radius: .45rem;
+  background: #192945;
+  color: #e8f3ff;
+  font: 650 .82rem system-ui, sans-serif;
+  cursor: zoom-in;
+}
+.obs-figure-dialog { width: min(72rem, calc(100% - 1.5rem)); }
+.obs-figure-viewport {
+  overflow: auto;
+  margin-top: .7rem;
+  max-height: 57vh;
+  background: #101827;
+}
+.obs-figure-viewport img { display: block; width: 100%; height: auto; }
+.obs-figure-viewport.is-zoomed img { width: 200%; max-width: none; }

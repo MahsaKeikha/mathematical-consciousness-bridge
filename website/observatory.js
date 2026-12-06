@@ -1,0 +1,393 @@
+(() => {
+  'use strict';
+  const main = document.querySelector('main');
+  if (!main) return;
+
+  function element(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+
+  const models = [
+    {
+      name: 'Locate a system',
+      title: 'Where is the moving system?',
+      art: 'observer-path',
+      color: '#68e9fa',
+      input: 'Measurement noise',
+      min: 2, max: 28, initial: 8,
+      axes: 'Position across the observed field · Relative likelihood',
+      description: 'Two noisy sensors observe a point at positions 42 and 58. Adjust their shared uncertainty to see how combining both readings changes localization.',
+      link: 'observer-research.html',
+      calculate(value) {
+        const gaussian = (x, center) => Math.exp(-0.5 * ((x - center) / value) ** 2);
+        return {
+          series: [x => gaussian(x, 42), x => gaussian(x, 58), x => Math.exp(-(((x - 50) / value) ** 2))],
+          legend: ['Sensor A', 'Sensor B', 'Combined likelihood'],
+          result: `Estimated position 50 · Combined standard deviation ${(value / Math.sqrt(2)).toFixed(1)}`
+        };
+      }
+    },
+    {
+      name: 'Challenge a bridge',
+      title: 'Same descriptor. Different target?',
+      art: 'shared-shadow',
+      color: '#f8cb8a',
+      input: 'Difference between target means',
+      min: 0, max: 60, initial: 32,
+      axes: 'Independently measured target · Relative density',
+      description: 'Two hypothetical groups share a physical descriptor. Move their target distributions apart to construct a counterexample to sufficiency in this toy model.',
+      link: 'research-map.html',
+      calculate(value) {
+        const density = center => x => Math.exp(-0.5 * ((x - center) / 10) ** 2);
+        return {
+          series: [density(50 - value / 2), density(50 + value / 2)],
+          legend: ['Group A target', 'Group B target'],
+          result: value ? `Target means differ by ${value} · The shared descriptor does not determine the target distribution`
+            : 'Target distributions match in this example'
+        };
+      }
+    },
+    {
+      name: 'Measure evidence',
+      title: 'How much information do 40 observations carry?',
+      art: 'readout-channel',
+      color: '#adf2ba',
+      input: 'Pairwise correlation (%)',
+      min: 0, max: 90, initial: 35,
+      axes: 'Sample mean · Relative density',
+      description: 'Compare the sampling distribution of a mean under independence and under shared dependence. This model uses 40 equal-variance Gaussian observations.',
+      link: 'measurement-science.html',
+      calculate(value) {
+        const effective = 40 / (1 + 39 * value / 100);
+        const density = n => x => Math.exp(-0.5 * ((x - 50) / (22 / Math.sqrt(n))) ** 2);
+        return {
+          series: [density(40), density(effective)],
+          legend: ['Assumed independent', 'With shared dependence'],
+          result: `40 observations · Effective sample size ${effective.toFixed(1)}`
+        };
+      }
+    },
+    {
+      name: 'Test embodied control',
+      title: 'What happens when the plant changes?',
+      art: 'robotics-workspace',
+      color: '#cbb7ff',
+      input: 'Disturbance strength',
+      min: 0, max: 20, initial: 16,
+      axes: 'Time steps · Position (dashed line is the travel limit)',
+      description: 'Compare a controller with no travel limit against one whose actuator can brake to enforce a limit. The rollout illustrates a bounded control model used to pose questions about embodied systems.',
+      link: 'research-iv.html',
+      calculate(value) {
+        function simulate(bounded) {
+          let position = 0.12;
+          return Array.from({length: 101}, (_, tick) => {
+            const drift = tick > 35 && tick < 68 ? value / 600 : 0;
+            const motion = 0.08 * (0.57 - position) + drift;
+            position = bounded ? Math.min(0.78, position + motion) : position + motion;
+            return position;
+          });
+        }
+        const open = simulate(false);
+        const guarded = simulate(true);
+        return {
+          series: [x => open[x], x => guarded[x]], limit: 0.78,
+          legend: ['Without travel limit', 'With braking'],
+          result: `Peak position ${Math.max(...open).toFixed(2)} without braking · ${Math.max(...guarded).toFixed(2)} with braking`
+        };
+      }
+    }
+  ];
+
+  const pages = [
+    ['index', 'Research overview', 0], ['start-here', 'Start here', 0], ['plain-language', 'Plain-language guide', 1],
+    ['observer-research', 'Research I · Observer mathematics', 0], ['physics-mathematics', 'Physics and mathematics', 0],
+    ['research-map', 'Research II · Theorem map', 1], ['research-ii-paper', 'Research II-A · Paper guide', 1],
+    ['research-ii-c-paper', 'Research II-C · Evidence over time', 1],
+    ['measurement-science', 'Research III · Measurement science', 2], ['neural-interfaces', 'Neuroscience and neural interfaces', 2],
+    ['research-iv', 'Research IV · Embodied intelligence', 3], ['research-iv-frontier', 'Robotics research frontier', 3],
+    ['research-iv-literature', 'Robotics literature', 3], ['laboratory', 'Research laboratory', 0],
+    ['visual-atlas', 'Visual atlas', 1], ['research-lineage', 'Research lineage', 0], ['implementation', 'Implementation', 3],
+    ['publications', 'Publications', 2], ['sources', 'Sources and reproducibility', 2], ['about', 'About Mahsa Keikha', 0]
+  ];
+  const slug = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
+  const currentPage = pages.find(([path]) => path === slug) || pages[0];
+  document.body.classList.add('has-observatory');
+  document.body.dataset.observatoryPage = slug;
+
+  function addExplorer() {
+    const open = element('button', 'Explore this site', 'obs-explore');
+    open.type = 'button';
+    open.setAttribute('aria-haspopup', 'dialog');
+
+    const dialog = element('dialog', '', 'obs-dialog');
+    dialog.setAttribute('aria-labelledby', 'obs-dialog-title');
+    const header = element('div', '', 'obs-dialog-head');
+    const title = element('h2', 'Explore the research');
+    title.id = 'obs-dialog-title';
+    const close = element('button', 'Close');
+    close.type = 'button';
+    header.append(title, close);
+    const label = element('label', 'Find a page or a section');
+    const input = element('input');
+    input.type = 'search';
+    label.append(input);
+    const list = element('div', '', 'obs-search-list');
+    const status = element('p');
+    status.setAttribute('role', 'status');
+    dialog.append(header, label, status, list);
+    document.body.append(open, dialog);
+
+    function getSections() {
+      return Array.from(main.querySelectorAll('h2')).filter(heading => heading.getClientRects().length).map((heading, index) => {
+        const target = heading;
+        target.id ||= `observatory-section-${index}`;
+        return [heading.textContent.trim(), '#' + target.id];
+      }).filter(([name]) => name);
+    }
+    function update() {
+      const term = input.value.trim().toLowerCase();
+      list.replaceChildren();
+      const options = [
+        ...getSections().map(([name, href]) => [name, href, 'On this page']),
+        ...pages.map(([path, name]) => [name, path + '.html', 'Pages'])
+      ];
+      let count = 0;
+      let group;
+      for (const [name, href, category] of options) {
+        if (!`${name} ${href}`.toLowerCase().includes(term)) continue;
+        if (category !== group) list.append(element('h3', category));
+        group = category;
+        count++;
+        const link = element('a', name);
+        link.href = href;
+        if (href === slug + '.html') link.setAttribute('aria-current', 'page');
+        if (href.startsWith('#')) link.addEventListener('click', () => {
+          dialog.close();
+          const target = document.getElementById(href.slice(1));
+          if (target) {
+            target.tabIndex = -1;
+            target.focus({preventScroll: true});
+          }
+        });
+        list.append(link);
+      }
+      status.textContent = count ? `${count} matches` : 'No matching pages or sections.';
+    }
+    open.addEventListener('click', () => {
+      input.value = '';
+      dialog.showModal();
+      update();
+      input.focus();
+    });
+    close.addEventListener('click', () => dialog.close());
+    input.addEventListener('input', update);
+  }
+
+  function draw(canvas, model, data) {
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    if (!width || !height) return;
+    const ratio = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    const ctx = canvas.getContext('2d');
+    ctx.scale(ratio, ratio);
+    const left = 36, right = width - 16, top = 12, bottom = height - 28;
+    const x = n => left + (right - left) * n / 100;
+    const y = n => bottom - (bottom - top) * n;
+    ctx.font = '11px monospace';
+    ctx.fillStyle = '#9ab0ca';
+    ctx.strokeStyle = '#25354d';
+    for (let tick = 0; tick <= 4; tick++) {
+      const horizontal = tick / 4;
+      ctx.beginPath();
+      ctx.moveTo(left, y(horizontal));
+      ctx.lineTo(right, y(horizontal));
+      ctx.stroke();
+      ctx.fillText(horizontal.toFixed(2), 1, y(horizontal) + 4);
+      ctx.fillText(String(tick * 25), x(tick * 25) - 5, bottom + 18);
+    }
+    if (data.limit !== undefined) {
+      ctx.strokeStyle = '#a4afc1';
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      ctx.moveTo(left, y(data.limit));
+      ctx.lineTo(right, y(data.limit));
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    const colors = ['#84aaff', model.color, '#f4f6ff'];
+    data.series.forEach((series, index) => {
+      ctx.strokeStyle = colors[index];
+      ctx.lineWidth = 2.4;
+      ctx.setLineDash(index === 0 ? [6, 4] : []);
+      ctx.beginPath();
+      for (let sample = 0; sample <= 100; sample++) {
+        if (sample === 0) ctx.moveTo(x(sample), y(series(sample)));
+        else ctx.lineTo(x(sample), y(series(sample)));
+      }
+      ctx.stroke();
+    });
+    ctx.setLineDash([]);
+  }
+
+  const lab = element('section', '', 'observatory');
+  lab.id = 'interactive-observatory';
+  lab.setAttribute('aria-labelledby', 'obs-title');
+  const navigation = element('div', '', 'obs-modes');
+  navigation.setAttribute('role', 'group');
+  navigation.setAttribute('aria-label', 'Select a research model');
+  const stage = element('div', '', 'obs-stage');
+  const reading = element('div', '', 'obs-reading');
+  const caption = element('p', 'Interactive research observatory', 'obs-kicker');
+  const title = element('h2');
+  title.id = 'obs-title';
+  const description = element('p');
+  const source = element('a', 'Explore the underlying research →');
+  reading.append(caption, title, description, source);
+  const plot = element('div', '', 'obs-plot');
+  const canvas = element('canvas');
+  canvas.setAttribute('aria-hidden', 'true');
+  const axes = element('p', '', 'obs-axes');
+  const legend = element('ul', '', 'obs-legend');
+  const label = element('label', '', 'obs-control');
+  const parameter = element('span');
+  const value = element('output');
+  value.setAttribute('for', 'obs-parameter');
+  const slider = element('input');
+  slider.id = 'obs-parameter';
+  slider.type = 'range';
+  label.append(parameter, value, slider);
+  const result = element('p', '', 'obs-result');
+  result.setAttribute('role', 'status');
+  plot.append(canvas, axes, legend, label, result);
+  stage.append(reading, plot);
+  lab.append(navigation, stage);
+
+  let active = currentPage[2];
+  const settings = models.map(model => model.initial);
+  const buttons = models.map((model, index) => {
+    const button = element('button', model.name);
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      active = index;
+      selectModel();
+    });
+    navigation.append(button);
+    return button;
+  });
+
+  function updatePlot() {
+    const model = models[active];
+    const data = model.calculate(settings[active]);
+    value.value = settings[active];
+    result.textContent = data.result;
+    draw(canvas, model, data);
+  }
+
+  function selectModel() {
+    const model = models[active];
+    const data = model.calculate(settings[active]);
+    lab.style.setProperty('--obs-accent', model.color);
+    reading.style.setProperty('--obs-art', `url("assets/research-art/${model.art}.webp")`);
+    buttons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === active)));
+    title.textContent = model.title;
+    description.textContent = model.description;
+    source.href = model.link + (slug + '.html' === model.link ? '#interactive-observatory' : '');
+    source.hidden = slug + '.html' === model.link;
+    axes.textContent = model.axes;
+    parameter.textContent = model.input;
+    slider.min = model.min;
+    slider.max = model.max;
+    slider.value = settings[active];
+    legend.replaceChildren(...data.legend.map(name => element('li', name)));
+    updatePlot();
+  }
+
+  slider.addEventListener('input', () => {
+    settings[active] = Number(slider.value);
+    updatePlot();
+  });
+
+  const intro = main.querySelector('.platform-visual-intro');
+  const hero = main.querySelector('.hero, .rv-hero');
+  if (intro && slug === 'index') intro.after(lab);
+  else if (hero) hero.after(lab);
+  else {
+    const heading = main.querySelector('h1');
+    (heading || main.firstElementChild)?.after(lab);
+  }
+  new ResizeObserver(updatePlot).observe(plot);
+  selectModel();
+  const onward = element('nav', '', 'obs-onward');
+  onward.setAttribute('aria-label', 'Continue exploring');
+  onward.append(element('h2', 'Continue with a research question'));
+  const pathways = element('div', '', 'obs-pathways');
+  models.forEach((model, index) => {
+    const link = element('a');
+    link.href = model.link + '#interactive-observatory';
+    link.style.setProperty('--obs-accent', model.color);
+    const image = element('img');
+    image.src = 'assets/research-art/' + model.art + '.webp';
+    image.alt = '';
+    image.loading = 'lazy';
+    link.append(image, element('strong', model.name), element('span', model.title));
+    if (slug + '.html' === model.link) link.addEventListener('click', () => {
+      active = index;
+      selectModel();
+    });
+    pathways.append(link);
+  });
+  onward.append(pathways);
+  main.append(onward);
+  addExplorer();
+
+  const figures = Array.from(main.querySelectorAll('figure img')).filter(image =>
+    !image.closest('a, button, .observatory, .obs-onward') && image.closest('figure').querySelector('figcaption')
+  );
+  if (figures.length) {
+    const viewer = element('dialog', '', 'obs-dialog obs-figure-dialog');
+    viewer.setAttribute('aria-label', 'Research figure viewer');
+    const controls = element('div', '', 'obs-dialog-head');
+    const zoom = element('button', 'Zoom in');
+    const close = element('button', 'Close figure');
+    zoom.type = close.type = 'button';
+    zoom.setAttribute('aria-pressed', 'false');
+    const viewport = element('div', '', 'obs-figure-viewport');
+    viewport.tabIndex = 0;
+    viewport.setAttribute('aria-label', 'Scrollable figure');
+    const display = element('img');
+    const explanation = element('p');
+    controls.append(zoom, close);
+    viewport.append(display);
+    viewer.append(controls, viewport, explanation);
+    document.body.append(viewer);
+
+    zoom.addEventListener('click', () => {
+      const expanded = viewport.classList.toggle('is-zoomed');
+      zoom.textContent = expanded ? 'Zoom out' : 'Zoom in';
+      zoom.setAttribute('aria-pressed', String(expanded));
+    });
+    close.addEventListener('click', () => viewer.close());
+    figures.forEach(image => {
+      const caption = image.closest('figure').querySelector('figcaption');
+      const trigger = element('button', 'Inspect figure', 'obs-figure-trigger');
+      trigger.type = 'button';
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      caption.after(trigger);
+      trigger.addEventListener('click', () => {
+        viewport.classList.remove('is-zoomed');
+        zoom.textContent = 'Zoom in';
+        zoom.setAttribute('aria-pressed', 'false');
+        display.alt = image.alt;
+        display.src = image.currentSrc || image.src;
+        explanation.textContent = caption.textContent.trim();
+        viewer.showModal();
+        viewport.scrollTo(0, 0);
+      });
+    });
+  }
+})();
