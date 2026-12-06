@@ -851,7 +851,7 @@
     ]);
     if (!eligible.has(file)) return;
     const main = document.querySelector('main');
-    if (!main || main.querySelector('.research-spine')) return;
+    if (!main || main.querySelector('.research-spine, #research-programs')) return;
 
     const spine = document.createElement('nav');
     spine.className = 'research-spine';

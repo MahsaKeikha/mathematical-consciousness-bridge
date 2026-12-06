@@ -292,7 +292,7 @@
     if (!['index.html', 'start-here.html', 'research-map.html'].includes(file)) return;
     const main = document.querySelector('main');
     const hero = main?.querySelector('.hero');
-    if (!main || !hero || main.querySelector('.lineage-callout')) return;
+    if (!main || !hero || main.querySelector('.lineage-callout, #research-programs')) return;
 
     const section = document.createElement('section');
     section.className = 'lineage-callout';
@@ -542,7 +542,7 @@
 
     if (!document.querySelector('script[data-scientific-orientation]')) {
       const script = document.createElement('script');
-      script.src = 'research-orientation.js?v=compact-brief';
+      script.src = 'research-orientation.js?v=overview-hierarchy';
       script.dataset.scientificOrientation = 'script';
       document.head.append(script);
     }

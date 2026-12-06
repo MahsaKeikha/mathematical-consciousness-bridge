@@ -7,9 +7,9 @@
   const PAGE_CONTRACTS = {
     'index.html': {
       stage: 'Whole program',
-      question: 'How do the three research programs fit together, and where is the current formal frontier?',
+      question: 'How do the four research programs connect, and what has each established?',
       established:
-        'The site documents a three-stage program: physical-system identification in Research I, bridge sufficiency and falsification through P100 in Research II, and a V1-V55 formal measurement-validation program in Research III.',
+        'Research I identifies physical systems. Research II tests bridge sufficiency through P100. Research III formalizes measurement through V55. Research IV tests causal self-models and assurance in embodied systems.',
       open:
         'The physical-to-experiential bridge remains open. The overview organizes mathematical, computational, and measurement-science evidence but does not add a new bridge principle or experiential identification claim.',
       links: [
@@ -186,7 +186,9 @@
         <summary>Evidence and audit</summary>
         <nav aria-label="Evidence and audit links">${linksMarkup(contract.links)}</nav>
       </details>`;
-    hero.insertAdjacentElement('afterend', section);
+    const observatory = page === 'index.html' && main.querySelector('#interactive-observatory');
+    if (observatory) observatory.after(section);
+    else hero.insertAdjacentElement('afterend', section);
   }
 
   function enhanceHomepageResearchIII() {
