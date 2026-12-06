@@ -439,6 +439,22 @@
       paragraph.before(details);
       details.append(...group);
     });
+    const collections = [
+      ['.proposition-nav-group > .proposition-nav-grid', count => `Browse ${count} propositions`, 1],
+      ['.validation-program-band > .validation-flow', count => `Explore ${count} validation stages`, 1],
+      ['.complete-record-block .complete-figure-grid, .source-visual-record .source-visual-grid, .r3-validation-record .r3-validation-grid',
+        count => `Browse ${count} figures`, 8]
+    ];
+    for (const [selector, summary, minimum] of collections) {
+      main.querySelectorAll(selector).forEach(grid => {
+        const count = grid.children.length;
+        if (count < minimum || grid.closest('.obs-collection')) return;
+        const details = element('details', '', 'obs-disclosure obs-collection');
+        details.append(element('summary', summary(count)));
+        grid.before(details);
+        details.append(grid);
+      });
+    }
     openLinkedNotes();
   }
 
@@ -449,7 +465,13 @@
     const target = document.getElementById(id);
     if (!target) return;
     let opened = false;
-    for (let panel = target.closest('.obs-reading-notes'); panel; panel = panel.parentElement.closest('.obs-reading-notes')) {
+    const selector = '.obs-reading-notes, .obs-collection';
+    const directCollection = target.querySelector(':scope > .obs-collection');
+    if (directCollection && !directCollection.open) {
+      directCollection.open = true;
+      opened = true;
+    }
+    for (let panel = target.closest(selector); panel; panel = panel.parentElement.closest(selector)) {
       if (panel.open) continue;
       panel.open = true;
       opened = true;
