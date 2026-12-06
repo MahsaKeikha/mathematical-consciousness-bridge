@@ -677,5 +677,71 @@
     if (document.readyState === 'complete') illustrateSections();
     else window.addEventListener('load', illustrateSections, {once: true});
   }
+  const sceneThemes = [
+    {match: /robot|embodied|actuator|navigation|processor|control|safety|digital.twin/, art: [24, 25, 26, 27, 28, 29, 30, 31]},
+    {match: /neur|source.identif|electro|sensor|percept|measur|calibrat|multisite/, art: [8, 9, 10, 11, 32, 33, 34, 35]},
+    {match: /archive|reproduc|publication|release|propos|frontier|paper|evidence|certif|validation/, art: [16, 17, 18, 19, 21, 22, 23]},
+    {match: /observer|physical.system|spacetime|dynamics|stochastic|geometry|boundary|world.tube/, art: [6, 12, 13, 14, 15]},
+    {match: /bridge|descriptor|sufficien|falsif|comparison|target|experience|quantum/, art: [0, 1, 2, 3, 4, 5, 7]}
+  ];
+  const programScenes = [sceneThemes[3].art, sceneThemes[4].art, sceneThemes[1].art, sceneThemes[0].art];
+
+  function addSectionArtwork() {
+    // The paper guides use consecutive headings rather than section containers.
+    for (const heading of main.querySelectorAll(':scope > h2')) {
+      const section = element('section', '', 'obs-paper-section');
+      heading.before(section);
+      section.append(heading);
+      while (section.nextElementSibling && !section.nextElementSibling.matches('h2, h1, section, article, nav, footer, .reader-trail')) {
+        section.append(section.nextElementSibling);
+      }
+    }
+
+    const surfaces = [...main.querySelectorAll('section, article[id], .obs-orientation'), onward, ...document.querySelectorAll('body > footer')];
+    const usage = Array(36).fill(0);
+    for (const surface of surfaces) {
+      if (surface.dataset.scene !== undefined) usage[Number(surface.dataset.scene)]++;
+    }
+    const pageOffset = Math.max(0, pages.indexOf(currentPage));
+    const reveal = surface => {
+      surface.style.setProperty('--section-artwork', `url("assets/section-scenes/scene-${surface.dataset.scene}.webp")`);
+    };
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        reveal(entry.target);
+        observer.unobserve(entry.target);
+      }
+    }, {rootMargin: '350px 0px'});
+    for (const [index, surface] of surfaces.entries()) {
+      if (surface.classList.contains('obs-scene')) continue;
+      const heading = surface.querySelector(':scope > :is(h1,h2,h3), :scope > .section-head > h2');
+      const text = (surface.id + ' ' + (heading?.textContent || '')).toLowerCase();
+      const theme = sceneThemes.find(candidate => candidate.match.test(text));
+      const primary = theme?.art || programScenes[currentPage[2]];
+      const palette = [...new Set([...primary, ...programScenes[currentPage[2]], 20])];
+      const offset = (pageOffset + index) % palette.length;
+      const ordered = [...palette.slice(offset), ...palette.slice(0, offset)];
+      const pool = ordered.filter(id => usage[id] === 0);
+      const art = pool.find(id => primary.includes(id)) ?? pool[0]
+        ?? ordered.reduce((least, id) => usage[id] < usage[least] ? id : least);
+      usage[art]++;
+      surface.classList.add('obs-scene');
+      surface.dataset.scene = String(art);
+      observer.observe(surface);
+    }
+  }
+
+  if (document.readyState === 'complete') addSectionArtwork();
+  else {
+    document.addEventListener('DOMContentLoaded', addSectionArtwork, {once: true});
+    window.addEventListener('load', addSectionArtwork, {once: true});
+  }
+  const newSection = 'section:not(.obs-scene), article[id]:not(.obs-scene)';
+  new MutationObserver(records => {
+    if (records.some(record => Array.from(record.addedNodes).some(node =>
+      node instanceof Element && (node.matches(newSection) || node.querySelector(newSection))
+    ))) addSectionArtwork();
+  }).observe(main, {childList: true, subtree: true});
   addFigureViewer();
 })();
