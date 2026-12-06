@@ -152,15 +152,17 @@
   .obs-explore { font-size: .82rem; }
 }
 
-.has-observatory .obs-onward { margin: 2rem auto; width: min(100%, 80rem); }
-.has-observatory .obs-onward h2 { color: inherit; font-size: clamp(1.4rem, 3vw, 2.2rem); }
+.has-observatory .obs-onward { margin: 1rem auto; width: min(100%, 80rem); }
+html body.has-observatory main .obs-onward h2 { color: inherit; font-size: 1.15rem !important; margin: 0 0 .55rem; }
 .obs-pathways { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; }
 .has-observatory .obs-pathways a {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
   min-width: 0;
-  gap: .25rem;
-  padding: .55rem;
+  gap: .12rem .45rem;
+  padding: .35rem;
   background: #121e31;
   border: 1px solid #415573;
   border-radius: .65rem;
@@ -168,10 +170,9 @@
   text-decoration: none;
 }
 .has-observatory .obs-pathways a:is(:hover,:focus-visible) { border-color: var(--obs-accent); }
-.obs-pathways img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: .35rem; }
-.obs-pathways strong { color: var(--obs-accent); font: 700 1rem/1.3 system-ui, sans-serif; }
-.obs-pathways span { font-size: .85rem; }
-@media (max-width: 720px) { .obs-pathways { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+.obs-pathways img { display: block; grid-row: span 2; width: 100%; height: 2.85rem; object-fit: cover; border-radius: .35rem; }
+.obs-pathways strong { color: var(--obs-accent); font: 700 .87rem/1.25 system-ui, sans-serif; }
+.obs-pathways span { font-size: .74rem; line-height: 1.25; }
 
 .obs-figure-trigger {
   margin-top: .4rem;
@@ -518,8 +519,6 @@ html body.has-observatory main :is(.proposition-nav-group, .validation-program-b
   padding: clamp(.8rem, 1.6vw, 1.2rem);
 }
 html body.has-observatory main :is(.milestone-guide-card, .proposition-atlas-card, .research-card-link) { min-height: 0; }
-html body.has-observatory main .lower-research-art { margin-block: clamp(1.2rem, 2.3vw, 2rem); }
-html body.has-observatory main .lower-research-art img { min-height: 0; }
 
 @media (max-width: 560px) {
   html body.has-observatory main .hero :is(.status-grid, .research-dashboard, .research-jumpbar) {
@@ -652,5 +651,8 @@ html body.has-observatory .obs-pathways strong { color: var(--accent); }
   html body.has-observatory .platform-home .platform-visual-intro { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
   html body.has-observatory .platform-home .platform-art img { max-height: 10rem; }
   html body.has-observatory main .research-program-index .research-dashboard { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  html body.has-observatory .obs-pathways { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  html body.has-observatory .obs-pathways { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
 }
+
+/* Long source filenames must fit within reading panels on narrow screens. */
+.has-observatory main .boundary a { overflow-wrap: anywhere; }
