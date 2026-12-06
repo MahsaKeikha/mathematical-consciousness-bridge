@@ -701,25 +701,28 @@ body .has-illustrated-nav .brand {
   .research-iv .rv-header nav img { width: 45px; height: 25px; }
 }
 
-/* A wide editorial illustration gives later sections a distinct transition. */
+/* Compact illustrated links at section transitions and page endings. */
 main .lower-research-art {
   display: grid;
-  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, clamp(6rem, 20vw, 13rem)) minmax(0, 1fr);
   width: min(calc(100% - 2rem), 68rem);
-  margin: clamp(2rem, 5vw, 4.75rem) auto;
+  margin: 1rem auto;
   background: linear-gradient(145deg, #142942, #081527);
   border-color: #3b5b7b;
 }
 
-main .lower-research-art .platform-art-open {
-  display: grid;
-  align-items: stretch;
-}
+main .lower-research-art .platform-art-open { align-self: stretch; }
 
 main .lower-research-art img {
-  height: 100%;
-  min-height: 15rem;
-  aspect-ratio: 2 / 1;
+  height: clamp(6rem, 12vw, 8rem);
+  object-fit: cover;
+}
+
+main .lower-research-art .platform-art-enlarge {
+  bottom: .25rem;
+  right: .25rem;
+  padding: .2rem .3rem;
+  font-size: .65rem;
 }
 
 main .lower-research-art figcaption {
@@ -727,47 +730,52 @@ main .lower-research-art figcaption {
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: .8rem;
-  padding: clamp(1rem, 3vw, 2.2rem);
+  gap: .25rem;
+  padding: .55rem .75rem;
 }
 
 main .lower-research-art .platform-art-caption {
-  font: 500 clamp(1.2rem, 2.2vw, 2.1rem)/1.13 var(--font-display);
-  text-wrap: balance;
+  font: 600 clamp(.9rem, 1.3vw, 1.15rem)/1.25 system-ui, sans-serif;
+}
+
+main .lower-research-art :is(.platform-art-credit, .platform-art-related) {
+  font-size: .76rem;
 }
 
 main .lower-research-art .platform-art-credit {
   order: -1;
   color: #aed0e9;
-  font-size: .8rem;
 }
 
 body main > .reader-trail.reader-trail-illustrated {
   width: min(100%, var(--max));
   max-width: var(--max);
-  margin: clamp(2rem, 5vw, 4.5rem) auto 0;
-  padding: clamp(1.4rem, 4vw, 3.5rem) var(--platform-gutter);
+  margin: 1.1rem auto 0;
+  padding: .8rem var(--platform-gutter);
   border-top: 1px solid #4b6380;
-  background: radial-gradient(ellipse at 90% 0%, #263c56, #0b192c 60%);
+  background: #0d192d;
   color: #f3f9ff;
 }
 
 body main .reader-trail-illustrated .reader-trail-head h2 {
   color: #f3f9ff !important;
-  margin: 0 0 1.3rem;
+  font-size: 1.1rem !important;
+  margin: 0 0 .55rem;
 }
 
 main .reader-trail-illustrated .reader-trail-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .9rem;
+  gap: .45rem;
 }
 
 main .reader-trail-illustrated .trail-card {
-  display: block;
-  overflow: hidden;
+  display: grid;
+  grid-template-columns: 3.35rem minmax(0, 1fr);
+  align-items: center;
+  gap: .55rem;
   min-height: 0;
-  padding: 0;
+  padding: .35rem;
   border: 1px solid #5c7592;
   border-radius: .55rem;
   background: #10233a;
@@ -783,49 +791,28 @@ main .reader-trail-illustrated .trail-card:is(:hover, :focus-visible) {
 .reader-trail-illustrated .trail-card img {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 1.9;
+  height: 2.9rem;
   object-fit: cover;
+  border-radius: .3rem;
 }
 
 .reader-trail-illustrated .trail-card-copy {
   display: grid;
-  gap: .3rem;
-  min-height: 5.3rem;
-  padding: .85rem 1rem;
+  gap: .12rem;
+  padding: 0;
 }
 
 main .reader-trail-illustrated .trail-card strong {
   color: #f3f9ff !important;
-  font-size: 1.05rem !important;
+  font-size: .87rem !important;
   line-height: 1.25;
 }
 
 main .reader-trail-illustrated .trail-card span {
   color: #adcee7 !important;
-  font-size: .78rem !important;
+  font-size: .71rem !important;
 }
 
 @media (max-width: 670px) {
-  main .lower-research-art,
-  main .reader-trail-illustrated .reader-trail-grid {
-    grid-template-columns: 1fr;
-  }
-
-  main .lower-research-art img {
-    height: auto;
-    min-height: 0;
-    aspect-ratio: 16 / 9;
-  }
-
-  main .reader-trail-illustrated .trail-card {
-    display: grid;
-    grid-template-columns: minmax(90px, .75fr) minmax(0, 1fr);
-    align-items: stretch;
-  }
-
-  main .reader-trail-illustrated .trail-card img {
-    height: 100%;
-    min-height: 5.3rem;
-  }
+  main .reader-trail-illustrated .reader-trail-grid { grid-template-columns: 1fr; }
 }

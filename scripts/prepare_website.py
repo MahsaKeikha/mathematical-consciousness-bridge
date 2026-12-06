@@ -78,7 +78,7 @@ READER_EXPERIENCE_STYLE_TAG = (
     f'<link rel="stylesheet" href="reader-experience-v2.css?v={ASSET_VERSION}" />'
 )
 
-PLATFORM_STYLE_TAG = f'<link rel="stylesheet" href="platform.css?v={ASSET_VERSION}" />'
+PLATFORM_STYLE_TAG = f'<link rel="stylesheet" href="platform.css?v={ASSET_VERSION}-compact-links" />'
 PLATFORM_STYLE_PATTERN = re.compile(
     r'<link\s+rel="stylesheet"\s+href="platform\.css(?:\?v=[^"]+)?"\s*/?>'
 )
