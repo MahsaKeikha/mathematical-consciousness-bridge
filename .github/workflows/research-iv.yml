@@ -10,6 +10,7 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s research_iv -v
       - run: python research_iv/benchmark.py
+      - run: python research_iv/identification.py --check
       - run: |
           python - <<'PY'
           from pathlib import Path

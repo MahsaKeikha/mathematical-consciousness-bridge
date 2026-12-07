@@ -16,6 +16,8 @@ For a declared descriptor D and independently measured functional target T, test
 
 Candidate descriptors include instantaneous observation, recurrent state, explicit body model, and calibrated uncertainty. Freeze the descriptor family before certification. Use P96-P100 only when their selection, dependence and fresh-round assumptions are satisfied.
 
+[RIV-04 offers a synthetic attribution benchmark](research_iv_probe_identification.md) in which passive observations cannot distinguish body offset from environment offset. Selective, sham, and reversed probes test the effect of measurement identifiability and calibration on functional attribution.
+
 ## 3. Functional evidence profile
 
 Report a vector rather than a consciousness score:
