@@ -11,8 +11,8 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 <link rel="stylesheet" href="platform.css?v=compact-links" />
 <link rel="icon" type="image/png" href="assets/nav/index.png" />
-<link rel="stylesheet" href="observatory.css?v=17">
-<script defer src="observatory.js?v=11"></script>
+<link rel="stylesheet" href="observatory.css?v=18">
+<script defer src="observatory.js?v=12"></script>
 </head>
 <body>
   <header class="topbar">
@@ -35,26 +35,47 @@
     <section class="hero platform-home">
       <div class="platform-visual-intro">
         <div class="platform-hero-copy">
-          <p class="eyebrow">Mathematical Consciousness Bridge</p>
-          <h1>Can we test the bridge from physics to experience?</h1>
-          <p class="lede">Explore four research programs that ask what physical descriptions and measurements can establish about experience.</p>
+          <p class="eyebrow">Consciousness, imagined</p>
+          <h1>What is it like to be me?</h1>
+          <p class="lede">I am the red you see before you say <em>red</em>. The note you hear before you know its name. How would you begin to study me?</p>
           <div class="hero-actions">
-          <a class="button primary" href="#interactive-observatory">Run an experiment</a>
+          <a class="button primary" href="#same-light">Try a perception experiment</a>
           <a class="button" href="start-here.html">Start with the basic idea</a>
           </div>
         </div>
         <figure class="platform-art" data-research-art>
-          <a class="platform-art-open" href="assets/research-art/optical-bridge-hero.webp" aria-label="Enlarge artwork: The physical-to-experiential bridge">
-            <img data-static-image src="assets/research-art/optical-bridge-hero.webp" width="1440" height="810" alt="Amber and cyan optical instruments face one another across a diffraction plane." fetchpriority="high" />
+          <a class="platform-art-open" href="assets/research-art/before-the-word-red.webp" aria-label="Enlarge artwork: Before the word red">
+            <img data-static-image src="assets/research-art/before-the-word-red.webp" width="1440" height="810" alt="A red light on a dark ocean, seen through folds of iridescent glass." fetchpriority="high" />
             <span class="platform-art-enlarge" aria-hidden="true">Enlarge artwork</span>
           </a>
           <figcaption>
-            <span class="platform-art-caption">The physical-to-experiential bridge</span>
+            <span class="platform-art-caption">Before the word red</span>
 
           </figcaption>
         </figure>
       </div>
 
+    </section>
+
+    <nav class="home-journey" aria-label="Explore the homepage">
+      <a href="#same-light">Experience</a>
+      <a href="#research-programs">Research programs</a>
+      <a href="#p100-frontier">Current result</a>
+      <a href="#research-resources">Follow the research</a>
+    </nav>
+
+    <section class="perception-study" id="same-light" aria-labelledby="same-light-title">
+      <div class="perception-copy">
+        <h2 id="same-light-title">Does the same gray look the same?</h2>
+        <p>Look at the two center squares. Does one seem lighter? Try removing the contrast between their surroundings.</p>
+        <button class="button" type="button" hidden>Reveal the matching centers</button>
+        <p class="perception-result" role="status"></p>
+        <a href="#interactive-observatory">Run an experiment</a>
+      </div>
+      <div class="perception-field" role="img" aria-label="Two identical gray center squares. One is on a dark field and the other is on a light field in the starting view.">
+        <div class="perception-swatch"><span></span></div>
+        <div class="perception-swatch"><span></span></div>
+      </div>
     </section>
 
     <section class="research-program-index" id="research-programs" aria-labelledby="research-programs-title">
@@ -63,6 +84,7 @@
         <a class="research-program-card" href="observer-research.html">
           <span class="program-art-preview" aria-hidden="true"><img data-static-image src="assets/research-art/observer-research.webp" alt="" loading="lazy" decoding="async" /></span>
           <span class="research-program-kicker">Research I · Physical-system identification</span>
+          <strong class="program-question">Which physical system are we following?</strong>
           <span class="research-program-metric"><strong>58</strong><span>proposition-level statements</span></span>
           <span class="research-program-meta">45 experiments · 33 figures · 223 claim-level tests</span>
           <span class="research-program-cta">Explore Research I →</span>
@@ -70,6 +92,7 @@
         <a class="research-program-card" href="research-map.html">
           <span class="program-art-preview" aria-hidden="true"><img data-static-image src="assets/research-art/research-map.webp" alt="" loading="lazy" decoding="async" /></span>
           <span class="research-program-kicker">Research II · Bridge sufficiency and falsification</span>
+          <strong class="program-question">Can a physical description explain the difference?</strong>
           <span class="research-program-metric"><strong>100</strong><span>proposition-level results</span></span>
           <span class="research-program-meta">P100 current theorem frontier · v0.82.0</span>
           <span class="research-program-cta">Explore all 100 results →</span>
@@ -77,13 +100,15 @@
         <a class="research-program-card" href="measurement-science.html">
           <span class="program-art-preview" aria-hidden="true"><img data-static-image src="assets/research-art/measurement-science.webp" alt="" loading="lazy" decoding="async" /></span>
           <span class="research-program-kicker">Research III · Consciousness measurement science</span>
+          <strong class="program-question">What can our measurements tell us?</strong>
           <span class="research-program-metric"><strong>202</strong><span>tests in each CI job</span></span>
           <span class="research-program-meta">V1-V55 formal validation · 31 scientific visuals · 11 reproducible validation runners</span>
           <span class="research-program-cta">Explore Research III →</span>
         </a>
         <a class="research-program-card" href="research-iv.html">
           <span class="program-art-preview" aria-hidden="true"><img data-static-image src="assets/research-art/research-iv.webp" alt="" loading="lazy" decoding="async" /></span>
-          <span class="research-program-kicker">Research IV · Consciousness Robotics and Physical AI</span><span class="research-program-metric"><strong>3</strong><span>reference propositions</span></span><span class="research-program-meta">Causal self-modeling · Runtime assurance · Interactive laboratory</span><span class="research-program-cta">Explore Research IV →</span></a>
+          <span class="research-program-kicker">Research IV · Consciousness Robotics and Physical AI</span>
+          <strong class="program-question">How does an embodied agent model itself?</strong><span class="research-program-metric"><strong>3</strong><span>reference propositions</span></span><span class="research-program-meta">Causal self-modeling · Runtime assurance · Interactive laboratory</span><span class="research-program-cta">Explore Research IV →</span></a>
         <a class="research-program-card open-problem-card" href="plain-language.html">
           <span class="research-program-kicker">Shared scientific boundary</span>
           <span class="research-program-metric"><strong>Open</strong><span>physical-to-experiential bridge</span></span>

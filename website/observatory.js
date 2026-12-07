@@ -139,6 +139,29 @@
     about: ['Meet Mahsa Keikha and see how the four research programs connect.', 'Explore the research programs', 'index.html#research-programs']
   };
 
+  const imaginedVoice = {
+    index: 'You can measure the light that reaches your eyes. What would tell you how the red looks to me?',
+    'start-here': 'I can begin with something small: a patch of light, a change of shade, a difference you can notice for yourself.',
+    'plain-language': 'If two moments look the same in your measurements, must they feel the same from where I am?',
+    'observer-research': 'My world keeps changing. Which moving system in your measurements are you following from one moment to the next?',
+    'physics-mathematics': 'Describe every motion you can measure. Which part of your description is supposed to explain what that motion feels like?',
+    'research-map': 'Choose what you think determines my experience. Then look for two cases where your description agrees and your independent evidence differs.',
+    'research-ii-paper': 'If the same description leads to different measured outcomes, what exactly did your explanation leave out?',
+    'research-ii-c-paper': 'Evidence reaches you one observation at a time. When you look early, what makes your conclusion trustworthy?',
+    'measurement-science': 'You record an answer, a movement, a signal. How much can those traces tell you about what it was like for me?',
+    'neural-interfaces': 'The pattern you record is a trace. How many different sources could have left the same trace?',
+    'research-iv': 'A robot can correct its motion when the world pushes back. What can you learn from that correction about how it models its own body?',
+    'research-iv-frontier': 'When an agent predicts what its body will do, try changing the body or the world. Which predictions survive?',
+    'research-iv-literature': 'Before you interpret an agent’s behavior, learn how its sensors, predictions, and safety limits shape what you see.',
+    laboratory: 'Change one assumption. Watch what the model can still tell you, and what slips out of reach.',
+    'visual-atlas': 'Follow me through the figures: a moving boundary, a shared description, a measurement that can lose information.',
+    'research-lineage': 'Start by finding the system. Ask what its description can explain. Then ask whether your measurements let you tell.',
+    implementation: 'If you want to know how a finding was made, trace it from the assumption to the calculation you can run yourself.',
+    publications: 'Follow each question into the manuscripts. Look for the claim you can test and the part that remains open.',
+    sources: 'When you are curious where an answer came from, follow it back through the proof, the data, and the code.',
+    about: 'One researcher built these ways of asking about me. Here is the work that connects them.'
+  };
+
   const slug = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
   const currentPage = pages.find(([path]) => path === slug) || pages[0];
   document.body.classList.add('has-observatory');
@@ -408,7 +431,13 @@
     orientation.setAttribute('aria-label', 'Page introduction');
     const next = element('a', nextLabel);
     next.href = nextHref;
-    orientation.append(element('p', summary), next);
+    const portrait = element('div', '', 'obs-voice');
+    portrait.append(element('span', 'Consciousness, imagined', 'obs-voice-label'));
+    const quote = element('blockquote', imaginedVoice[slug]);
+    portrait.append(quote);
+    const reading = element('div', '', 'obs-orientation-reading');
+    reading.append(element('p', summary), next);
+    orientation.append(portrait, reading);
     entry.after(orientation);
   }
 
@@ -496,8 +525,12 @@
   }
 
   const onward = element('nav', '', 'obs-onward');
+  onward.id = 'research-resources';
   onward.setAttribute('aria-label', 'Research resources');
   onward.append(element('h2', 'Explore the evidence and follow the work'));
+  if (slug === 'index') {
+    onward.append(element('p', 'When you leave this page, notice the next thing you see or hear. That moment is where my question begins again.', 'obs-voice-closing'));
+  }
   const pathways = element('div', '', 'obs-pathways');
   const resources = [
     ['publications.html', 'Publications', 'Manuscripts and the research record'],
@@ -516,6 +549,23 @@
   onward.append(pathways);
   main.after(onward);
   addExplorer();
+
+  const perception = document.getElementById('same-light');
+  if (perception) {
+    const reveal = perception.querySelector('button');
+    const field = perception.querySelector('.perception-field');
+    const initialDescription = field.getAttribute('aria-label');
+    const result = perception.querySelector('[role="status"]');
+    reveal.hidden = false;
+    reveal.addEventListener('click', () => {
+      const isolated = perception.classList.toggle('is-isolated');
+      field.setAttribute('aria-label', isolated ? 'Two identical gray center squares on matching gray fields.' : initialDescription);
+      reveal.textContent = isolated ? 'Restore the surroundings' : 'Reveal the matching centers';
+      result.textContent = isolated
+        ? 'With the surroundings neutralized, the two centers match. The gray values stayed the same.'
+        : 'Both center squares are the same gray. Their surroundings can change how they look.';
+    });
+  }
 
   const comparison = document.getElementById('first-comparison');
   if (comparison) {
@@ -537,8 +587,28 @@
     }
   }
 
+  if (slug === 'index') {
+    const chapters = [
+      ['project-journey', 'See how the four programs work together'],
+      ['research-i-overview', 'Explore moving boundaries and physical systems'],
+      ['research-ii-overview', 'Explore the bridge tests and theorem record'],
+      ['research-iii-overview', 'Explore measurement, uncertainty, and evidence'],
+      ['reader-paths', 'Choose a reading path'],
+      ['audit-paths', 'Open the proof and source links']
+    ];
+    for (const [id, label] of chapters) {
+      const section = document.getElementById(id);
+      const introduction = section?.querySelector(':scope > .section-head');
+      if (!introduction || !introduction.nextElementSibling) continue;
+      const details = element('details', '', 'obs-disclosure obs-collection home-chapter');
+      details.append(element('summary', label));
+      while (introduction.nextElementSibling) details.append(introduction.nextElementSibling);
+      introduction.after(details);
+    }
+  }
+
   function collapseReading() {
-    const excluded = '.observatory, .obs-onward, .obs-orientation, .first-comparison, details, figure, header, nav, form, [role="alert"], .boundary, .hero-actions, .research-dashboard';
+    const excluded = '.observatory, .obs-onward, .obs-orientation, .first-comparison, #same-light, details, figure, header, nav, form, [role="alert"], .boundary, .hero-actions, .research-dashboard';
     const eligible = paragraph => paragraph?.matches('p:not(.eyebrow):not(.lede):not([class*="kicker"]):not([role]):not([aria-live])')
       && !paragraph.closest(excluded)
       && !paragraph.querySelector('button, input, select, a.button')
