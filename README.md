@@ -18,6 +18,8 @@ The repository does not begin by declaring a brain pattern, information measure,
 
 **[Start here](START_HERE.md)** · **[Research II in plain language](docs/research_ii_in_plain_language.md)** · **[Research map](docs/research_map.md)** · **[Visual atlas](docs/figure_catalog.md)** · **[Technical record](docs/detailed_proposition_record.md)** · **[Reproduce the work](docs/reproducibility.md)**
 
+
+**Research IV · Physical AI.** [Read the body-versus-environment identification study](docs/research_iv_probe_identification.md) or [try the interactive benchmark](https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-iv.html#body-world-identification).
 ---
 
 ## The idea in one minute

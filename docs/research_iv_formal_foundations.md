@@ -28,6 +28,10 @@ For a binary failure event Y with conditional probability p given information I,
 
 Calibration must be evaluated on independent held-out episodes, with uncertainty and distribution shift explicitly reported. A low Brier score does not establish consciousness.
 
+## RIV-04: Body versus environment identification
+
+[The selective-probe result](research_iv_probe_identification.md) derives the exact Gaussian risk for a calibrated probe, a sham, and a polarity reversal. It also gives the minimax affine weighting rule when the probe polarity is only known to lie in an interval.
+
 ## Scientific status
 
 RIV-01 and RIV-02 are elementary derivations for the reference model. RIV-03 is established scoring-rule theory. These provide testable engineering foundations, not claims of unprecedented scientific discovery. Hardware deployment requires separate verification.

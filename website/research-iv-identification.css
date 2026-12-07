@@ -1,0 +1,73 @@
+html body.has-observatory main .iv-identification {
+  scroll-margin-top: 6rem;
+  border: 1px solid #4d6279;
+  border-radius: .9rem;
+  background: #101e30;
+  padding: clamp(1rem, 2.5vw, 1.7rem);
+}
+.iv-identification-intro, .iv-probe-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(.85rem, 2vw, 1.5rem);
+  align-items: center;
+}
+.iv-identification-intro .platform-art {
+  width: 100%;
+  margin: 0;
+}
+.iv-identification-intro .platform-art img {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+.iv-probe-workbench {
+  margin: 1rem 0;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: start;
+}
+.iv-probe-workbench > * {
+  min-width: 0;
+  padding: .85rem;
+  border: 1px solid #4b657c;
+  border-radius: .6rem;
+  background: #111c2e;
+}
+.iv-probe-workbench > [hidden] + .iv-probe-results { grid-column: 1 / -1; }
+.iv-probe-controls legend { color: #a9edde; padding-inline: .25rem; }
+.iv-probe-presets { display: flex; flex-wrap: wrap; gap: .35rem; }
+.iv-probe-presets button {
+  min-height: 44px;
+  padding: .4rem .65rem;
+  border: 1px solid #507889;
+  border-radius: .45rem;
+  background: #13283a;
+  color: #ebfaff;
+  cursor: pointer;
+}
+.iv-probe-presets button[aria-pressed="true"] {
+  border-color: #94efd8;
+  color: #b2ffe9;
+  background: #1a3b3f;
+}
+.iv-probe-controls label { display: flex; justify-content: space-between; gap: .5rem; margin-top: .65rem; }
+.iv-probe-controls input { width: 100%; min-height: 32px; accent-color: #94efd8; }
+.iv-probe-controls output, .iv-probe-results dd { font-variant-numeric: tabular-nums; }
+.iv-probe-results h3 { margin: 0; }
+.iv-probe-results dl { margin-block: .55rem; }
+.iv-probe-results dl > div { display: grid; grid-template-columns: 1fr auto; gap: .4rem; padding-block: .35rem; }
+.iv-probe-results dd { display: contents; }
+.iv-probe-results dd i {
+  grid-column: 1 / -1;
+  height: .36rem;
+  border-radius: 1rem;
+  background: linear-gradient(90deg, #99bdf3 var(--risk), #2b3c50 var(--risk));
+}
+.iv-probe-results [data-estimator="calibrated"] i { background: linear-gradient(90deg, #94efd8 var(--risk), #2b3c50 var(--risk)); }
+.iv-probe-results [data-estimator="nominal"] i { background: linear-gradient(90deg, #f3bf88 var(--risk), #2b3c50 var(--risk)); }
+.iv-probe-results p { margin: .5rem 0 0; font-size: .87rem; }
+.iv-probe-status { padding-left: .55rem; border-left: 2px solid #94efd8; }
+.iv-probe-notes summary { min-height: 44px; align-content: center; color: #b2ffe9; cursor: pointer; }
+@media (max-width: 730px) {
+  .iv-identification-intro, .iv-probe-workbench { grid-template-columns: minmax(0, 1fr); }
+}
