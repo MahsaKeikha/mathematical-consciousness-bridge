@@ -116,27 +116,83 @@
     ['visual-atlas', 'Visual atlas', 1], ['research-lineage', 'Research lineage', 0], ['implementation', 'Implementation', 3],
     ['publications', 'Publications', 2], ['sources', 'Sources and reproducibility', 2], ['about', 'About Mahsa Keikha', 0]
   ];
-  const readingGuide = {
-    index: ['The four programs connect physical systems, testable claims, evidence, and embodied behavior.', 'See how the programs connect', 'research-lineage.html'],
-    'start-here': ['Begin with a simple comparison. The program guide shows how that logic becomes mathematics.', 'See the research stages', '#program-stages'],
-    'plain-language': ['Follow a claim from a physical description to the separate evidence used to test it.', 'Try the model', 'laboratory.html#sufficiency-model'],
-    'observer-research': ['Before asking what a system experiences, ask how we identify the same physical system as it moves and changes.', 'See how the programs connect', 'research-lineage.html'],
-    'physics-mathematics': ['See which parts of a physical description matter when deciding what it can explain.', 'See how sufficiency is tested', 'research-ii-paper.html'],
-    'research-map': ['Follow the mathematical tests for when a physical description determines a separately defined target.', 'Read the bridge paper guide', 'research-ii-paper.html'],
-    'research-ii-paper': ['See why two cases that share a physical description can still challenge a claim about what that description explains.', 'Try a counterexample', 'laboratory.html#sufficiency-model'],
-    'research-ii-c-paper': ['See how evidence can accumulate when researchers inspect results over time.', 'Find proofs and code', 'sources.html'],
-    'measurement-science': ['See how noisy measurements constrain what we can infer about a target we cannot observe directly.', 'Explore neural measurements', 'neural-interfaces.html'],
-    'neural-interfaces': ['Trace the step from recorded neural signals to claims about what generated them.', 'See the measurement program', 'measurement-science.html'],
-    'research-iv': ['Test whether an embodied agent can predict its own behavior and stay within declared safety limits.', 'Try embodied control', 'laboratory.html#embodied-lab'],
-    'research-iv-frontier': ['Explore how prediction, intervention, and independent safety checks fit together in physical AI.', 'Open the robotics program', 'research-iv.html'],
-    'research-iv-literature': ['Find the robotics and control research behind the proposed experiments.', 'See the research questions', 'research-iv-frontier.html'],
-    laboratory: ['Change a model assumption and watch what happens to the evidence or the controller.', 'Test a shared description', '#sufficiency-model'],
-    'visual-atlas': ['Browse figures that explain how the research moves from physical systems to testable evidence.', 'Read the program map', 'research-lineage.html'],
-    'research-lineage': ['Follow what each research program hands to the next, including the questions that remain open.', 'Start with the basic idea', 'start-here.html'],
-    implementation: ['Trace a formal result through its assumptions, implementation, and reproducible checks.', 'Find the source record', 'sources.html'],
-    publications: ['Find the manuscripts and choose a paper guide to see its claim, assumptions, and evidence.', 'Start with the bridge paper', 'research-ii-paper.html'],
-    sources: ['Trace the research claims back to their proofs, code, and validation records.', 'See how to reproduce the work', 'implementation.html'],
-    about: ['Meet Mahsa Keikha and see how the four research programs connect.', 'Explore the research programs', 'index.html#research-programs']
+  const researchExhibits = {
+    'start-here': ['Can the same signal tell two different stories?', 'signal-pair',
+      'Two optical filters sit side by side in the same light.',
+      ['Try a comparison', 'Hold the recorded signal steady. Switch between matching and different responses to see what the signal alone can explain.', 'Open the comparison', '#first-comparison'],
+      ['Learn the language', 'A descriptor is the information a claim uses. A target is the independently defined difference the claim needs to explain.', 'Read the six terms', '#reader-primer']],
+    'plain-language': ['What would a scientific explanation of experience need to show?', 'independent-receivers',
+      'Two instruments receive different colors of light in a dark laboratory.',
+      ['Understand the question', 'A theory needs to say what physical information it uses and what observable outcomes its explanation predicts.', 'Read the one-minute version', '#sixty-seconds'],
+      ['Change a measurement', 'Even when two underlying response rates differ, a noisy measurement can make the observed rates look closer.', 'Try the laboratory model', 'laboratory.html#sufficiency-model']],
+    'observer-research': ['Which moving system are we following?', 'moving-boundary',
+      'A bright contour traces the edge of a moving structure.',
+      ['Follow the boundary', 'A system can move, deform, and exchange information with its surroundings. The model asks what lets us identify it through time.', 'Read the identification problem', '#question'],
+      ['Inspect the dynamics', 'The observation model makes assumptions about state, noise, and time explicit so readers can test what follows from them.', 'See the dynamical model', '#dynamics']],
+    'physics-mathematics': ['What does a physical description actually preserve?', 'geometric-wavefronts',
+      'Layered geometric wavefronts pass through transparent optical material.',
+      ['Choose what counts', 'A physical model specifies a state, its dynamics, observations, and possible interventions. A descriptor may preserve only some of those distinctions.', 'See observer mathematics', 'observer-research.html#mathematics'],
+      ['Test what is enough', 'If two cases share the descriptor while an independent target differs, that difference puts pressure on the sufficiency claim.', 'Read the paper guide', 'research-ii-paper.html']],
+    'research-map': ['How does a bridge claim become testable?', 'theorem-filaments',
+      'Illuminated filaments branch through a mathematical glass structure.',
+      ['Follow dependencies', 'The research moves from defining the target and the descriptor to checking whether evidence can separate competing claims.', 'Open the theorem roadmap', '#complete-theorem-roadmap-figure'],
+      ['Find a result', 'Use the proposition navigator to follow a specific theorem back to its assumptions and evidence.', 'Browse the propositions', '#complete-proposition-navigator']],
+    'research-ii-paper': ['What would make a physical description insufficient?', 'separated-distributions',
+      'Two luminous distributions diverge within transparent glass.',
+      ['See the counterexample', 'Hold the declared description fixed across two cases. A difference in an independently specified target can contradict the declared model.', 'Try it with two states', 'laboratory.html#sufficiency-model'],
+      ['Check the formal record', 'Read the sufficiency theorems alongside the finite-data conditions that determine whether a comparison can support rejection.', 'Open the theorem map', 'research-map.html']],
+    'research-ii-c-paper': ['When can we stop collecting evidence?', 'evidence-frames',
+      'Amber traces accumulate from frame to frame.',
+      ['Inspect evidence as it arrives', 'The declared plan can adapt to past rounds. Each fresh round must remain valid under the conditions of the next test.', 'See the sequential result', 'index.html#p100-frontier'],
+      ['Check how it was verified', 'Follow the formal claims to their proofs, computational checks, and reproducible records.', 'Open the source record', 'sources.html#research-ii-source-program']],
+    'measurement-science': ['How much can evidence tell us about experience?', 'sparse-echoes',
+      'A dark scanner receives sparse blue signals across an illuminated field.',
+      ['Follow the evidence', 'Start with what was recorded, then ask which conclusions are identifiable under the model and measurement assumptions.', 'Trace the evidence architecture', '#research-iii-evidence-architecture'],
+      ['Compare sources', 'Different underlying sources can produce similar recorded fields. The inverse problem asks what distinguishes them.', 'Explore the source-identification studies', '#v21-v25-electromagnetic-source-identifiability']],
+    'neural-interfaces': ['Can different neural sources leave the same trace?', 'neural-array',
+      'A fine neural sensor array hovers over an illuminated model of tissue.',
+      ['Distinguish signal from source', 'An interface samples signals. The reconstruction uses assumptions about how potential sources produce those signals.', 'See the measurement program', 'measurement-science.html'],
+      ['Compare models', 'One test asks whether a model trained on interventions gives better predictions when sensors or actuators are changed.', 'Read the proposed comparison', '#neural-comparison']],
+    'research-iv': ['How does an embodied agent learn about its own body?', 'robot-spatial-field',
+      'An articulated robot operates inside a green spatial grid.',
+      ['Explore the architecture', 'Follow the connection between a body model, prediction, uncertainty, and an independent safety check.', 'Explore the cognitive core', '#cognitive-core'],
+      ['Change a condition', 'Disturb the simulated system and compare prediction and control under changed conditions.', 'Open the experiments', '#experiments']],
+    'research-iv-frontier': ['What does a self-model contribute to control?', 'robot-prediction',
+      'Light traces arc around the joints of a robotic mechanism.',
+      ['Change the body or world', 'A causal test asks whether intervening on a self-model changes performance under otherwise comparable conditions.', 'Read the causal tests', '#causal'],
+      ['Inspect the safeguards', 'Model predictions, uncertainty estimates, and independent safety limits can each be evaluated under a declared protocol.', 'Read the safety specification', '#safe']],
+    'research-iv-literature': ['Which ideas make embodied intelligence testable?', 'robotics-archive',
+      'A research archive displays several distinct articulated robotic mechanisms.',
+      ['Connect the fields', 'Robotics, control, and causal inference contribute different methods for learning from behavior under intervention.', 'Open the formal research questions', 'research-iv-frontier.html'],
+      ['See the methods in use', 'The research program puts prediction, self-modeling, and control into scenarios readers can explore.', 'Try the models', 'research-iv.html#experiments']],
+    laboratory: ['What changes when you alter one assumption?', 'optical-test-bench',
+      'An optical test bench compares two signals on separate displays.',
+      ['Change how a signal is read', 'Shift the target difference or increase readout noise. Compare the underlying and observed response rates.', 'Try the sufficiency model', '#sufficiency-model'],
+      ['Disturb an embodied system', 'Change the conditions that the controller operates under and examine its response.', 'Try the embodied lab', '#embodied-lab']],
+    'visual-atlas': ['What can you learn from a figure?', 'figure-gallery',
+      'Different illuminated research figures appear as exhibits in a dark gallery.',
+      ['Read a figure as evidence', 'Check whether the figure shows an architecture, depicts a formal result, or presents a synthetic validation. Each answers a different question.', 'Read the figure guide', '#atlas-reading-rule'],
+      ['Trace evidence across programs', 'Follow the figures from identifying a physical system to testing a claim and evaluating the resulting evidence.', 'Browse the visual index', '#three-program-visual-index']],
+    'research-lineage': ['What does each program hand to the next?', 'linked-research-stations',
+      'Four precision optical instruments are arranged as connected stations.',
+      ['Follow the chain', 'First identify the physical system. Then test a declared description and ask how the resulting evidence can be measured.', 'Follow the question from the beginning', 'start-here.html'],
+      ['Check the handoff', 'Uncertainty about an inferred physical boundary can matter to the next test of the description.', 'Read the boundary handoff', '#boundary-robust-handoff']],
+    implementation: ['Can you reconstruct the path from theorem to result?', 'calculation-traces',
+      'A transparent mathematical simulator displays illuminated computation traces.',
+      ['Read the implementation', 'Follow a scientific question to the formal object, computation, and check that make the result reproducible.', 'Open the implementation guide', '#implementation-reading-key'],
+      ['Reproduce a result', 'Use the source and test record to verify what was calculated under the declared assumptions.', 'Open the reproduction instructions', '#reproduce']],
+    publications: ['Which claims can you follow into a manuscript?', 'illuminated-folios',
+      'Transparent folios hold waves of light in a dark research library.',
+      ['Find a manuscript', 'Read the guides to bridge sufficiency and evidence over time, including the scientific limits of their claims.', 'Browse project manuscripts', '#manuscripts'],
+      ['Find the technical record', 'Open the reports and computations that support the formal research program.', 'Browse technical results', '#results']],
+    sources: ['Where did this claim come from?', 'provenance-chain',
+      'A chain of illuminated crystals depicts links in an evidence record.',
+      ['Trace the provenance', 'Follow a claim to its mathematical assumptions, reference, proof, and computational check.', 'Open the source index', '#three-program-source-index'],
+      ['Rebuild the calculation', 'Use the implementation guide to repeat the steps behind a recorded result.', 'Open the reproduction guide', 'implementation.html#reproduce']],
+    about: ['How did a question about experience become a research program?', 'accelerator-beamline',
+      'A scientist faces an illuminated beamline, seen from behind.',
+      ['Read the research story', 'Mahsa Keikha traces her questions about experience through physics, measurement, and a return to mathematical modeling.', 'Read the story on this page', '#researcher-story'],
+      ['Explore the programs', 'See how the work connects physical systems, bridge claims, measurement, and embodied intelligence.', 'Open the research programs', 'index.html#research-programs']]
   };
 
   const imaginedVoice = {
@@ -424,20 +480,65 @@
 
   const hero = main.querySelector('.hero, .rv-hero');
   const entry = hero || main.querySelector('h1') || main.firstElementChild;
-  const guide = readingGuide[slug];
-  if (guide && entry) {
-    const [summary, nextLabel, nextHref] = guide;
+  if (entry) {
     const orientation = element('aside', '', 'obs-orientation');
     orientation.setAttribute('aria-label', 'Page introduction');
-    const next = element('a', nextLabel);
-    next.href = nextHref;
     const portrait = element('div', '', 'obs-voice');
     portrait.append(element('span', 'Consciousness, imagined', 'obs-voice-label'));
-    const quote = element('blockquote', imaginedVoice[slug]);
-    portrait.append(quote);
-    const reading = element('div', '', 'obs-orientation-reading');
-    reading.append(element('p', summary), next);
-    orientation.append(portrait, reading);
+    portrait.append(element('blockquote', imaginedVoice[slug]));
+    const exhibit = researchExhibits[slug];
+    if (exhibit) {
+      orientation.classList.add('obs-exhibit');
+      const [question, artwork, alt, ...choices] = exhibit;
+      const copy = element('div', '', 'obs-exhibit-copy');
+      const title = element('h2', question);
+      const controls = element('div', '', 'obs-exhibit-choices');
+      controls.setAttribute('role', 'group');
+      controls.setAttribute('aria-label', 'Choose a way into this research');
+      const reading = element('p');
+      reading.setAttribute('role', 'status');
+      const next = element('a', '', 'obs-exhibit-link');
+      const buttons = choices.map(([label], index) => {
+        const button = element('button', label);
+        button.type = 'button';
+        button.addEventListener('click', () => selectReading(index));
+        controls.append(button);
+        return button;
+      });
+      function selectReading(index) {
+        const [, description, action, href] = choices[index];
+        buttons.forEach((button, position) => button.setAttribute('aria-pressed', String(index === position)));
+        reading.textContent = description;
+        next.textContent = action;
+        next.href = href;
+      }
+      selectReading(0);
+      copy.append(portrait, title, controls, reading, next);
+
+      const figure = element('figure', '', 'platform-art obs-exhibit-art');
+      const open = element('a', '', 'platform-art-open');
+      open.href = `assets/research-exhibits/${artwork}.webp`;
+      open.setAttribute('aria-label', 'Enlarge the illustration: ' + alt);
+      const image = element('img');
+      image.src = open.href;
+      image.alt = alt;
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      image.width = 352;
+      image.height = 352;
+      image.dataset.staticImage = '';
+      const enlarge = element('span', 'Enlarge artwork', 'platform-art-enlarge');
+      enlarge.setAttribute('aria-hidden', 'true');
+      open.append(image, enlarge);
+      figure.append(open);
+      orientation.append(copy, figure);
+    } else {
+      const reading = element('div', '', 'obs-orientation-reading');
+      const next = element('a', 'See how the programs connect');
+      next.href = 'research-lineage.html';
+      reading.append(element('p', 'The four programs connect physical systems, testable claims, evidence, and embodied behavior.'), next);
+      orientation.append(portrait, reading);
+    }
     entry.after(orientation);
   }
 
@@ -445,7 +546,13 @@
     || document.getElementById('first-comparison')
     || main.querySelector('.obs-orientation')
     || entry;
-  laboratoryEntry?.after(lab);
+  if (researchExhibits[slug] && slug !== 'laboratory') {
+    const optionalLab = element('details', '', 'obs-disclosure obs-collection obs-optional-lab');
+    optionalLab.append(element('summary', 'Try an interactive research model'), lab);
+    laboratoryEntry?.after(optionalLab);
+  } else {
+    laboratoryEntry?.after(lab);
+  }
   new ResizeObserver(updatePlot).observe(plot);
   selectModel();
   const stories = [
@@ -707,6 +814,17 @@
       explanation.textContent = caption;
       viewer.showModal();
       viewport.scrollTo(0, 0);
+    }
+
+    const exhibitLink = main.querySelector('.obs-exhibit-art .platform-art-open');
+    if (exhibitLink) {
+      exhibitLink.setAttribute('aria-haspopup', 'dialog');
+      exhibitLink.addEventListener('click', event => {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const image = exhibitLink.querySelector('img');
+        showFigure(image, image.alt);
+      });
     }
 
     figures.forEach(image => {
