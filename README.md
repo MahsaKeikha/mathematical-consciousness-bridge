@@ -20,6 +20,8 @@ The repository does not begin by declaring a brain pattern, information measure,
 
 
 **Research IV · Physical AI.** [Read the body-versus-environment identification study](docs/research_iv_probe_identification.md) or [try the interactive benchmark](https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-iv.html#body-world-identification).
+
+**Research V · TopoConscious AI.** [Scientific protocol](docs/research_v_topoconscious_ai.md) · [Interactive topology laboratory](https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-v.html). Proposed research, not validated findings.
 ---
 
 ## The idea in one minute
