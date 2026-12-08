@@ -279,6 +279,7 @@ jobs:
               raise SystemExit('deployed canonical figure count is not 158')
           PY
           node --check _site/app.js
+          node --check _site/research-v.js
           node --check _site/research-orientation.js
           node --check _site/atlas-architecture-refresh.js
           node --check _site/research-iii-atlas-refresh.js

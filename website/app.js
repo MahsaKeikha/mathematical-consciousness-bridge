@@ -58,6 +58,12 @@
           description: 'Embodied intelligence, causal self-modeling, metacognition and independent safety assurance.',
         },
         {
+          file: 'research-v.html',
+          kicker: 'Research V',
+          label: 'TopoConscious AI',
+          description: 'Proposed topology-aware decoding and embodied agency, with interactive mathematical models.',
+        },
+        {
           file: 'physics-mathematics.html',
           kicker: 'Foundations',
           label: 'Physics & mathematics',

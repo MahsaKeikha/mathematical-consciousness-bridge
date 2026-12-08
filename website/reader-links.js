@@ -186,6 +186,7 @@
     { file: 'research-map.html', short: 'II', label: 'Research II', note: 'Bridge theorem map' },
     { file: 'measurement-science.html', short: 'III', label: 'Research III', note: 'Measurement science' },
     { file: 'research-iv.html', short: 'IV', label: 'Research IV', note: 'Robotics & Physical AI' },
+    { file: 'research-v.html', short: 'V', label: 'Research V', note: 'TopoConscious AI' },
     { file: 'visual-atlas.html', short: 'Figures', label: 'Visual Atlas', note: 'Visual evidence' },
     { file: 'sources.html', short: 'Audit', label: 'Sources', note: 'Provenance and tests' },
   ];
