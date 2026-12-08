@@ -1,0 +1,15 @@
+/* Shared scientific observatory design tokens */
+:root{--obs-ink:#e6f0fa;--obs-muted:#a8bfd0;--obs-bg:#081321;--obs-panel:#102438;--obs-line:#34536c;--obs-accent:#83d9ff;--obs-radius:14px}
+.obs-page{background:radial-gradient(ellipse at top right,#17344c,var(--obs-bg) 55%);color:var(--obs-ink);font-family:system-ui,sans-serif;font-size:15px;line-height:1.65}
+.obs-page main{max-width:1180px;margin:auto;padding:clamp(16px,4vw,48px)}
+.obs-page h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.1;letter-spacing:-.035em}
+.obs-page h2{font-size:clamp(1.25rem,2.5vw,1.8rem)}
+.obs-page a{color:var(--obs-accent)}.obs-page section{margin:40px 0}
+.obs-hero,.obs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:center}
+.obs-page .lab,.obs-page details,.obs-panel{border:1px solid var(--obs-line);border-radius:var(--obs-radius);padding:20px;background:var(--obs-panel)}
+.obs-page details{margin:0;align-self:start}.obs-page summary{cursor:pointer;font-weight:650}.obs-page svg{width:100%;height:auto;max-height:340px}
+.obs-art{display:block;width:100%;height:auto;border-radius:10px;background:#091827}.obs-page figure{margin:0}.obs-page figcaption{font-size:.78rem;color:var(--obs-muted)}
+.obs-page input[type=range]{width:100%;accent-color:var(--obs-accent)}.obs-page button{background:#18394e;color:var(--obs-ink);border:1px solid var(--obs-line);padding:8px 14px;border-radius:8px;cursor:pointer}
+.obs-page :focus-visible{outline:2px solid var(--obs-accent);outline-offset:4px}.obs-page .metric{color:var(--obs-accent);font-variant-numeric:tabular-nums}
+@media(max-width:700px){.obs-hero,.obs-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.obs-page *{animation:none!important;transition:none!important}}
