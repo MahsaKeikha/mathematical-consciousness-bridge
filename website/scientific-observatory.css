@@ -13,3 +13,10 @@
 .obs-page :focus-visible{outline:2px solid var(--obs-accent);outline-offset:4px}.obs-page .metric{color:var(--obs-accent);font-variant-numeric:tabular-nums}
 @media(max-width:700px){.obs-hero,.obs-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.obs-page *{animation:none!important;transition:none!important}}
+
+/* Shared research navigation, independent of existing page themes. */
+.obs-research-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:1180px;margin:16px auto;padding:12px 16px;border:1px solid #34536c;border-radius:14px;background:#102438;color:#e6f0fa;font:500 13px/1.5 system-ui,sans-serif}
+.obs-research-nav a{color:#b9d9ef;text-decoration:none;padding:7px 12px;border-radius:7px;border:1px solid transparent}
+.obs-research-nav a:hover,.obs-research-nav a:focus-visible,.obs-research-nav a[aria-current=page]{border-color:#83d9ff;color:#fff;background:#18394e}
+.obs-research-nav strong{color:#83d9ff;margin-right:8px}
+@media(max-width:700px){.obs-research-nav{margin:10px;gap:4px}.obs-research-nav a{padding:7px 9px}}
