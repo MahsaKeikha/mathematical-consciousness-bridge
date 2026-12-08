@@ -6,8 +6,8 @@
   <meta name="description" content="Explore the proposed TopoConscious AI research program through interactive topology and robotic control models.">
   <title>TopoConscious AI | Mathematical Consciousness Bridge</title>
   <link rel="stylesheet" href="scientific-observatory.css">
-  <link rel="stylesheet" href="research-v.css">
-  <script src="research-v.js" defer></script>
+  <link rel="stylesheet" href="research-v.css?v=instrument-plates">
+  <script src="research-v.js?v=instrument-plates" defer></script>
 </head>
 <body class="obs-page topo-page">
   <a class="platform-skip" href="#content">Skip to content</a>
@@ -56,27 +56,27 @@
           <a href="#safety">Consciousness-inspired safety</a>
         </div>
         <article class="pillar-panel" id="neuroscience" data-exhibit>
-          <figure><img src="assets/research-v/neuroscience.svg" width="640" height="320" alt="Four connected vertices form a loop before diagonal edges close two triangular faces"><figcaption>Program schematic · weighted flag complex</figcaption></figure>
+          <figure><img src="assets/research-v/neuroscience.webp" width="1050" height="700" alt="Three-dimensional, triangulated toroidal surface in cyan with sparse violet sample points"><figcaption>Triangulated manifold · AI-generated concept rendering</figcaption></figure>
           <div><p class="topo-label">Proposed method</p><h3>Topological neuroscience</h3><p>Track connected components and loops as the connectivity threshold changes. Compare persistent features with simpler graph and signal statistics.</p><a href="#topology-lab">Explore the filtration</a></div>
         </article>
         <article class="pillar-panel" id="decoding" data-exhibit>
-          <figure><img src="assets/research-v/decoding.svg" width="640" height="320" alt="Three schematic EEG channels feed a feature encoder and a decoder that can abstain"><figcaption>Program schematic · synthetic traces</figcaption></figure>
+          <figure><img src="assets/research-v/decoding.webp" width="1050" height="700" alt="High-density electrodes and fiber leads on an EEG acquisition head-form"><figcaption>High-density EEG acquisition · AI-generated concept rendering</figcaption></figure>
           <div><p class="topo-label">Proposed evaluation</p><h3>Neural intention decoding</h3><p>Compare topology-augmented motor imagery decoders with spectral and graph baselines. Keep subjects disjoint and estimate calibration on held-out data.</p><a href="https://physionet.org/content/eegmmidb/1.0.0/">Inspect the public EEG dataset</a></div>
         </article>
         <article class="pillar-panel" id="self-modeling" data-exhibit>
-          <figure><img src="assets/research-v/self-modeling.svg" width="640" height="320" alt="A two-link robotic manipulator reaches a target while separate arrows mark joint bias and external load"><figcaption>Program schematic · body and world interventions</figcaption></figure>
+          <figure><img src="assets/research-v/self-modeling.webp" width="1050" height="700" alt="Machined robot elbow with integrated sensors on a metrology stand"><figcaption>Joint sensing and metrology · AI-generated concept rendering</figcaption></figure>
           <div><p class="topo-label">Proposed experiment</p><h3>Embodied self-modeling</h3><p>Randomize changes to morphology, actuators and environment independently. Test whether the estimator distinguishes changes to the robot from external disturbances.</p><a href="#robot-lab">Test a known actuator bias</a></div>
         </article>
         <article class="pillar-panel" id="neuromorphic" data-exhibit>
-          <figure><img src="assets/research-v/neuromorphic.svg" width="640" height="320" alt="A raster of discrete event times feeds a grid of labeled processor cores"><figcaption>Program schematic · event-driven encoding</figcaption></figure>
+          <figure><img src="assets/research-v/neuromorphic.webp" width="1050" height="700" alt="Exposed tiled silicon cores and fine bond wires inside a neuromorphic processor package"><figcaption>Neuromorphic processor package · AI-generated concept rendering</figcaption></figure>
           <div><p class="topo-label">Proposed comparison</p><h3>Neuromorphic intelligence</h3><p>Compare event-driven and conventional encoders at matched compute. Report accuracy, latency and the hardware configuration together.</p><a href="#roadmap">Review the comparison protocol</a></div>
         </article>
         <article class="pillar-panel" id="agency" data-exhibit>
-          <figure><img src="assets/research-v/agency.svg" width="640" height="320" alt="A closed control loop connects a state estimate, a commanded action and sensory feedback"><figcaption>Program schematic · sensorimotor feedback</figcaption></figure>
+          <figure><img src="assets/research-v/agency.webp" width="1050" height="700" alt="Precision robot gripper probing a metal calibration artifact inside an instrumented station"><figcaption>Instrumented sensorimotor test bed · AI-generated concept rendering</figcaption></figure>
           <div><p class="topo-label">Proposed measurement</p><h3>Sensorimotor agency</h3><p>Predefine prediction, adaptation and control targets. Measure task success and recovery time after held-out perturbations.</p><a href="research-iv.html">Explore the Physical AI foundations</a></div>
         </article>
         <article class="pillar-panel" id="safety" data-exhibit>
-          <figure><img src="assets/research-v/safety.svg" width="640" height="320" alt="A candidate trajectory crosses a constraint boundary while a screened trajectory stops inside it"><figcaption>Program schematic · independent runtime constraints</figcaption></figure>
+          <figure><img src="assets/research-v/safety.webp" width="1050" height="700" alt="Industrial robotic cell with a transparent barrier and a low projected scanner plane"><figcaption>Guarded robotics workcell · AI-generated concept rendering</figcaption></figure>
           <div><p class="topo-label">Proposed controls</p><h3>Consciousness-inspired safety</h3><p>Use an independent monitor, constraints, abstention and an emergency stop. Evaluate constraint violations separately from task success.</p><a href="#roadmap">Review the physical validation gate</a></div>
         </article>
       </div>
@@ -85,21 +85,24 @@
     <section id="topology-lab" aria-labelledby="topology-title">
       <p class="topo-label">Synthetic demonstration</p>
       <h2 id="topology-title">Topology laboratory</h2>
-      <p class="section-intro">Lower the edge weight threshold to build an undirected flag complex. Watch a loop appear and then fill in as triangles enter.</p>
+      <p class="section-intro">Rotate the projected complex and vary the edge weight threshold. The linked Betti curves show where connected components merge and where an independent loop forms and closes.</p>
       <div class="topo-instrument">
         <figure class="instrument-figure">
-          <svg id="graph" viewBox="0 0 460 275" role="img" aria-label="Weighted four-vertex flag complex at the selected threshold"></svg>
+          <svg id="graph" viewBox="0 0 460 344" role="img" aria-label="Rotatable spatial projection of the weighted four-vertex flag complex"></svg>
+          <div class="plot-title">Betti curves <span>Filtration response</span></div>
           <svg id="betti" viewBox="0 0 460 140" role="img" aria-label="Step plot of connected components and loops against edge weight threshold"></svg>
-          <figcaption>Deterministic model · <span class="key-cyan">β₀ connected components</span> · <span class="key-violet">β₁ independent loops</span></figcaption>
+          <figcaption>Deterministic model · dashed edges are below threshold · <span class="key-cyan">β₀ connected components</span> · <span class="key-violet">β₁ independent loops</span></figcaption>
         </figure>
         <div class="instrument-controls">
           <label for="threshold">Edge weight threshold τ <output id="threshold-value" for="threshold">65</output></label>
           <input id="threshold" type="range" min="0" max="100" value="65">
-          <p class="instrument-note">Unitless edge weights on a 0 to 100 scale</p>
+          <p class="instrument-note">Unitless edge weights on a scale of 0 to 100</p>
+          <label for="view-angle">Projection angle <output id="view-angle-value" for="view-angle">22°</output></label>
+          <input id="view-angle" type="range" min="-38" max="65" value="22">
           <p class="instrument-equation">K(τ) = {σ : wᵢⱼ ≥ τ for every pair in σ}</p>
           <p class="instrument-equation">β₁ = |E| − |V| + β₀ − rank ∂₂<br><span id="topology-equation"></span></p>
           <p id="metrics" class="metric" aria-live="polite"></p>
-          <button type="button" id="reset">Reset threshold</button>
+          <button type="button" id="reset">Reset filtration</button>
           <details><summary>Reproduce the filtration</summary><p>Weights AB 90, BC 85, CD 80, AD 75, AC 55, BD 35. Include ties. Compute the triangle boundary rank over 𝔽₂. A four-clique also includes a tetrahedron.</p></details>
         </div>
       </div>
@@ -108,11 +111,11 @@
     <section id="robot-lab" aria-labelledby="robot-title">
       <p class="topo-label">Synthetic demonstration</p>
       <h2 id="robot-title">Embodied agency laboratory</h2>
-      <p class="section-intro">Move a two-link planar arm and compare the error with and without compensation for a known shoulder bias.</p>
+      <p class="section-intro">Set a Cartesian target and perturb the shoulder encoder. The instrument projects the planar inverse-kinematics solution, its reach envelope, and the endpoint displacement from uncompensated bias.</p>
       <div class="topo-instrument">
         <figure class="instrument-figure">
-          <svg id="arm" viewBox="0 0 460 320" role="img" aria-label="Planar manipulator showing the target, elbow, and observed endpoint"></svg>
-          <figcaption>Deterministic kinematic model · cyan ring is target · white dot is observed endpoint</figcaption>
+          <svg id="arm" viewBox="0 0 460 344" role="img" aria-label="Projected planar manipulator with the reach envelope, joint encoders, target and endpoint"></svg>
+          <figcaption>Deterministic kinematic model · cyan reticle marks target · white dot marks endpoint · dotted violet arc shows uncompensated displacement</figcaption>
         </figure>
         <div class="instrument-controls">
           <label for="target-x">Target X <output id="target-x-value" for="target-x">120</output></label>
@@ -125,6 +128,7 @@
           <label class="check"><input id="compensate" type="checkbox" checked> Compensate known bias</label>
           <p class="instrument-equation">Error = √[(x̂ − x)² + (ŷ − y)²]</p>
           <p id="arm-metrics" class="metric" aria-live="polite"></p>
+          <p id="arm-reference" class="instrument-note"></p>
           <button type="button" id="arm-reset">Reset arm</button>
           <details><summary>Reproduce the kinematics</summary><p>Solve the equal-length inverse kinematics with the positive elbow angle. Add the shoulder bias to the commanded angle. When compensation is enabled, subtract that same bias before applying it.</p></details>
         </div>
@@ -134,8 +138,14 @@
     <section id="roadmap" aria-labelledby="roadmap-title">
       <p class="topo-label">Methods &amp; evidence</p>
       <h2 id="roadmap-title">Experimental roadmap</h2>
+      <ol class="roadmap-stages" aria-label="Proposed experimental sequence">
+        <li><strong>Acquire</strong><span>Public motor imagery EEG</span></li>
+        <li><strong>Decode</strong><span>Subject-disjoint evaluation</span></li>
+        <li><strong>Perturb</strong><span>Simulated actuator and environment changes</span></li>
+        <li><strong>Validate</strong><span>Physical trials after independent safety review</span></li>
+      </ol>
       <div class="roadmap-grid">
-        <figure><img src="assets/research-v/roadmap.svg" width="640" height="320" alt="A proposed sequence from public EEG through held-out decoding and simulated perturbations to a physical validation gate"><figcaption>Program schematic · proposed sequence</figcaption></figure>
+        <figure><img src="assets/research-v/roadmap.webp" width="1050" height="700" alt="Future research facility with separate neural acquisition, computing, and robotic validation spaces"><figcaption>Proposed validation facility · AI-generated concept rendering</figcaption></figure>
         <div>
           <details open><summary>Established mathematical foundations</summary><p>Persistent homology tracks features across a filtration. Reimann et al. applied directed simplicial complexes to a reconstructed cortical microcircuit. The browser model uses an undirected weighted graph.</p><a href="https://doi.org/10.3389/fncom.2017.00048">Reimann et al. (2017)</a></details>
           <details><summary>Proposed experiment and falsification</summary><p>Fit preprocessing on training subjects only. Compare spectral, graph and topology models under matched capacity and compute. Report balanced accuracy, calibration, latency and uncertainty. Reject incremental benefit below the preregistered margin or when it disappears under leakage controls.</p><a href="https://github.com/MahsaKeikha/mathematical-consciousness-bridge/blob/main/docs/research_v_topoconscious_ai.md">Read protocol and validation gates</a></details>
