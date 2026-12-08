@@ -35,7 +35,7 @@
 .topo-page .obs-research-nav a { min-height: 38px; }
 .topo-page .topo-label { margin: 0 0 12px; }
 .topo-label span { padding-inline: 5px; color: var(--obs-muted); }
-.topo-page .topo-hero { display: grid; grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr); align-items: center; gap: clamp(24px, 5vw, 68px); margin: 47px 0 32px; }
+.topo-page main.topo-wrap > .topo-hero { display: grid; grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr); align-items: center; gap: clamp(24px, 5vw, 68px); margin: 47px 0 32px; }
 .topo-page .hero-copy h1 { font-size: clamp(2.35rem, 4.2vw, 3.8rem) !important; letter-spacing: -.065em !important; line-height: 1 !important; margin: 0 0 20px !important; font-weight: 650; }
 .hero-copy p { max-width: 38ch; color: var(--obs-muted); }
 .hero-copy .hero-lead { color: var(--obs-ink); font-size: clamp(1.05rem, 2vw, 1.45rem); line-height: 1.35; margin: 0 0 14px; }
@@ -85,7 +85,7 @@
 @media (max-width: 650px) {
   .topo-page .topo-wrap { width: calc(100% - 32px); }
   .topo-page .topo-hero, .pillar-panel, .topo-instrument, .roadmap-grid { grid-template-columns: minmax(0, 1fr); }
-  .topo-page .topo-hero { margin-top: 29px; }
+  .topo-page main.topo-wrap > .topo-hero { margin-top: 29px; }
   .topo-page main.topo-wrap > section { margin-bottom: 48px; }
   .topo-page .hero-copy h1 { font-size: clamp(2.05rem, 8.3vw, 3.15rem) !important; }
   .hero-copy h1 br, .wide-only, .brand-context { display: none; }
