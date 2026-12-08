@@ -6,8 +6,8 @@
   <meta name="description" content="Explore the proposed TopoConscious AI research program through interactive topology and robotic control models.">
   <title>TopoConscious AI | Mathematical Consciousness Bridge</title>
   <link rel="stylesheet" href="scientific-observatory.css">
-  <link rel="stylesheet" href="research-v.css?v=instrument-plates">
-  <script src="research-v.js?v=instrument-plates" defer></script>
+  <link rel="stylesheet" href="research-v.css?v=interventional-agency">
+  <script src="research-v.js?v=interventional-agency" defer></script>
 </head>
 <body class="obs-page topo-page">
   <a class="platform-skip" href="#content">Skip to content</a>
@@ -28,7 +28,7 @@
         <p class="hero-lead">Higher-dimensional topology<br class="wide-only"> and embodied agency</p>
         <p>Can higher-order information structure improve neural intention decoding, robotic self-modeling and safe adaptive control?</p>
         <div class="topo-actions">
-          <a class="topo-action primary" href="#topology-lab">Explore the laboratory</a>
+          <a class="topo-action primary" href="#interventional-agency">Explore the research</a>
           <a class="topo-action" href="https://github.com/MahsaKeikha/mathematical-consciousness-bridge/blob/main/docs/research_v_topoconscious_ai.md">Read the protocol</a>
         </div>
         <p class="byline">Mahsa Keikha, PhD</p>
@@ -40,8 +40,80 @@
     </section>
 
     <nav class="topo-jumps" aria-label="On this page">
-      <a href="#pillars">Research pillars</a><a href="#topology-lab">Topology lab</a><a href="#robot-lab">Robotics lab</a><a href="#roadmap">Methods &amp; evidence</a>
+      <a href="#interventional-agency">Interventional agency</a><a href="#pillars">Research pillars</a><a href="#topology-lab">Topology lab</a><a href="#robot-lab">Robotics lab</a><a href="#roadmap">Methods &amp; evidence</a>
     </nav>
+
+    <section id="interventional-agency" aria-labelledby="interventional-title">
+      <div class="agency-feature">
+        <div class="agency-feature-copy">
+          <p class="topo-label">Research V extension · Synthetic benchmark</p>
+          <h2 id="interventional-title">Interventional agency</h2>
+          <p class="agency-lead">When a decoded command and a robot’s movement disagree, what changed?</p>
+          <p>Neuralink’s PRIME study investigates an implanted interface for device control. This project studies how an embodied system can attribute a movement to intention, the actuator, or the environment.</p>
+          <div class="topo-actions">
+            <a class="topo-action primary" href="#probe-console">Run the probe experiment</a>
+            <a class="topo-action" href="https://github.com/MahsaKeikha/mathematical-consciousness-bridge/blob/main/docs/research_v_interventional_agency.md">View protocol and proof</a>
+          </div>
+        </div>
+        <figure class="agency-art">
+          <img src="assets/research-v/interventional-agency.webp" width="1200" height="800" alt="Precision manipulator inside an instrumented chamber, with an optical tracking field and incoming signal fibers">
+          <figcaption>Instrumented agency research concept · AI-generated illustration</figcaption>
+        </figure>
+      </div>
+      <div id="probe-console" class="agency-console">
+        <header>
+          <p class="topo-label">Matched measurement budget · Four readings per design</p>
+          <h3>Can the probe recover intention?</h3>
+          <p>Intention is fixed at 0.60 model units. Change the actuator, environment, or sensor offset to see which contributions can be separated.</p>
+        </header>
+        <div class="topo-instrument">
+          <div class="agency-readout">
+            <p class="instrument-equation">y = intention + u × actuator + v × environment + offset + noise</p>
+            <div class="agency-metrics">
+              <div class="agency-channel">
+                <h4>Passive observation <span>Rank 1</span></h4>
+                <output id="passive-error" aria-label="Passive expected root mean squared error">0.504</output>
+                <span>Expected intention RMSE</span>
+                <div class="agency-track" aria-hidden="true"><span id="passive-bar"></span></div>
+              </div>
+              <div class="agency-channel">
+                <h4>Balanced probes <span>Rank 3</span></h4>
+                <output id="factorial-error" aria-label="Balanced expected root mean squared error">0.060</output>
+                <span>Expected intention RMSE</span>
+                <div class="agency-track probe-track" aria-hidden="true"><span id="factorial-bar"></span></div>
+              </div>
+            </div>
+            <p class="instrument-note">Bars share a 0 to 2 model-unit scale. RMSE includes the selected noise level.</p>
+            <div class="agency-probes" aria-label="Noiseless responses by probe signs">
+              <div>u+ / v+ <output id="probe-0">1.10</output></div>
+              <div>u+ / v− <output id="probe-1">0.70</output></div>
+              <div>u− / v+ <output id="probe-2">0.50</output></div>
+              <div>u− / v− <output id="probe-3">0.10</output></div>
+            </div>
+            <p id="probe-note" class="metric" aria-live="polite"></p>
+          </div>
+          <div class="instrument-controls">
+            <label for="probe-body">Actuator contribution <output id="probe-body-value" for="probe-body">0.30</output></label>
+            <input type="range" id="probe-body" min="-0.65" max="0.65" step="0.01" value="0.30">
+            <label for="probe-world">Environment contribution <output id="probe-world-value" for="probe-world">0.20</output></label>
+            <input type="range" id="probe-world" min="-0.65" max="0.65" step="0.01" value="0.20">
+            <label for="probe-offset">Sensor offset <output id="probe-offset-value" for="probe-offset">0.00</output></label>
+            <input type="range" id="probe-offset" min="-0.6" max="0.6" step="0.01" value="0">
+            <label for="probe-noise">Reading noise SD <output id="probe-noise-value" for="probe-noise">0.12</output></label>
+            <input type="range" id="probe-noise" min="0" max="0.6" step="0.01" value="0.12">
+            <div class="topo-actions">
+              <button type="button" id="probe-offset-case">Show unknown offset</button>
+              <button type="button" id="probe-reset">Reset experiment</button>
+            </div>
+            <details><summary>What the probes can identify</summary><p>Opposite signs cancel the actuator and environment terms in the four-reading average. A shared sensor offset survives that average and is indistinguishable from intention without independent calibration. Rank refers to the three-column design with offset fixed.</p></details>
+          </div>
+        </div>
+        <div class="agency-sources">
+          <a href="https://github.com/MahsaKeikha/mathematical-consciousness-bridge/blob/main/scripts/run_interventional_agency.py">Reproduce the synthetic benchmark</a>
+          <a href="https://clinicaltrials.gov/study/NCT06429735">PRIME study registry</a>
+        </div>
+      </div>
+    </section>
 
     <section id="pillars" aria-labelledby="pillars-title">
       <p class="topo-label">Research architecture</p>

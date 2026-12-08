@@ -286,3 +286,39 @@ get("arm-reset").addEventListener("click", () => {
 });
 drawTopology();
 drawArm();
+
+const probeInputs = ["probe-body", "probe-world", "probe-offset", "probe-noise"];
+const probeSigns = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
+
+function drawProbeExperiment() {
+  const [body, world, offset, noise] = probeInputs.map((id) => {
+    const value = Number(get(id).value);
+    get(id + "-value").value = value.toFixed(2);
+    return value;
+  });
+  const intention = 0.6;
+  probeSigns.forEach(([u, v], index) => {
+    get("probe-" + index).value = (intention + u * body + v * world + offset).toFixed(2);
+  });
+
+  const passive = Math.hypot(body + world + offset, noise / 2);
+  const factorial = Math.hypot(offset, noise / 2);
+  get("passive-error").value = passive.toFixed(3);
+  get("factorial-error").value = factorial.toFixed(3);
+  get("passive-bar").style.width = passive * 50 + "%";
+  get("factorial-bar").style.width = factorial * 50 + "%";
+  get("probe-note").textContent = offset === 0
+    ? "Calibrated sensor · balanced estimate " + intention.toFixed(2)
+    : "Offset aliases intention · balanced estimate " + (intention + offset).toFixed(2);
+}
+
+for (const id of probeInputs) get(id).addEventListener("input", drawProbeExperiment);
+get("probe-offset-case").addEventListener("click", () => {
+  get("probe-offset").value = 0.25;
+  drawProbeExperiment();
+});
+get("probe-reset").addEventListener("click", () => {
+  for (const id of probeInputs) get(id).value = get(id).defaultValue;
+  drawProbeExperiment();
+});
+drawProbeExperiment();

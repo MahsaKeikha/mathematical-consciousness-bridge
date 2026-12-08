@@ -29,3 +29,7 @@ Reject the claimed incremental benefit if preregistered held-out performance doe
 
 ## Status
 Proposal only. No experiments, clinical validation, novelty claim or consciousness identification is asserted.
+
+## Interventional agency extension
+
+The [interventional agency benchmark](research_v_interventional_agency.md) establishes identifiability under a balanced synthetic probe design, demonstrates failure under unknown sensor offset, and specifies a prospective evaluation of topology features in a robotic simulator.
