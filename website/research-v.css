@@ -24,8 +24,11 @@
 .topo-page figcaption { padding: 10px 14px; line-height: 1.45; }
 .topo-page img { display: block; width: 100%; height: auto; }
 
-.skip-link { position: absolute; top: 6px; left: 8px; z-index: 1; padding: 8px; background: var(--obs-bg); transform: translateY(-150%); }
-.skip-link:focus { transform: none; }
+.topo-page .platform-skip { position: fixed; z-index: 100; top: 8px; left: 8px; padding: 8px 12px; background: var(--obs-panel); color: var(--obs-accent); transform: translateY(-150%); }
+.topo-page .platform-skip:focus { transform: none; }
+.topo-page .platform-skip:not(:focus) { clip-path: inset(50%); }
+.topo-page .back-to-top { color: var(--obs-ink); background: var(--obs-panel); border-color: var(--obs-line); }
+.topo-page .back-to-top:not(.visible) { visibility: hidden; }
 .topo-header { background: #0a1220; border-bottom: 1px solid var(--obs-line); }
 .brand-row { display: flex; min-height: 65px; align-items: center; justify-content: space-between; gap: 16px; }
 .topo-page .topo-brand { display: flex; align-items: center; gap: 10px; color: var(--obs-ink); font-weight: 650; text-decoration: none; }
@@ -68,7 +71,7 @@
 .instrument-controls .check { justify-content: flex-start; min-height: 38px; cursor: pointer; }
 .check input { width: 18px; height: 18px; accent-color: var(--obs-accent); }
 .instrument-note { font-size: .82rem; color: var(--obs-muted); margin: 0 0 14px; }
-.equation { padding: 9px 10px; background: #091320; border-left: 2px solid #4c7490; font: .87rem/1.5 var(--topo-mono); overflow-wrap: anywhere; }
+.instrument-equation { padding: 9px 10px; background: #091320; border-left: 2px solid #4c7490; font: .87rem/1.5 var(--topo-mono); overflow-wrap: anywhere; }
 .topo-page button { min-height: 42px; font: inherit; }
 .topo-page button:hover { border-color: var(--obs-accent); }
 .topo-page details { margin-top: 10px; padding: 12px 14px; }

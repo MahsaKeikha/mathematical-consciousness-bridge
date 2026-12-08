@@ -10,7 +10,7 @@
   <script src="research-v.js" defer></script>
 </head>
 <body class="obs-page topo-page">
-  <a class="skip-link" href="#content">Skip to content</a>
+  <a class="platform-skip" href="#content">Skip to content</a>
   <header class="topo-header">
     <div class="topo-wrap brand-row">
       <a class="topo-brand" href="index.html"><span class="brand-mark" aria-hidden="true">◇</span> Mathematical Consciousness Bridge</a>
@@ -20,7 +20,7 @@
       <a href="index.html">Overview</a><a href="observer-research.html">Research I</a><a href="research-map.html">Research II</a><a href="measurement-science.html">Research III</a><a href="research-iv.html">Research IV</a><a href="research-v.html" aria-current="page">Research V</a>
     </nav>
   </header>
-  <main id="content" class="topo-wrap">
+  <main id="content" class="topo-wrap" tabindex="-1">
     <section class="topo-hero" aria-labelledby="program">
       <div class="hero-copy">
         <p class="topo-label">Research V <span aria-hidden="true">/</span> Proposed program</p>
@@ -96,8 +96,8 @@
           <label for="threshold">Edge weight threshold τ <output id="threshold-value" for="threshold">65</output></label>
           <input id="threshold" type="range" min="0" max="100" value="65">
           <p class="instrument-note">Unitless edge weights on a 0 to 100 scale</p>
-          <p class="equation">K(τ) = {σ : wᵢⱼ ≥ τ for every pair in σ}</p>
-          <p class="equation">β₁ = |E| − |V| + β₀ − rank ∂₂<br><span id="topology-equation"></span></p>
+          <p class="instrument-equation">K(τ) = {σ : wᵢⱼ ≥ τ for every pair in σ}</p>
+          <p class="instrument-equation">β₁ = |E| − |V| + β₀ − rank ∂₂<br><span id="topology-equation"></span></p>
           <p id="metrics" class="metric" aria-live="polite"></p>
           <button type="button" id="reset">Reset threshold</button>
           <details><summary>Reproduce the filtration</summary><p>Weights AB 90, BC 85, CD 80, AD 75, AC 55, BD 35. Include ties. Compute the triangle boundary rank over 𝔽₂. A four-clique also includes a tetrahedron.</p></details>
@@ -123,7 +123,7 @@
           <input id="bias" type="range" min="-30" max="30" value="15">
           <p class="instrument-note">Position in model units · link lengths 100 each</p>
           <label class="check"><input id="compensate" type="checkbox" checked> Compensate known bias</label>
-          <p class="equation">Error = √[(x̂ − x)² + (ŷ − y)²]</p>
+          <p class="instrument-equation">Error = √[(x̂ − x)² + (ŷ − y)²]</p>
           <p id="arm-metrics" class="metric" aria-live="polite"></p>
           <button type="button" id="arm-reset">Reset arm</button>
           <details><summary>Reproduce the kinematics</summary><p>Solve the equal-length inverse kinematics with the positive elbow angle. Add the shoulder bias to the commanded angle. When compensation is enabled, subtract that same bias before applying it.</p></details>

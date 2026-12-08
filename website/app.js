@@ -557,7 +557,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     ensureNavigation();
     const main = document.querySelector('main');
-    if (main && !document.querySelector('.rv-skip')) {
+    if (main && !document.querySelector('.rv-skip, .platform-skip')) {
       main.id ||= 'main';
       const skip = document.createElement('a');
       skip.className = 'platform-skip';
