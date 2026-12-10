@@ -21,7 +21,7 @@ The repository does not begin by declaring a brain pattern, information measure,
 
 **Research IV · Physical AI.** [Read the body-versus-environment identification study](docs/research_iv_probe_identification.md) or [try the interactive benchmark](https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-iv.html#body-world-identification).
 
-**Research V · TopoConscious AI.** [Scientific protocol](docs/research_v_topoconscious_ai.md) · [Interventional agency benchmark](docs/research_v_interventional_agency.md) · [Interactive observatory](https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-v.html#interventional-agency). The program includes analytical results for a declared synthetic model and proposed robotic experiments.
+**Research V · TopoConscious AI.** [Scientific protocol](docs/research_v_topoconscious_ai.md) · [Interventional agency benchmark](docs/research_v_interventional_agency.md) · [Reference calibration](docs/research_v_reference_calibration.md) · [Interactive observatory](https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-v.html#interventional-agency). The program includes analytical results for a declared synthetic model and proposed robotic experiments.
 ---
 
 ## The idea in one minute

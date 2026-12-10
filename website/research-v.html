@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore the proposed TopoConscious AI research program through interactive topology and robotic control models.">
   <title>TopoConscious AI | Mathematical Consciousness Bridge</title>
-  <link rel="stylesheet" href="scientific-observatory.css">
-  <link rel="stylesheet" href="research-v.css?v=interventional-agency">
-  <script src="research-v.js?v=interventional-agency" defer></script>
+  <link rel="stylesheet" href="scientific-observatory.css?v=compact-research">
+  <link rel="stylesheet" href="research-v.css?v=reference-calibration">
+  <script src="research-v.js?v=reference-calibration" defer></script>
 </head>
-<body class="obs-page topo-page">
+<body class="research-landing obs-page topo-page">
   <a class="platform-skip" href="#content">Skip to content</a>
   <header class="topo-header">
     <div class="topo-wrap brand-row">
@@ -111,6 +111,35 @@
         <div class="agency-sources">
           <a href="https://github.com/MahsaKeikha/mathematical-consciousness-bridge/blob/main/scripts/run_interventional_agency.py">Reproduce the synthetic benchmark</a>
           <a href="https://clinicaltrials.gov/study/NCT06429735">PRIME study registry</a>
+        </div>
+      </div>
+      <div class="agency-console" id="reference-calibration">
+        <header>
+          <p class="topo-label">Physical AI · Independent metrology</p>
+          <h3>Where should the next measurement go?</h3>
+          <p>A reference can separate sensor offset from intended movement. Divide a fixed reading budget between balanced probes and the reference, then test what happens when the reference is systematically wrong.</p>
+        </header>
+        <div class="topo-instrument">
+          <figure class="instrument-figure calibration-figure">
+            <svg id="calibration-plot" viewBox="0 0 500 254" role="img" aria-label="Expected intention error versus the number of readings spent on motion"></svg>
+            <figcaption>Expected RMSE in model units · cyan for a matched reference · dashed violet for the selected mismatch. Ring marks the best split. Dot marks your selection.</figcaption>
+          </figure>
+          <div class="instrument-controls">
+            <label for="calibration-budget">Total readings <output id="calibration-budget-value" for="calibration-budget">28</output></label>
+            <input type="range" id="calibration-budget" min="12" max="52" value="28">
+            <label for="calibration-cycles">Four-reading probe cycles <output id="calibration-cycles-value" for="calibration-cycles">4</output></label>
+            <input type="range" id="calibration-cycles" min="1" max="6" value="4">
+            <label for="calibration-noise">Reference noise SD <output id="calibration-noise-value" for="calibration-noise">0.24</output></label>
+            <input type="range" id="calibration-noise" min="0.04" max="0.4" step="0.01" value="0.24">
+            <label for="calibration-mismatch">Reference mismatch <output id="calibration-mismatch-value" for="calibration-mismatch">0.10</output></label>
+            <input type="range" id="calibration-mismatch" min="0" max="0.30" step="0.01" value="0.10">
+            <p id="calibration-result" class="metric" aria-live="polite"></p>
+            <button type="button" id="calibration-optimize">Use best split</button>
+          </div>
+        </div>
+        <div class="agency-sources">
+          <a href="https://github.com/MahsaKeikha/mathematical-consciousness-bridge/blob/main/docs/research_v_reference_calibration.md">Derivation and transfer test</a>
+          <a href="https://github.com/MahsaKeikha/mathematical-consciousness-bridge/blob/main/scripts/run_reference_calibration.py">Reproduce the calibration experiment</a>
         </div>
       </div>
     </section>

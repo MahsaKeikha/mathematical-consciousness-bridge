@@ -322,3 +322,61 @@ get("probe-reset").addEventListener("click", () => {
   drawProbeExperiment();
 });
 drawProbeExperiment();
+
+const calibrationInputs = ["calibration-budget", "calibration-cycles", "calibration-noise", "calibration-mismatch"];
+let bestCalibrationCycles = 1;
+
+function drawCalibration() {
+  const budget = Number(get("calibration-budget").value);
+  const cycleControl = get("calibration-cycles");
+  const maxCycles = Math.floor((budget - 1) / 4);
+  cycleControl.max = maxCycles;
+  const cycles = Number(cycleControl.value);
+  const noise = Number(get("calibration-noise").value);
+  const mismatch = Number(get("calibration-mismatch").value);
+  get("calibration-budget-value").value = budget;
+  get("calibration-cycles-value").value = cycles;
+  get("calibration-noise-value").value = noise.toFixed(2);
+  get("calibration-mismatch-value").value = mismatch.toFixed(2);
+
+  const allocations = Array.from({ length: maxCycles }, (_, index) => {
+    const motion = (index + 1) * 4;
+    const reference = budget - motion;
+    const variance = 0.12 ** 2 / motion + noise ** 2 / reference;
+    return { motion, reference, matched: Math.sqrt(variance), actual: Math.sqrt(variance + mismatch ** 2) };
+  });
+  const best = allocations.reduce((minimum, row) => row.actual < minimum.actual ? row : minimum);
+  bestCalibrationCycles = best.motion / 4;
+  const selected = allocations[cycles - 1];
+  get("calibration-result").textContent =
+    `${selected.motion} motion · ${selected.reference} reference · RMSE ${selected.actual.toFixed(4)} · best ${best.actual.toFixed(4)}`;
+
+  const x = (motion) => 58 + 410 * motion / budget;
+  const maximum = Math.max(...allocations.map((row) => row.actual));
+  const tick = maximum <= 0.15 ? 0.03 : maximum <= 0.25 ? 0.05 : 0.1;
+  const y = (error) => 198 - 155 * error / (tick * 5);
+  const lines = Array.from({ length: 6 }, (_, index) => index * tick).map((error) =>
+    `<path d="M58 ${y(error)}H468" stroke="#2b4158"/><text x="48" y="${y(error) + 4}" text-anchor="end">${error.toFixed(2)}</text>`);
+  const series = (key, color, dash) =>
+    `<polyline points="${allocations.map((row) => [x(row.motion), y(row[key])].join(",")).join(" ")}" fill="none"
+      stroke="${color}" stroke-width="2.8" stroke-dasharray="${dash}"/>`;
+  get("calibration-plot").innerHTML = `
+    <g fill="#b5c9dc" font-size="13" font-family="system-ui">
+      <text x="58" y="23">Expected intention RMSE</text>${lines.join("")}
+      <text x="58" y="219" text-anchor="middle">0</text>
+      <text x="468" y="219" text-anchor="middle">${budget}</text>
+      <text x="263" y="244" text-anchor="middle">Readings allocated to motion probes</text>
+    </g>
+    ${series("matched", cyan, "none")}${mismatch === 0 ? "" : series("actual", violet, "6 4")}
+    <circle cx="${x(best.motion)}" cy="${y(best.actual)}" r="8" fill="none" stroke="#def7ff" stroke-width="1.5"/>
+    <circle cx="${x(selected.motion)}" cy="${y(selected.actual)}" r="4" fill="#fff"/>`;
+  get("calibration-plot").setAttribute("aria-label",
+    "Expected intention error. The ring indicates the best split and the white dot indicates the selected split.");
+}
+
+for (const id of calibrationInputs) get(id).addEventListener("input", drawCalibration);
+get("calibration-optimize").addEventListener("click", () => {
+  get("calibration-cycles").value = bestCalibrationCycles;
+  drawCalibration();
+});
+drawCalibration();

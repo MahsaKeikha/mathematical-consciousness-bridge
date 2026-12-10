@@ -20,3 +20,69 @@
 .obs-research-nav a:hover,.obs-research-nav a:focus-visible,.obs-research-nav a[aria-current=page]{border-color:#83d9ff;color:#fff;background:#18394e}
 .obs-research-nav strong{color:#83d9ff;margin-right:8px}
 @media(max-width:700px){.obs-research-nav{margin:10px;gap:4px}.obs-research-nav a{padding:7px 9px}}
+
+/* A common publication scale for the overview and five program landing pages. */
+body.research-landing {
+  --research-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --research-title: clamp(1.9rem, 3.25vw, 3.15rem);
+  --research-heading: clamp(1.32rem, 2.15vw, 1.95rem);
+}
+html body.research-landing main :is(h1, h2, h3) {
+  font-family: var(--research-font) !important;
+  letter-spacing: -.035em !important;
+  overflow-wrap: anywhere;
+}
+html body.research-landing main :is(section, .platform-visual-intro) h1,
+html body.research-landing main > .hero .platform-visual-intro h1 {
+  font-size: var(--research-title) !important;
+  line-height: 1.1 !important;
+}
+html body.research-landing main :is(section, .obs-reading) h2,
+html body.research-landing main #iv-explorer h2 {
+  font-size: var(--research-heading) !important;
+  line-height: 1.2 !important;
+}
+.research-landing .platform-visual-intro .platform-art { min-width: 0; }
+.research-landing .platform-visual-intro .platform-art img { width: 100%; height: auto; display: block; }
+
+html body.research-landing.research-iv main > .rv-hero {
+  display: grid;
+  grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr);
+  gap: clamp(18px, 4vw, 52px);
+  align-items: center;
+  width: min(1320px, 100% - 48px);
+  min-height: 0;
+  margin: 20px auto;
+  padding: clamp(16px, 3vw, 34px) !important;
+  border: 1px solid #364e65;
+  border-radius: 14px;
+  background: radial-gradient(ellipse at 84% 24%, #1b3347, #0a1422 75%) !important;
+}
+html body.research-landing.research-iv main > .rv-hero::before,
+html body.research-landing.research-iv main > .rv-hero::after { display: none; }
+html body.research-landing.research-iv .rv-hero h1 { max-width: none !important; color: #e6f0fa !important; font-size: var(--research-title) !important; }
+.research-landing .physical-hero-plate { margin: 0; overflow: hidden; border-radius: 10px; border: 1px solid #37516b; background: #091422; }
+.research-landing .physical-hero-plate img { display: block; width: 100%; height: auto; }
+.research-landing .physical-hero-plate figcaption { padding: 9px 12px; color: #a8bfd0; font: .78rem/1.4 var(--research-font); }
+.research-landing .physical-byline { font-size: .82rem !important; }
+.research-landing .physical-calibration-link {
+  width: min(1320px, 100% - 48px);
+  margin: 16px auto 30px;
+  padding: 14px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 22px;
+  background: #101f31;
+  color: #e6f0fa;
+  border: 1px solid #36526b;
+  border-radius: 12px;
+}
+.research-landing .physical-calibration-link p { margin: 2px 0 0; color: #b4c8da; font-size: .9rem; }
+.research-landing .physical-calibration-link a { color: #93e5f5 !important; padding-block: 6px; text-decoration: underline; }
+
+@media (max-width: 700px) {
+  html body.research-landing.research-iv main > .rv-hero { grid-template-columns: minmax(0, 1fr); width: calc(100% - 32px); }
+  .research-landing .physical-calibration-link { width: calc(100% - 32px); }
+}
