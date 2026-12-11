@@ -122,38 +122,52 @@ The consciousness research question is whether access to a physically encoded va
 
 ## Interventional accessibility benchmark
 
-Take two models for a single readout under a controlled probe p.
+Consider independent readouts at fixed probe settings $p_1,\ldots,p_N$. Conditional on $p_i$, the null model assigns $Y_i\sim\mathcal N(0,\sigma^2)$ and the alternative assigns $Y_i\sim\mathcal N(gp_i,\sigma^2)$. The gain $g$ is fixed under the alternative and the noise variance $\sigma^2>0$ is known. Write $P_0$ and $P_1$ for the corresponding joint laws. Additivity of relative entropy gives
 
-- H₀ gives N(0, σ²).
-- H₁ gives N(gp, σ²).
+$$
+D_{\mathrm{KL}}(P_1\Vert P_0)=\frac{g^2}{2\sigma^2}\sum_{i=1}^N p_i^2.
+$$
 
-Here σ > 0 is a calibrated noise level and g is a hypothesized differential response. With p = 0 both distributions coincide, so repeated passive observations have identical likelihoods. Under p ≠ 0 and g ≠ 0, the expected log-likelihood ratio under H₁ is g²p²/(2σ²) nats per independent readout. For independent readings with known probe settings pᵢ, total divergence is g² Σpᵢ²/(2σ²).
-
-With a budget Σpᵢ² ≤ B, the total divergence is at most g²B/(2σ²), attained by any feasible schedule that exhausts B under this model. Optimizing placement of that effort requires additional structure, such as saturation, drift, adaptation, variable sensor variance, nuisance parameters, or constraints on individual probes. If an ordinary hidden-variable model also predicts N(gp, σ²) for every allowed p, it remains interventionally equivalent. Any proposed new mechanism must supply a further testable contrast.
+Passive observations have $p_i=0$ and yield zero divergence. Under a quadratic probe budget $\sum_i p_i^2\le B$, every feasible schedule that exhausts the budget attains $g^2B/(2\sigma^2)$. The result ranks designs for these two stipulated laws. A conventional mechanism with the same law at every allowed probe setting has the same likelihood and remains observationally equivalent. [Kullback and Leibler](https://doi.org/10.1214/aoms/1177729694)
 
 ## Optimal probing with unknown calibration
 
-**Result in a fixed-design Gaussian model.** Take N independent measurements at fixed controls pᵢ in [−1, 1]. Let the readout mean be g pᵢᵐ plus an arbitrary polynomial in pᵢ of degree at most m−1. Assume common known noise variance σ² and integer m ≥ 2. Compare schedules at equal N and with the same amplitude limit. The schedules may use different total probe energy.
+**Model.** Fix $N$ controls $p_i\in[-1,1]$. The measurements satisfy
 
-Write vᵢ = pᵢᵐ and let X have columns for the powers from zero through m−1. Define Pₓ as orthogonal projection onto the column space of X, including when X is rank deficient. The residual information for g is
+$$
+Y_i=g p_i^m+\sum_{k=0}^{m-1}\beta_k p_i^k+\varepsilon_i,
+\qquad \varepsilon_i\overset{\mathrm{iid}}{\sim}\mathcal N(0,\sigma^2),
+\qquad m\ge 2.
+$$
 
-    I(g) = ‖(I − Pₓ)v‖² / σ² ≤ N · 2^(2−2m) / σ².
+The degree $m$ is an integer. The target is $g$, the coefficients $\beta_k$ are unknown nuisances, and $\sigma^2>0$ is known. Designs are compared at equal $N$ and a common amplitude constraint. Their total probe energy can differ.
 
-**Proof of the upper bound.** Tₘ(cos θ) = cos(mθ) has leading coefficient 2^(m−1). Thus r(p) = 2^(1−m)Tₘ(p) is monic and has uniform norm 2^(1−m) on [−1, 1]. The vector v − r lies in the column space of X. The least-squares residual therefore has squared norm no larger than Σr(pᵢ)², bounded by N · 2^(2−2m).
+**Proposition.** Let $v_i=p_i^m$, let $X_{ik}=p_i^k$ for $k=0,\ldots,m-1$, and let $P_X$ denote the orthogonal projector onto the column space of $X$. After eliminating the nuisance mean, the Fisher information for $g$ satisfies
 
-**Exact attainment.** Set θⱼ = jπ/m for j = 0,…,m, and pⱼ = cos θⱼ. In each block of 2m readings, use each endpoint once and each interior setting twice. For each integer ℓ between 1 and 2m−1, the weighted cosine sum Σⱼ wⱼ cos(ℓθⱼ) is zero. It is the real part of the complete sum over the 2m roots of unity raised to the ℓth power, with conjugate pairs combined. For 0 ≤ k < m, the weighted inner product of cos(mθⱼ) and cos(kθⱼ) therefore vanishes by the cosine product identity. The functions cos(kθⱼ) span evaluations of the lower-degree polynomials in pⱼ. Thus r is orthogonal to X. Its absolute value is constant on the support, so the bound is attained for every N divisible by 2m. Its value is positive. By contrast, with support only at ±1 the target column is exactly constant for even m and exactly linear for odd m, giving zero residual information for every N.
+$$
+\mathcal I_g=\frac{\lVert(I-P_X)v\rVert_2^2}{\sigma^2}
+\le\frac{N\,2^{2-2m}}{\sigma^2}.
+$$
 
-**Explicit estimator and robustness.** On the optimal design, set ĝ = Σr(pᵢ)yᵢ / Σr(pᵢ)². It is Gaussian with standard error s = σ · 2^(m−1)/√N. If the mean of each reading has an additional deterministic perturbation of magnitude ≤ δ, the intercept, gain and other declared polynomial nuisance terms still cancel. The perturbations can shift ĝ by at most B = 2^(m−1)δ. This bound is sharp because perturbations can have the sign of each residual. To test g = 0 against g > 0, reject when ĝ > B + z₀.₉₅s. This controls the worst-case false-positive rate at 5%, while the worst-case power at fixed g is Φ((g − 2B)/s − z₀.₉₅). The page reports both this guaranteed power and the nominal power of the test with δ = 0.
+When $N$ is divisible by $2m$, the bound is attained by repeating a block with one observation at each endpoint and two at each interior point of the grid $p_j=\cos(j\pi/m)$, $j=0,\ldots,m$.
+
+**Proof.** The monic polynomial $r(p)=2^{1-m}T_m(p)$ has uniform norm $2^{1-m}$ on the design interval. The difference $p^m-r(p)$ has degree at most $m-1$. The least-squares residual norm is therefore bounded by $\bigl(\sum_i r(p_i)^2\bigr)^{1/2}$. On the proposed grid, $r$ attains its maximum absolute value at every node. The endpoint and interior multiplicities give the cosine orthogonality of the real sums over the $2m$ roots of unity. In particular, the weighted inner product of $\cos(mj\pi/m)$ with $\cos(kj\pi/m)$ vanishes for $0\le k<m$. Those lower cosine modes span the evaluations of the nuisance polynomials. Hence $r$ is the least-squares residual on this design and achieves the bound. With endpoint-only support, $p^m$ lies in the span of $1$ and $p$ and $\mathcal I_g=0$. [Studden, *Optimal Designs on Tchebycheff Points* (1968)](https://doi.org/10.1214/aoms/1177698123)
+
+**Estimator and sensitivity to systematic error.** For an attaining design, set $r_i=r(p_i)$ and $\widehat g=\sum_i r_iY_i/\sum_i r_i^2$. Its standard error is $s=2^{m-1}\sigma/\sqrt N$. If each mean also contains a fixed perturbation $b_i$ with $|b_i|\le\delta$, the absolute bias is bounded by $B_\delta=2^{m-1}\delta$. The bound is attained when all perturbations align with the signs of the residuals. For the point null $g=0$ against $g>0$, reject when $\widehat g>B_\delta+z_{0.95}s$, where $z_{0.95}=\Phi^{-1}(0.95)$ and $\Phi$ is the standard normal cumulative distribution function. The worst-case size is 0.05. For a fixed positive $g$ the minimum power over the allowed perturbations is
+
+$$
+\Phi\!\left(\frac{g-2B_\delta}{s}-z_{0.95}\right).
+$$
+
+The size and power bounds assume that the perturbations are deterministic, bounded observation by observation, and allowed to differ between the null and alternative. The stochastic errors remain independent Gaussian draws. The browser reports nominal power with $\delta=0$ and minimum power at the selected bound.
 
 **Open problem.** Classical optimal design supplies the benchmark. The next research problem is to characterize accessibility under a joint limit on amplitude, total energy and calibration error, especially when drift is correlated over time or the detector changes state after probing. A physical application requires rival forward models and a measurement or intervention where they disagree. A matched extra-dimensional and conventional model with the same conditional readout law remains experimentally equivalent within that instrument, even if g is measured with high precision. A follow-up experiment could pre-register a joint prediction across two detector configurations, test it on an independently calibrated instrument, and then ask whether the signal depends on an independently manipulated conscious state.
 
-For background, see William J. Studden, [*Optimal Designs on Tchebycheff Points*](https://doi.org/10.1214/aoms/1177698123), Annals of Mathematical Statistics 39(5), 1435 to 1447 (1968). The chapter applies classical polynomial design to a declared observer-accessibility example and makes the finite-sample robustness calculation explicit.
-
 ## Experimental sequence
 
-1. **Observer hypothesis.** In a partially observable task, fit an observation-history model and a current-observation baseline on identical training data. Compare out-of-sample predictions on held-out participants or sessions. Predeclare the metric, noise conditions and uncertainty interval.
+1. **Observer hypothesis.** Fit an observation-history model and a current-observation baseline to identical training data. Use held-out log predictive density for the recorded responses as the proposed primary endpoint, with data partitioned by participant or session before fitting. Fix the response definition, model-selection procedure and uncertainty calculation before evaluation.
 2. **Navigator hypothesis.** Compare planning, reactive and cached policies under matched observations and action limits. Evaluate goal attainment, action cost and adaptation after held-out changes in dynamics.
-3. **Coupling hypothesis.** Formulate the physical interaction and predicted response before collecting data. Include conventional confounds, independent instrument calibration, sham interventions and a reproducibility target. Joint predictions for more than one observable would give stronger means of distinguishing rival explanations.
+3. **Coupling hypothesis.** Specify two physical forward models and a controlled setting where they predict different distributions. Fix a primary readout, the expected effect and the calibration tolerance before collecting data. Randomize active and sham settings, estimate conventional instrument response independently, and reserve a second detector configuration for replication. A measured anomaly would first establish a departure from the calibrated baseline. Attribution requires a discriminating prediction that the conventional model cannot reproduce.
 4. **Accessibility extension.** Construct families of models with identical passive measurements. Characterize which interventions break equivalence under energy, time and sensor constraints. Benchmark discrimination on synthetic data before proposing physical experiments.
 
 For the scalar control model, with m steps remaining and state x, the nominal optimal first action is (goal − x)/(λ + m) for λ > 0. This follows by minimizing squared terminal error plus effort: equal actions minimize total squared effort at a fixed cumulative action. Independent additive zero-mean disturbances add a state-independent term to the quadratic expected value, preserving the feedback action. The fixed sequence uses the initial state for every step. The page uses deterministic Gaussian draws and paired trial seeds to make comparisons reproducible.
