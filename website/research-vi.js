@@ -379,12 +379,264 @@ document.querySelectorAll("[data-portrait-angle]").forEach((button) => {
   });
 });
 
+const tourScenes = [
+  {
+    caption: "The grid belongs to the map. The luminous marker represents the entire zero-dimensional object.",
+    challenge: "Move the map marker. Can you add a new direction inside the point?",
+    presets: [["Left address", 15], ["Right address", 85]],
+    draw({point, line, text}, u) {
+      for (let x = 130; x <= 630; x += 50) line([[x, 75], [x, 290]], "#243856");
+      for (let y = 75; y <= 290; y += 35) line([[130, y], [630, y]], "#243856");
+      const x = 160 + 440 * u;
+      line([[x, 110], [x, 253]], gray, 2, [5, 6]);
+      point(x, 181, 11);
+      text("ONE POINT · ZERO INTERNAL DIRECTIONS", 380, 329);
+    },
+  },
+  {
+    caption: "The fixed endpoint is violet. The moving point and distance interval are cyan.",
+    challenge: "Compare the midpoint and endpoint. How many possible positions remain between them?",
+    presets: [["Midpoint", 50], ["Right endpoint", 100]],
+    draw({point, line, text}, u) {
+      const x = 120 + 520 * u;
+      line([[90, 178], [670, 178]], gray, 3);
+      for (let i = 0; i <= 10; i += 1) line([[120 + i * 52, 166], [120 + i * 52, 190]], gray);
+      line([[120, 235], [x, 235]], cyan, 3);
+      line([[x, 178], [x, 235]], gray, 1, [4, 5]);
+      point(120, 178, 8, violet);
+      point(x, 178, 8);
+      text(`DISTANCE FROM LEFT MARKER · ${format(2 * u)}`, 380, 293);
+    },
+  },
+  {
+    caption: "An oblique view of the cutting plane. Cyan shows the disk inside the sphere.",
+    challenge: "Compare the equator and tangent. Watch the disk lose both of its local directions at the tangent.",
+    presets: [["Equator", 50], ["Tangent", 100]],
+    draw({point, line, ellipse, text}, u) {
+      const z = 2 * u - 1;
+      const r = Math.sqrt(1 - z * z);
+      const y = 180 - 92 * z;
+      ellipse(380, 180, 111, 111, "#536787");
+      for (let i = -4; i <= 4; i += 1) {
+        line([[240 + 22 * i, y + 48], [405 + 22 * i, y - 48]], "#3c5277");
+        line([[240, y + 10 * i], [520, y + 10 * i]], "#3c5277");
+      }
+      ellipse(380, y, 111 * r, 40 * r, cyan, "#58ddeb45");
+      if (r === 0) point(380, y, 6);
+      text(`CUTTING HEIGHT ${format(z)}`, 380, 328);
+    },
+  },
+  {
+    caption: "Left shows a side view of the sphere and plane. The center and right show the section and projection face-on, at the same scale.",
+    challenge: "Move past the sphere. The section vanishes while the shadow keeps its radius.",
+    presets: [["Pass through center", 50], ["Move beyond the sphere", 100]],
+    draw({point, line, ellipse, text}, u) {
+      const z = 2.6 * u - 1.3;
+      const y = 175 - 75 * z;
+      ellipse(145, 175, 75, 75, gray, "#38598c30");
+      line([[55, y], [235, y]], violet, 3);
+      text("SIDE VIEW", 145, 306);
+      text("SECTION", 380, 306);
+      text("SHADOW", 615, 306);
+      if (Math.abs(z) <= 1) {
+        const r = Math.sqrt(1 - z * z);
+        ellipse(380, 175, 75 * r, 75 * r, cyan, "#58ddeb40");
+        if (r === 0) point(380, 175, 6);
+      } else {
+        text("EMPTY", 380, 180, gray);
+      }
+      ellipse(615, 175, 75, 75, cyan, "#58ddeb26");
+    },
+  },
+  {
+    caption: "Both clocks are compared at reunion. Each ring represents one hour on its own clock.",
+    challenge: "Compare rest and near light speed. The clocks meet again, but their elapsed times differ.",
+    presets: [["Both at rest", 0], ["Near light speed", 100]],
+    draw({arc, ellipse, text}, u) {
+      const fraction = Math.sqrt(1 - (.99 * u) ** 2);
+      [[215, 1, "HOME"], [545, fraction, "TRAVELER"]].forEach(([x, elapsed, name]) => {
+        ellipse(x, 168, 84, 84, "#31476d");
+        arc(x, 168, 84, elapsed, name === "HOME" ? cyan : violet);
+        text(`${format(60 * elapsed)} MIN`, x, 175, "#edf4ff", 27);
+        text(name, x, 293);
+      });
+    },
+  },
+  {
+    caption: "Branch thickness is proportional to assigned probability. Dashed branches remain drawn at zero weight.",
+    challenge: "Set one weight to zero. A branch can remain in a model while receiving no probability under that model.",
+    presets: [["Equal weights", 50], ["Upper branch only", 100]],
+    draw({point, curve, text}, u) {
+      curve(155, 185, 592, 96, cyan, u);
+      curve(155, 185, 592, 270, violet, 1 - u);
+      point(155, 185, 10);
+      point(592, 96, 8);
+      point(592, 270, 8, violet);
+      text("START", 155, 226);
+      text(`A · ${Math.round(u * 100)}%`, 592, 69);
+      text(`B · ${Math.round((1 - u) * 100)}%`, 592, 311);
+    },
+  },
+  {
+    caption: "Disk area shows the model’s probability in each level at the selected time. Both outlines remain visible at zero probability.",
+    challenge: "Switch the coupling off, then try near full transfer. Scrub sample time to watch the excitation return.",
+    presets: [["Coupling off", 0], ["Near full transfer", 20]],
+    draw({ellipse, line, text}, u, time) {
+      const b = Math.sin(time * u) ** 2;
+      line([[290, 174], [470, 174]], u ? cyan : gray, 2 + 7 * u, u ? [] : [5, 8]);
+      text(u ? "COUPLED" : "NO COUPLING", 380, 150);
+      [[205, 1 - b, "A", cyan], [555, b, "B", violet]].forEach(([x, mass, name, color]) => {
+        ellipse(x, 174, 76, 76, color);
+        ellipse(x, 174, 76 * Math.sqrt(mass), 76 * Math.sqrt(mass), color, color + "55");
+        text(`${name} · ${(100 * mass).toFixed(1)}%`, x, 290);
+      });
+    },
+  },
+  {
+    caption: "The landscape is drawn from the declared quartic potential. The two markers stay at fixed configurations.",
+    challenge: "Tip the landscape. Look for a change in relative well depth, then inspect the quantitative plot.",
+    presets: [["Symmetric wells", 50], ["Tilt right upward", 100]],
+    draw({point, line, text}, u) {
+      const tilt = 1.6 * (u - .5);
+      const y = (q) => 263 - 49 * ((q * q - 1) ** 2 + tilt * q);
+      const x = (q) => 380 + 185 * q;
+      for (const offset of [32, 24, 16, 8, 0]) {
+        line(sampled(-1.6, 1.6, y).map(([q, h]) => [x(q), h + offset]), offset ? "#314a75" : cyan, offset ? 1 : 3);
+      }
+      point(x(-1), y(-1), 8, violet);
+      point(x(1), y(1), 8, violet);
+      text("q = −1", x(-1), 340);
+      text("q = +1", x(1), 340);
+    },
+  },
+  {
+    caption: "The two directions use the same one-step probability. Node labels give the distribution after 16 steps.",
+    challenge: "Close the links, then set a half chance per step. Compare a disconnected network with one that mixes immediately.",
+    presets: [["Disconnected", 0], ["Even split per step", 100]],
+    draw({ellipse, curve, text}, u) {
+      const p = u / 2;
+      const b = (1 - (1 - 2 * p) ** 16) / 2;
+      curve(248, 142, 512, 204, cyan, u);
+      curve(248, 204, 512, 142, violet, u);
+      ellipse(180, 173, 63, 63, cyan, "#58ddeb29");
+      ellipse(580, 173, 63, 63, violet, "#ac8bff29");
+      text("A", 180, 180, cyan, 26);
+      text("B", 580, 180, violet, 26);
+      text(`p = ${format(p)} EACH WAY`, 380, 89);
+      text(`AFTER 16 STEPS · A ${format(1 - b)}   B ${format(b)}`, 380, 315);
+    },
+  },
+  {
+    caption: "At time zero both model readouts are one. The colored bars compare the predictions at time two.",
+    challenge: "Match the reference rate, then change it. Which measurement time reveals the difference?",
+    presets: [["Same law", 50], ["No decay in second model", 0]],
+    draw({bar, text}, u) {
+      bar(116, 136, 520, Math.exp(-2), cyan);
+      bar(116, 250, 520, Math.exp(-4 * u), violet);
+      text(`REFERENCE · ${format(Math.exp(-2))}`, 380, 119);
+      text(`SECOND MODEL · ${format(Math.exp(-4 * u))}`, 380, 234);
+      text("BOTH MODELS START AT 1.00", 380, 327);
+    },
+  },
+  {
+    caption: "Five different inputs feed a measurement. Their readouts converge as the measurement gain goes to zero.",
+    challenge: "Close the readout channel. The five input states remain distinct while their measured values merge.",
+    presets: [["Close the channel", 0], ["Recover the separation", 100]],
+    draw({point, curve, text}, u) {
+      [-2, -1, 0, 1, 2].forEach((i) => {
+        const y = 181 + 42 * i;
+        const measured = 181 + 42 * i * u;
+        const color = i % 2 ? violet : cyan;
+        curve(150, y, 610, measured, color, .35);
+        point(150, y, 7, color);
+        point(610, measured, 7, color);
+      });
+      text("DISTINCT INPUT STATES", 150, 319);
+      text("MEASURED READOUTS", 610, 319);
+    },
+  },
+];
+
+function drawDimensionScene(context, scene, parameter, time) {
+  const {width, height} = context.canvas;
+  const background = context.createRadialGradient(width / 2, height * .52, 12, width / 2, height / 2, width * .65);
+  background.addColorStop(0, "#192a50");
+  background.addColorStop(1, "#070d1a");
+  context.fillStyle = background;
+  context.fillRect(0, 0, width, height);
+  const stroke = (color, weight, dash = []) => {
+    context.strokeStyle = color;
+    context.lineWidth = weight;
+    context.setLineDash(dash);
+    context.stroke();
+    context.setLineDash([]);
+  };
+  const text = (label, x, y, color = "#b8cce4", size = 16) => {
+    context.fillStyle = color;
+    context.textAlign = "center";
+    context.font = `600 ${size}px system-ui`;
+    context.fillText(label, x, y);
+  };
+  const ellipse = (x, y, rx, ry, color, fill) => {
+    if (rx <= 0 || ry <= 0) return;
+    context.beginPath();
+    context.ellipse(x, y, rx, ry, 0, 0, 2 * Math.PI);
+    if (fill) {
+      context.fillStyle = fill;
+      context.fill();
+    }
+    stroke(color, 2);
+  };
+  scene.draw({
+    text, ellipse,
+    point(x, y, r, color = cyan) {
+      context.shadowColor = color;
+      context.shadowBlur = 16;
+      ellipse(x, y, r, r, color, color);
+      context.shadowBlur = 0;
+    },
+    line(points, color, weight = 1, dash = []) {
+      context.beginPath();
+      context.moveTo(...points[0]);
+      points.slice(1).forEach((point) => context.lineTo(...point));
+      stroke(color, weight, dash);
+    },
+    curve(x1, y1, x2, y2, color, intensity) {
+      const mid = (x1 + x2) / 2;
+      context.beginPath();
+      context.moveTo(x1, y1);
+      context.bezierCurveTo(mid, y1, mid, y2, x2, y2);
+      stroke(color, intensity ? 2 + intensity * 12 : 1, intensity ? [] : [6, 7]);
+    },
+    arc(x, y, r, fraction, color) {
+      context.beginPath();
+      context.arc(x, y, r, -Math.PI / 2, 2 * Math.PI * fraction - Math.PI / 2);
+      stroke(color, 9);
+    },
+    bar(x, y, w, fraction, color) {
+      context.fillStyle = "#2b3c5a";
+      context.fillRect(x, y, w, 24);
+      context.fillStyle = color;
+      context.fillRect(x, y, w * fraction, 24);
+    },
+  }, parameter, time);
+}
+
 const dimensionTour = document.getElementById("dimension-tour-controls");
 if (dimensionTour) {
   const context = document.getElementById("dimension-tour-plot").getContext("2d");
+  const sceneContext = document.getElementById("dimension-tour-scene").getContext("2d");
+  const sceneCaption = document.getElementById("dimension-scene-caption");
+  const stageTitle = document.getElementById("dimension-stage-title");
+  const stageCategory = document.getElementById("dimension-stage-category");
+  const prompt = document.getElementById("dimension-tour-prompt");
+  const presets = [...dimensionTour.querySelectorAll("[data-tour-preset]")];
   const slider = document.getElementById("dimension-tour-parameter");
   const label = document.getElementById("dimension-tour-label");
-  const output = dimensionTour.querySelector("output");
+  const output = dimensionTour.querySelector('output[for="dimension-tour-parameter"]');
+  const timeControl = document.getElementById("dimension-time-control");
+  const timeSlider = document.getElementById("dimension-sample-time");
+  const timeOutput = timeControl.querySelector("output");
   const caption = document.getElementById("dimension-tour-caption");
   const readout = document.getElementById("dimension-tour-readout");
   const buttons = [...dimensionTour.querySelectorAll("[data-tour-stop]")];
@@ -439,13 +691,15 @@ if (dimensionTour) {
       plot.line([[0, 0], [1, -.5], [2, -1]], violet, 1 + 5 * (1 - u));
       return [u, "The two curves are stipulated outcomes of a model. Line weight shows the assigned probabilities.", `Upper branch ${format(u)} · lower branch ${format(1 - u)}.`];
     },
-    (u) => {
+    (u, time) => {
       const plot = chart(context, [0, 8], [0, 1], "Time (model units)", "Probability");
       const transfer = (t) => Math.sin(u * t) ** 2;
       plot.line(sampled(0, 8, transfer), cyan);
       plot.line(sampled(0, 8, (t) => 1 - transfer(t)), violet);
-      return [u, "Cyan shows population of the second level. Violet shows survival in the starting level.",
-        u === 0 ? "Both levels are in the model. Transfer remains zero when the coupling is off." : `Population of the second level at time 8 is ${format(transfer(8))}.`];
+      plot.dot(time, transfer(time), cyan);
+      plot.dot(time, 1 - transfer(time), violet);
+      return [u, "Cyan shows the second level. Violet shows survival in the starting level. Dots mark the sample time.",
+        u === 0 ? "Both levels are in the model. Transfer remains zero when the coupling is off." : `Population of the second level at time ${format(time)} is ${format(transfer(time))}.`];
     },
     (u) => {
       const tilt = 1.6 * (u - .5);
@@ -486,7 +740,11 @@ if (dimensionTour) {
   const settings = [50, 64, 65, 77, 87, 65, 0, 65, 25, 25, 0];
   const draw = () => {
     settings[selected] = Number(slider.value);
-    const [value, description, result] = stages[selected](settings[selected] / 100);
+    const parameter = settings[selected] / 100;
+    const time = Number(timeSlider.value);
+    timeOutput.value = format(time);
+    const [value, description, result] = stages[selected](parameter, time);
+    drawDimensionScene(sceneContext, tourScenes[selected], parameter, time);
     output.value = format(value);
     slider.setAttribute("aria-valuetext", output.value);
     if (caption.textContent !== description) caption.textContent = description;
@@ -496,11 +754,25 @@ if (dimensionTour) {
     selected = index;
     buttons.forEach((button, position) => button.setAttribute("aria-pressed", position === selected));
     panels.forEach((panel, position) => { panel.hidden = position !== selected; });
-    label.textContent = panels[selected].dataset.tourLabel;
+    const panel = panels[selected];
+    const scene = tourScenes[selected];
+    label.textContent = panel.dataset.tourLabel;
+    stageTitle.textContent = panel.querySelector("h3").textContent;
+    stageCategory.textContent = panel.querySelector(".topo-label").textContent;
+    sceneCaption.textContent = scene.caption;
+    timeControl.hidden = selected !== 6;
+    prompt.textContent = scene.challenge;
+    presets.forEach((button, position) => { button.textContent = scene.presets[position][0]; });
     slider.value = settings[selected];
     draw();
   };
   slider.addEventListener("input", draw);
+  timeSlider.addEventListener("input", draw);
+  presets.forEach((button, position) => button.addEventListener("click", () => {
+    slider.value = tourScenes[selected].presets[position][1];
+    if (selected === 6) timeSlider.value = 8;
+    draw();
+  }));
   buttons.forEach((button, position) => button.addEventListener("click", () => select(position)));
   dimensionTour.hidden = false;
   select(0);

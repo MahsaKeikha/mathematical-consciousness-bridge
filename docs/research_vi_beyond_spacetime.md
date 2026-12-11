@@ -49,6 +49,10 @@ Let S be model states, U the interventions an agent can perform, and Y the resul
 
 Stops 5 and 6 exhibit this distinction with a counterfactual tree and a resonantly coupled two-level Hamiltonian. With ℏ = 1, off-diagonal entries g and zero diagonal, an initial A state evolves into cos(gt)A − i sin(gt)B. The B probability is sin²(gt). At g = 0, B still belongs to the model and the transfer probability is identically zero. Both a proposed hidden sector and an ordinary calibrated two-level system could have that Hamiltonian. A physical discriminator needs an independently specified intervention that makes their predictions diverge. For example, if two forward models predict different response probabilities under a novel calibrated control, use paired or randomized control assignments and predeclare the effect, expected instrument error, baseline, and decision rule. If all allowed experiments yield the same probability law, these models remain operationally equivalent in that experiment.
 
+### Reading the illustrations
+
+Each stop pairs a qualitative scene with its quantitative plot. At stop 3, the section and the orthogonal shadow are shown face-on at the same scale. At stop 4, each clock ring is filled by its own elapsed time as a fraction of the one-hour home interval. At stop 6, disk area is proportional to population, and the sample-time control selects the instant shown in both the diagram and the plot. At stop 10, five illustrative inputs remain fixed while gain changes their readout separation. The presets put each comparison on screen directly and the sliders let the reader inspect intermediate cases.
+
 ### Calculations behind the other stops
 
 - **Slices and shadows.** Solving x² + y² + z² ≤ 1 at fixed z gives a disk of radius √(1−z²) for |z| ≤ 1. Orthogonal projection gives the entire unit disk, since each point in that disk already has a preimage with z = 0.
