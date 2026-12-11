@@ -625,6 +625,14 @@ function drawDimensionScene(context, scene, parameter, time) {
 }
 
 const dimensionGallery = {
+  0: ["point", "A single luminous point suspended in a dark observatory", "#322a32",
+    "A point can have an address on a map. How many coordinates does it take to move inside the point itself?"],
+  1: ["line", "Two glowing markers share a straight filament of cyan light", "#183347",
+    "Between any two marks on a line lies another point. How can one direction hold infinitely many positions?"],
+  2: ["plane", "A thin illuminated grid floats as a flat sheet in an observatory", "#293150",
+    "How would you describe your position in a world where you can move across a surface in two independent directions?"],
+  3: ["sphere", "A luminous plane cuts through a transparent sphere, tracing a circular cross-section", "#30274a",
+    "If you could see only a flat slice, what would you have to measure to work out the shape that passed through it?"],
   4: ["worldlines", "Two luminous clock rings trace separate paths toward a common point", "#213344",
     "Two travelers start together and reunite. Can both give different, equally correct answers about how much time passed?"],
   5: ["futures", "A lone observer stands at the root of luminous paths that branch toward distinct horizons", "#342549",
@@ -802,17 +810,13 @@ if (dimensionTour) {
     label.textContent = panel.dataset.tourLabel;
     stageTitle.textContent = panel.querySelector("h3").textContent;
     stageCategory.textContent = panel.querySelector(".topo-label").textContent;
-    const artwork = dimensionGallery[selected];
-    galleryArt.hidden = galleryQuestion.hidden = !artwork;
-    if (artwork) {
-      const [name, description, wash, question] = artwork;
-      galleryImage.alt = description;
-      galleryImage.src = `assets/research-vi/dimension-gallery/${name}.webp`;
-      galleryArt.parentElement.style.setProperty("--dimension-wash", wash);
-      galleryQuestion.textContent = question;
-      galleryArt.querySelector("figcaption").textContent = selected === 10
-        ? "The Aperture · AI-generated concept artwork" : "AI-generated concept artwork";
-    }
+    const [name, description, wash, question] = dimensionGallery[selected];
+    galleryImage.alt = description;
+    galleryImage.src = `assets/research-vi/dimension-gallery/${name}.webp`;
+    galleryArt.parentElement.style.setProperty("--dimension-wash", wash);
+    galleryQuestion.textContent = question;
+    galleryArt.querySelector("figcaption").textContent = selected === 10
+      ? "The Aperture · AI-generated concept artwork" : "AI-generated concept artwork";
     sceneCaption.textContent = scene.caption;
     const timing = timeSettings[selected];
     timeControl.hidden = !timing;
