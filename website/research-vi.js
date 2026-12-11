@@ -378,3 +378,130 @@ document.querySelectorAll("[data-portrait-angle]").forEach((button) => {
     angle.dispatchEvent(new Event("input"));
   });
 });
+
+const dimensionTour = document.getElementById("dimension-tour-controls");
+if (dimensionTour) {
+  const context = document.getElementById("dimension-tour-plot").getContext("2d");
+  const slider = document.getElementById("dimension-tour-parameter");
+  const label = document.getElementById("dimension-tour-label");
+  const output = dimensionTour.querySelector("output");
+  const caption = document.getElementById("dimension-tour-caption");
+  const readout = document.getElementById("dimension-tour-readout");
+  const buttons = [...dimensionTour.querySelectorAll("[data-tour-stop]")];
+  const panels = [...document.querySelectorAll("[data-tour-panel]")];
+  const radius = (height) => Math.sqrt(Math.max(0, 1 - height ** 2));
+  const circle = (plot, size, color) => plot.line(sampled(0, 2 * Math.PI, Math.sin, 120)
+    .map(([t, sin]) => [size * Math.cos(t), size * sin]), color);
+  const plane = () => chart(context, [-1.2, 1.2], [-1.2, 1.2], "Horizontal coordinate", "Vertical coordinate", true);
+  const stages = [
+    (u) => {
+      const x = 2 * u - 1;
+      plane().dot(x, 0, cyan);
+      return [x, "The surrounding map locates the singleton.", "The point itself has zero independent directions."];
+    },
+    (u) => {
+      const x = 2 * u - 1;
+      const plot = plane();
+      plot.line([[-1.2, 0], [1.2, 0]], cyan);
+      plot.dot(-1, 0, violet);
+      plot.dot(x, 0, cyan);
+      return [x, "Cyan is the moving point. Violet marks position −1 on the line.", `Distance from the reference point ${format(x + 1)}.`];
+    },
+    (u) => {
+      const z = 2 * u - 1;
+      const plot = plane();
+      circle(plot, radius(z), cyan);
+      plot.dot(0, 0, violet);
+      return [z, "The circle bounds the plane’s intersection with the unit solid sphere.", `Slice radius ${format(radius(z))}. The section is a single point at either endpoint.`];
+    },
+    (u) => {
+      const z = 2.6 * u - 1.3;
+      const plot = plane();
+      circle(plot, 1, gray);
+      if (Math.abs(z) <= 1) {
+        circle(plot, radius(z), cyan);
+        plot.dot(radius(z), 0, cyan);
+      }
+      return [z, "Gray is the unchanged orthogonal shadow. Cyan shows the plane section, when present.",
+        Math.abs(z) <= 1 ? `Slice radius ${format(radius(z))} · shadow radius 1.00.` : "The section is empty · shadow radius 1.00."];
+    },
+    (u) => {
+      const speed = 0.99 * u;
+      const plot = chart(context, [-.65, .65], [0, 1], "Position (light-time units)", "Home-frame time");
+      plot.line([[0, 0], [0, 1]], gray, 4);
+      plot.line([[0, 0], [speed / 2, .5], [0, 1]], cyan);
+      plot.dot(0, 1, violet);
+      return [100 * speed, "Both worldlines leave and reunite at the same events. Time is vertical.", `Per hour on the home clock, the traveler ages ${format(60 * radius(speed))} minutes.`];
+    },
+    (u) => {
+      const plot = chart(context, [0, 2], [-1.2, 1.2], "Decision step", "Possible state");
+      plot.line([[0, 0], [1, .5], [2, 1]], cyan, 1 + 5 * u);
+      plot.line([[0, 0], [1, -.5], [2, -1]], violet, 1 + 5 * (1 - u));
+      return [u, "The two curves are stipulated outcomes of a model. Line weight shows the assigned probabilities.", `Upper branch ${format(u)} · lower branch ${format(1 - u)}.`];
+    },
+    (u) => {
+      const plot = chart(context, [0, 8], [0, 1], "Time (model units)", "Probability");
+      const transfer = (t) => Math.sin(u * t) ** 2;
+      plot.line(sampled(0, 8, transfer), cyan);
+      plot.line(sampled(0, 8, (t) => 1 - transfer(t)), violet);
+      return [u, "Cyan shows population of the second level. Violet shows survival in the starting level.",
+        u === 0 ? "Both levels are in the model. Transfer remains zero when the coupling is off." : `Population of the second level at time 8 is ${format(transfer(8))}.`];
+    },
+    (u) => {
+      const tilt = 1.6 * (u - .5);
+      const potential = (q) => (q * q - 1) ** 2 + tilt * q;
+      const plot = chart(context, [-1.6, 1.6], [-1.3, 4.4], "Configuration q", "Effective potential");
+      plot.line(sampled(-1.6, 1.6, potential), cyan);
+      plot.dot(-1, potential(-1), violet);
+      plot.dot(1, potential(1), violet);
+      return [tilt, "The wells illustrate candidate configurations. Dots mark fixed comparison points, not the moving minima.",
+        `At q = −1, V = ${format(potential(-1))} · at q = +1, V = ${format(potential(1))}.`];
+    },
+    (u) => {
+      const probability = u / 2;
+      const chance = (k) => (1 - (1 - 2 * probability) ** k) / 2;
+      chart(context, [0, 16], [0, 1], "Transition step", "Probability of state B")
+        .line(sampled(0, 16, chance, 16), cyan);
+      return [probability, "Each step uses the same symmetric rule for A → B and B → A.", `Probability of being in B after 16 steps ${format(chance(16))}.`];
+    },
+    (u) => {
+      const rate = 2 * u;
+      const plot = chart(context, [0, 5], [0, 1], "Time (model units)", "State");
+      plot.line(sampled(0, 5, (t) => Math.exp(-t)), cyan);
+      plot.line(sampled(0, 5, (t) => Math.exp(-rate * t)), violet, 2, [6, 4]);
+      return [rate, "The two models start at the same observed value. The cyan reference has rate 1.",
+        `At time 2, the predictions differ by ${format(Math.abs(Math.exp(-2) - Math.exp(-2 * rate)))}.`];
+    },
+    (u) => {
+      const plot = chart(context, [-1, 1], [-1, 1], "Underlying state x", "Readout y");
+      plot.line([[-1, -u], [1, u]], cyan);
+      plot.dot(-1, -u, violet);
+      plot.dot(1, u, violet);
+      return [u, "Violet markers are distinct underlying states. At zero gain they share one readout.",
+        u === 0 ? "One readout for every state. The underlying state space still spans an interval." : `Readout separation for the two marked states ${format(2 * u)}.`];
+    },
+  ];
+
+  let selected = 0;
+  const settings = [50, 64, 65, 77, 87, 65, 0, 65, 25, 25, 0];
+  const draw = () => {
+    settings[selected] = Number(slider.value);
+    const [value, description, result] = stages[selected](settings[selected] / 100);
+    output.value = format(value);
+    slider.setAttribute("aria-valuetext", output.value);
+    if (caption.textContent !== description) caption.textContent = description;
+    readout.textContent = result;
+  };
+  const select = (index) => {
+    selected = index;
+    buttons.forEach((button, position) => button.setAttribute("aria-pressed", position === selected));
+    panels.forEach((panel, position) => { panel.hidden = position !== selected; });
+    label.textContent = panels[selected].dataset.tourLabel;
+    slider.value = settings[selected];
+    draw();
+  };
+  slider.addEventListener("input", draw);
+  buttons.forEach((button, position) => button.addEventListener("click", () => select(position)));
+  dimensionTour.hidden = false;
+  select(0);
+}

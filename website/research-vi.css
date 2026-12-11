@@ -170,3 +170,25 @@
   .portrait-questions { grid-template-columns: 1fr; }
   .portrait-art img { aspect-ratio: 1.4; object-position: 62% center; }
 }
+
+.dimension-stops { border: 0; margin: 0; min-width: 0; padding: 0; }
+.dimension-stops legend { margin-bottom: 9px; color: var(--obs-muted); }
+.dimension-stop-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(50px, 1fr)); gap: 6px; }
+.beyond-page .dimension-stop-buttons button {
+  border: 1px solid var(--obs-line);
+  border-radius: 7px;
+  background: #111f34;
+  color: var(--obs-ink);
+  cursor: pointer;
+}
+.dimension-stop-buttons button:is(:hover,:focus-visible) { outline: 2px solid var(--obs-accent); outline-offset: 2px; }
+.beyond-page .dimension-stop-buttons button[aria-pressed="true"] { background: var(--obs-accent); color: #091a27; }
+.dimension-tour-text article {
+  margin-top: 12px;
+  border: 1px solid var(--obs-line);
+  border-radius: var(--obs-radius);
+  background: var(--obs-panel);
+  padding: clamp(15px, 3vw, 28px);
+}
+.dimension-tour-text article p { max-width: 88ch; }
+.dimension-video-image { color: var(--obs-muted); }

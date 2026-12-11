@@ -12,6 +12,7 @@ If accessible spacetime is embedded in a richer mathematical structure, which di
 
 | Investigation | Model | Scope |
 | --- | --- | --- |
+| Zero to Ten | A staged tour from coordinate geometry to alternative trajectories and observation models | Transcript-inspired comparisons with explicit assumptions. |
 | Four-dimensional portrait | Hopf circles and paired-state projections | Exact geometry and a visual essay on observer access. |
 | Observer accessibility atlas | Spectral flow, two-sector survival, and record discrimination versus joint visibility | Exact forward models under stated assumptions. |
 | Frontier experiment | Fixed-design optimal probing for a polynomial coefficient in the presence of unknown lower-order calibration | Exact information bound and bounded-bias power in the declared model. |
@@ -23,6 +24,50 @@ If accessible spacetime is embedded in a richer mathematical structure, which di
 | Trajectory optimization | Scalar integrator, quadratic terminal loss, quadratic effort, additive independent noise | Comparison of feedback and a fixed action sequence with identical disturbances. |
 | Falsifiability | One-sided Gaussian z-test with known variance and a declared 5% false-positive rate | Power conditional on the model. Equal readout distributions cannot identify a mechanism. |
 | Accessibility | Controlled Gaussian discrimination with a shared observation variance | An analytic example of how a probe can break passive observational equivalence. |
+
+## Zero to Ten from story to research
+
+**Source.** User-supplied reading of the on-screen English subtitles for *The 10 Dimensions of the Universe*. The supplied transcript is approximate and contains a gap in the fifth segment. The website paraphrases its images and uses the sequence as an editorial structure. No attribution beyond the supplied title is assumed.
+
+| Stop | Image from the subtitles | Scientific status | Research interpretation |
+| --- | --- | --- | --- |
+| 0 | A GPS marker | Geometry | A singleton has no independent local coordinate. The latitude and longitude of a GPS marker describe the surrounding map. Its dot is a symbol for a chosen point. |
+| 1 | A line through the point | Geometry | On a line, one coordinate locates a point. A circle is also one-dimensional because locally one coordinate suffices. Dimension describes the number of independent directions, while boundedness and topology are different properties. |
+| 2 | A world with length and width | Geometry | A plane needs two coordinates. A curved surface can also be two-dimensional even when it sits in three-dimensional space. Intersect a solid sphere with a plane and the result is a disk. Intersect just the spherical shell and you get its circular boundary. |
+| 3 | Passing a sphere through a flat world | Geometry | A slice fixes a coordinate. A projection discards one. A moving sphere presents a growing and shrinking disk to a two-dimensional plane, while its orthogonal shadow can stay the same size. These are different measurements of the same object. |
+| 4 | Two travelers reunite with different ages | Established physics | Relativity joins three spatial coordinates and one time coordinate. A clock measures proper time along its worldline. Here an ideal traveler makes a symmetric round trip at constant speed on each leg with an instantaneous turnaround. The home clock is inertial. Gravity can also affect clock comparisons, but this example uses flat spacetime. |
+| 5 | A branching tree of choices | Decision model · Quantum interpretation | A tree is a useful model of counterfactual outcomes. A planned route, a stochastic trajectory and an Everettian branch have different physical meanings. Everettian branching concerns quantum states and decoherence. It supplies no fifth coordinate that records human choices. |
+| 6 | Two realities you can supposedly step between | Two-state quantum model | A model may contain several states while the observer has no operation that connects them. Here two effective quantum levels exchange an excitation only when a coupling is added. The transition rate depends on the interaction. The same model describes conventional coupled levels and gives no warrant for crossing into another life. |
+| 7 | Books with different beginnings or rules | Toy landscape | Some theories admit several solutions or vacua with different effective physics. A potential with two minima illustrates why a theory can offer more than one configuration. It leaves open whether either configuration is realized elsewhere and how often. A landscape of vacua is different from a seventh spatial direction. |
+| 8 | Universes linked into a web | Classical transition model | Edges in a network assert a specific relationship. This model stipulates a symmetric probability of moving between two states at each step. A physical account of one universe giving rise to another needs its own dynamics and observations. A graph by itself supplies neither. |
+| 9 | Folding a sheet to rewrite the rules | Model comparison | A drawing can fold while preserving intrinsic geometry. By contrast, changing the parameter of a dynamical law changes its predictions. This example shows a family of decay curves. Observing only their shared starting point gives no information about which law generated the subsequent motion. |
+| 10 | All possibilities converge to one point | String-theory context · Observation model | Perturbative superstring theory uses ten spacetime dimensions, conventionally nine spatial and one temporal. In familiar compactifications, six spatial dimensions are modeled as compact. The video’s return to a point can instead be made precise as a many-to-one measurement. When gain vanishes, different states give one reading. The states themselves still differ. |
+
+### The hinge between alternatives and access
+
+Let S be model states, U the interventions an agent can perform, and Y the resulting measurable record. The mathematical existence of s and s′ in S says nothing about whether the agent can reach one from the other. Reachability depends on the allowed transition dynamics and initial state. Distinguishability asks a separate question. Do the record laws P(Y | s, u) and P(Y | s′, u) differ for an allowed u? A successful discrimination measurement need not transport the agent. Transport need not identify a mechanism.
+
+Stops 5 and 6 exhibit this distinction with a counterfactual tree and a resonantly coupled two-level Hamiltonian. With ℏ = 1, off-diagonal entries g and zero diagonal, an initial A state evolves into cos(gt)A − i sin(gt)B. The B probability is sin²(gt). At g = 0, B still belongs to the model and the transfer probability is identically zero. Both a proposed hidden sector and an ordinary calibrated two-level system could have that Hamiltonian. A physical discriminator needs an independently specified intervention that makes their predictions diverge. For example, if two forward models predict different response probabilities under a novel calibrated control, use paired or randomized control assignments and predeclare the effect, expected instrument error, baseline, and decision rule. If all allowed experiments yield the same probability law, these models remain operationally equivalent in that experiment.
+
+### Calculations behind the other stops
+
+- **Slices and shadows.** Solving x² + y² + z² ≤ 1 at fixed z gives a disk of radius √(1−z²) for |z| ≤ 1. Orthogonal projection gives the entire unit disk, since each point in that disk already has a preimage with z = 0.
+- **Clock comparison.** In flat spacetime each constant-speed leg accumulates proper time dt √(1−v²/c²). Adding the two legs gives the displayed ratio. Smooth turns and curved geometries require integrating proper time along the actual path. A mismatch of elapsed times is a physical measurement, independent of how the observer reports the duration.
+- **Network.** If qₖ is the chance of being in B, one symmetric transition gives qₖ₊₁ = p + (1−2p)qₖ. Starting at q₀ = 0 yields qₖ = [1−(1−2p)ᵏ]/2. This is a stipulated discrete-time Markov model.
+- **The final point.** Multiplication by a has rank one for nonzero a and rank zero at a = 0. At zero, every state in the interval maps to the same readout. This loss of observability requires no change in the dimension of the underlying state space.
+
+### Consciousness, agency, and a testable bridge
+
+A state-space coordinate can represent a memory variable, an action plan, or a parameter inferred from observations. Its dimension is a property of the model. Compare an observer model that uses only present cues with one that integrates latent history. Randomize whether a specific encoded variable is available, control for ordinary sensory cues and response demands, and score predeclared predictions on held-out reports and decisions. Include a matched model without the candidate variable. An agency claim predicts a change in reachable outcome probabilities when a physical control becomes available. A claim about extra spatial dimensions must separately specify the coupling and the observable difference from conventional mechanisms.
+
+### Sources
+
+- Einstein, *On the Electrodynamics of Moving Bodies*. [Special relativity](https://doi.org/10.1002/andp.19053221004)
+- Everett, *Relative State Formulation of Quantum Mechanics*. [Quantum interpretation](https://doi.org/10.1103/RevModPhys.29.454)
+- Schlosshauer, *Decoherence, the Measurement Problem, and Interpretations of Quantum Mechanics*. [Decoherence review](https://doi.org/10.1103/RevModPhys.76.1267)
+- Candelas, Horowitz, Strominger and Witten, *Vacuum Configurations for Superstrings*. [Compactification](https://doi.org/10.1016/0550-3213(85)90602-9)
+- Douglas, *The String Theory Landscape*. [Landscape review](https://arxiv.org/abs/1812.08260)
+- Tegmark, *Parallel Universes*. [Multiverse classification](https://arxiv.org/abs/astro-ph/0302131)
 
 ## The shape a mind leaves behind
 
