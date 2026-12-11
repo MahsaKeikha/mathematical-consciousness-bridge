@@ -79,6 +79,34 @@ function normalCdf(z) {
 }
 
 const models = {
+  frontier(context, values) {
+    const degree = values["frontier-degree"];
+    const count = 2 * degree * values["frontier-blocks"];
+    const optimal = values["frontier-design"] === 0;
+    const target = values["frontier-effect"];
+    const bias = values["frontier-error"];
+    const residual = (probe) => Math.cos(degree * Math.acos(probe));
+    const plot = chart(context, [-1, 1], [-1.15, 1.15], "Probe setting p", "Normalized residual Tₘ(p)");
+    plot.line(sampled(-1, 1, residual, 280), cyan);
+    const settings = optimal
+      ? Array.from({ length: degree + 1 }, (_, j) => Math.cos(j * Math.PI / degree))
+      : [-1, 1];
+    settings.forEach((probe) => plot.dot(probe, residual(probe), violet));
+
+    if (!optimal) {
+      return `${count} readings · zero information about the target. Every proposed target response at these two settings can be reproduced by adjusting the offset and gain.`;
+    }
+
+    const scale = 2 ** (degree - 1);
+    const standardError = scale / Math.sqrt(count);
+    const maxBias = scale * bias;
+    const threshold = 1.64485362695147;
+    const nominalPower = normalCdf(target / standardError - threshold);
+    const robustPower = normalCdf((target - 2 * maxBias) / standardError - threshold);
+    const percent = (probability) => `${(100 * probability).toFixed(1)}%`;
+    return `${count} readings at ${settings.length} settings · coefficient SE ${format(standardError)} noise SD · worst bias ±${format(maxBias)} noise SD · nominal power ${percent(nominalPower)} · guaranteed power ${percent(robustPower)}.`;
+  },
+
   dimensions(context, { n, angle }) {
     const radians = angle * Math.PI / 180;
     const vertices = 2 ** n;

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Research VI explores higher-dimensional geometry, decoherence and conscious agency through eight interactive scientific models.">
+<meta name="description" content="Research VI explores higher-dimensional geometry, decoherence and conscious agency through nine interactive scientific models.">
 <title>Research VI · Beyond Spacetime | Mathematical Consciousness Bridge</title>
 <link rel="stylesheet" href="scientific-observatory.css?v=compact-research">
 <link rel="stylesheet" href="research-v.css?v=reference-calibration">
-<link rel="stylesheet" href="research-vi.css">
-<script src="research-vi.js" defer></script>
+<link rel="stylesheet" href="research-vi.css?v=optimal-probes">
+<script src="research-vi.js?v=optimal-probes" defer></script>
 </head>
 <body class="research-landing obs-page topo-page beyond-page">
 <a class="platform-skip" href="#content">Skip to content</a>
@@ -26,18 +26,69 @@
       <p class="topo-label">Research VI · Proposed program</p>
       <h1 id="chapter-title">Beyond<br>Spacetime</h1>
       <p class="hero-lead">What could a conscious observer discover if the universe had dimensions it could never see directly?</p>
-      <div class="topo-actions"><a class="topo-action primary" href="#dimensions">Enter the dimension explorer</a><a class="topo-action" href="https://github.com/mahsakeikha/mathematical-consciousness-bridge/blob/main/docs/research_vi_beyond_spacetime.md">Read the research protocol</a></div>
+      <div class="topo-actions"><a class="topo-action primary" href="#frontier">Run the frontier experiment</a><a class="topo-action" href="https://github.com/mahsakeikha/mathematical-consciousness-bridge/blob/main/docs/research_vi_beyond_spacetime.md">Read the research protocol</a></div>
       <p class="byline">Mahsa Keikha, PhD</p>
     </div>
     <p class="art-credit">AI-generated concept illustration</p>
   </section>
   <nav class="topo-jumps beyond-jumps" aria-label="On this page">
-    <a href="#dimensions">Dimensions</a><a href="#geometry">Geometry</a><a href="#architectures">Multiverse</a><a href="#decoherence">Decoherence</a><a href="#agency">Agency</a><a href="#trajectories">Trajectories</a><a href="#hypotheses">Experiments</a><a href="#accessibility">Open questions</a>
+    <a href="#frontier">Frontier experiment</a><a href="#dimensions">Dimensions</a><a href="#geometry">Geometry</a><a href="#architectures">Multiverse</a><a href="#decoherence">Decoherence</a><a href="#agency">Agency</a><a href="#trajectories">Trajectories</a><a href="#hypotheses">Experiments</a><a href="#accessibility">Open questions</a>
   </nav>
   <div class="beyond-intro">
-    <p>A spatial dimension, a quantum branch and a future reachable through action are different mathematical objects. Across eight investigations, this chapter asks what an observer can infer about each from the measurements and interventions available to them.</p>
+    <p>A spatial dimension, a quantum branch and a future reachable through action are different mathematical objects. Across nine investigations, this chapter asks what an observer can infer about each from the measurements and interventions available to them.</p>
     <noscript><p>Enable JavaScript to run the interactive models. The explanations, equations and references are available below.</p></noscript>
   </div>
+
+  <section class="beyond-section beyond-frontier" id="frontier" aria-labelledby="frontier-title">
+    <div class="beyond-feature">
+      <figure class="beyond-art">
+        <img src="assets/research-vi/calibration.webp" alt="Four illuminated stations on a precision optical bench in a dark observatory" width="1200" height="800">
+        <figcaption>AI-generated concept illustration</figcaption>
+      </figure>
+      <div class="beyond-copy">
+        <p class="topo-label">Research VI · Exact result in a stated model</p>
+        <h2 id="frontier-title">Can an experiment tell two worlds apart?</h2>
+        <p>Suppose a hidden interaction produces a cubic response, while an instrument can introduce an unknown offset, gain and quadratic drift. At the two strongest settings, −1 and +1, the cubic response looks exactly like a change in gain. Even infinitely many readings at those settings leave it unidentified.</p>
+        <p>Four settings unlock the cubic signal. Under independent Gaussian noise, the schedule <strong>−1, −½, −½, +½, +½, +1</strong> attains the largest possible information about the cubic coefficient among fixed six-reading schedules over [−1, 1]. The general result below covers arbitrary polynomial degree.</p>
+        <p class="instrument-equation">y = β₀ + β₁p + ··· + βₘ₋₁pᵐ⁻¹ + gpᵐ + ε, with |p| ≤ 1</p>
+        <p class="beyond-source"><a href="https://github.com/MahsaKeikha/mathematical-consciousness-bridge/blob/main/docs/research_vi_beyond_spacetime.md#optimal-probing-with-unknown-calibration">Read the proof and assumptions on GitHub</a> · <a href="https://doi.org/10.1214/aoms/1177698123">Studden’s classical design result</a></p>
+      </div>
+    </div>
+    <div class="beyond-instrument" data-model="frontier">
+      <figure class="beyond-plot">
+        <canvas width="760" height="320" role="img" aria-labelledby="frontier-caption" aria-describedby="frontier-readout"></canvas>
+        <figcaption id="frontier-caption">Cyan shows the normalized Chebyshev residual used in the proof. Violet dots show sampled settings. Under the optimal schedule, the alternating extrema isolate the highest-order term.</figcaption>
+      </figure>
+      <div class="instrument-controls">
+        <label for="frontier-design">Probe schedule</label>
+        <select id="frontier-design"><option value="0">Optimal Chebyshev schedule</option><option value="1">Maximum amplitude only</option></select>
+        <label for="frontier-degree">Target polynomial degree <output for="frontier-degree">3</output></label>
+        <input id="frontier-degree" type="range" min="2" max="10" step="1" value="3">
+        <label for="frontier-blocks">Repeat blocks of 2m readings <output for="frontier-blocks">16</output></label>
+        <input id="frontier-blocks" type="range" min="1" max="64" step="1" value="16">
+        <label for="frontier-effect">Target coefficient (noise SD) <output for="frontier-effect">1.2</output></label>
+        <input id="frontier-effect" type="range" min="0" max="4" step=".05" value="1.2">
+        <label for="frontier-error">Unmodeled bias bound (noise SD) <output for="frontier-error">0</output></label>
+        <input id="frontier-error" type="range" min="0" max=".3" step=".005" value="0">
+        <p class="beyond-readout" id="frontier-readout" aria-live="polite" aria-atomic="true"></p>
+      </div>
+    </div>
+    <div class="beyond-proof-grid">
+      <details open>
+        <summary>Why the bound is exact</summary>
+        <p>After fitting out lower-order calibration, information about g is the squared length of the residualized pᵐ column divided by noise variance σ². The monic polynomial r(p) = 2¹⁻ᵐTₘ(p) differs from pᵐ by a lower-order polynomial and has maximum absolute value 2¹⁻ᵐ over [−1, 1]. Its squared length therefore gives the upper bound N · 2²⁻²ᵐ/σ².</p>
+        <p>At pⱼ = cos(jπ/m), r reaches that maximum with alternating signs. Taking one reading at each endpoint and two at every interior setting makes the residual orthogonal to every lower-order calibration term. Repeating this block attains the bound exactly for N divisible by 2m.</p>
+      </details>
+      <details>
+        <summary>How a small systematic error changes the claim</summary>
+        <p>If every reading can have an additional unknown bias of magnitude at most δ, the optimal contrast can shift the fitted coefficient by as much as 2ᵐ⁻¹δ. With a positive target and unknown bias under both hypotheses, the worst-case separation can shrink by twice that amount. The lab reports guaranteed power for a conservative one-sided test at a 5% false-positive rate.</p>
+      </details>
+      <details>
+        <summary>What would count as evidence for a new mechanism?</summary>
+        <p>A verified nonlinear response narrows the possible instrument models. To distinguish an extra-dimensional coupling from an ordinary mechanism that predicts the same response, specify a second intervention or readout where their predictions diverge. A candidate theory should commit to the direction, scale and uncertainty of that difference before seeing the data. A consciousness-specific claim also needs a separately controlled test of dependence on conscious state.</p>
+      </details>
+    </div>
+  </section>
 
   <section class="beyond-section" id="dimensions" aria-labelledby="dimensions-title">
     <div class="beyond-feature">

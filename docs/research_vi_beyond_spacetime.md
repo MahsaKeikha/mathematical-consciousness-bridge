@@ -12,6 +12,7 @@ If accessible spacetime is embedded in a richer mathematical structure, which di
 
 | Investigation | Model | Scope |
 | --- | --- | --- |
+| Frontier experiment | Fixed-design optimal probing for a polynomial coefficient in the presence of unknown lower-order calibration | Exact information bound and bounded-bias power in the declared model. |
 | Dimension explorer | Rotate vertices and edges of the Euclidean n-cube in the plane of the first and last coordinates and project onto the first two coordinates | Projection geometry for 1D to 10D. Relativistic causality requires a separate spacetime metric. |
 | Geometry laboratory | Product model M₄ × K₆ with the scalar mass spectrum of one flat compact circle as a worked example | Geometry can enter effective observables. Detector ceiling is idealized. |
 | Multiverse architectures | Exponentially attenuated transfer, interference visibility, and tilted quartic potential | Illustrations for geometric, Everettian, and landscape frameworks respectively. Each model has its own state and observables. |
@@ -31,6 +32,24 @@ Take two models for a single readout under a controlled probe p.
 Here σ > 0 is a calibrated noise level and g is a hypothesized differential response. With p = 0 both distributions coincide, so repeated passive observations have identical likelihoods. Under p ≠ 0 and g ≠ 0, the expected log-likelihood ratio under H₁ is g²p²/(2σ²) nats per independent readout. For independent readings with known probe settings pᵢ, total divergence is g² Σpᵢ²/(2σ²).
 
 With a budget Σpᵢ² ≤ B, the total divergence is at most g²B/(2σ²), attained by any feasible schedule that exhausts B under this model. Optimizing placement of that effort requires additional structure, such as saturation, drift, adaptation, variable sensor variance, nuisance parameters, or constraints on individual probes. If an ordinary hidden-variable model also predicts N(gp, σ²) for every allowed p, it remains interventionally equivalent. Any proposed new mechanism must supply a further testable contrast.
+
+## Optimal probing with unknown calibration
+
+**Result in a fixed-design Gaussian model.** Take N independent measurements at fixed controls pᵢ in [−1, 1]. Let the readout mean be g pᵢᵐ plus an arbitrary polynomial in pᵢ of degree at most m−1. Assume common known noise variance σ² and integer m ≥ 2. Compare schedules at equal N and with the same amplitude limit. The schedules may use different total probe energy.
+
+Write vᵢ = pᵢᵐ and let X have columns for the powers from zero through m−1. Define Pₓ as orthogonal projection onto the column space of X, including when X is rank deficient. The residual information for g is
+
+    I(g) = ‖(I − Pₓ)v‖² / σ² ≤ N · 2^(2−2m) / σ².
+
+**Proof of the upper bound.** Tₘ(cos θ) = cos(mθ) has leading coefficient 2^(m−1). Thus r(p) = 2^(1−m)Tₘ(p) is monic and has uniform norm 2^(1−m) on [−1, 1]. The vector v − r lies in the column space of X. The least-squares residual therefore has squared norm no larger than Σr(pᵢ)², bounded by N · 2^(2−2m).
+
+**Exact attainment.** Set θⱼ = jπ/m for j = 0,…,m, and pⱼ = cos θⱼ. In each block of 2m readings, use each endpoint once and each interior setting twice. For each integer ℓ between 1 and 2m−1, the weighted cosine sum Σⱼ wⱼ cos(ℓθⱼ) is zero. It is the real part of the complete sum over the 2m roots of unity raised to the ℓth power, with conjugate pairs combined. For 0 ≤ k < m, the weighted inner product of cos(mθⱼ) and cos(kθⱼ) therefore vanishes by the cosine product identity. The functions cos(kθⱼ) span evaluations of the lower-degree polynomials in pⱼ. Thus r is orthogonal to X. Its absolute value is constant on the support, so the bound is attained for every N divisible by 2m. Its value is positive. By contrast, with support only at ±1 the target column is exactly constant for even m and exactly linear for odd m, giving zero residual information for every N.
+
+**Explicit estimator and robustness.** On the optimal design, set ĝ = Σr(pᵢ)yᵢ / Σr(pᵢ)². It is Gaussian with standard error s = σ · 2^(m−1)/√N. If the mean of each reading has an additional deterministic perturbation of magnitude ≤ δ, the intercept, gain and other declared polynomial nuisance terms still cancel. The perturbations can shift ĝ by at most B = 2^(m−1)δ. This bound is sharp because perturbations can have the sign of each residual. To test g = 0 against g > 0, reject when ĝ > B + z₀.₉₅s. This controls the worst-case false-positive rate at 5%, while the worst-case power at fixed g is Φ((g − 2B)/s − z₀.₉₅). The page reports both this guaranteed power and the nominal power of the test with δ = 0.
+
+**Frontier question.** Classical optimal design supplies the benchmark. The next research problem is to characterize accessibility under a joint limit on amplitude, total energy and calibration error, especially when drift is correlated over time or the detector changes state after probing. A physical application requires rival forward models and a measurement or intervention where they disagree. A matched extra-dimensional and conventional model with the same conditional readout law remains experimentally equivalent within that instrument, even if g is measured with high precision. A follow-up experiment could pre-register a joint prediction across two detector configurations, test it on an independently calibrated instrument, and then ask whether the signal depends on an independently manipulated conscious state.
+
+For background, see William J. Studden, [*Optimal Designs on Tchebycheff Points*](https://doi.org/10.1214/aoms/1177698123), Annals of Mathematical Statistics 39(5), 1435 to 1447 (1968). The chapter applies classical polynomial design to a declared observer-accessibility example and makes the finite-sample robustness calculation explicit.
 
 ## Experimental sequence
 

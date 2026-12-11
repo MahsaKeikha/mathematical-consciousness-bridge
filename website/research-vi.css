@@ -99,3 +99,17 @@
   .beyond-hero::after { background: linear-gradient(0deg, #070d1bfa 10%, #070d1ba0 65%, #070d1b30); }
   .beyond-hero-copy { padding-bottom: 48px; }
 }
+
+.beyond-proof-grid {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+.beyond-proof-grid details {
+  background: var(--obs-panel);
+  border: 1px solid var(--obs-line);
+  border-radius: var(--obs-radius);
+  padding: 13px clamp(14px, 2.5vw, 24px);
+}
+.beyond-proof-grid summary { cursor: pointer; color: var(--obs-accent); font-weight: 650; }
+.beyond-proof-grid p { max-width: 84ch; color: var(--obs-muted); }
