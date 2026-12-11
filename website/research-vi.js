@@ -510,12 +510,12 @@ const tourScenes = [
     },
   },
   {
-    caption: "The two directions use the same one-step probability. Node labels give the distribution after 16 steps.",
-    challenge: "Close the links, then set a half chance per step. Compare a disconnected network with one that mixes immediately.",
+    caption: "The two directions use the same one-step probability. The labels show the distribution after the selected number of transitions.",
+    challenge: "Start at step zero. Advance one step at a time and compare slow mixing with an even split in a single step.",
     presets: [["Disconnected", 0], ["Even split per step", 100]],
-    draw({ellipse, curve, text}, u) {
+    draw({ellipse, curve, text}, u, steps) {
       const p = u / 2;
-      const b = (1 - (1 - 2 * p) ** 16) / 2;
+      const b = (1 - (1 - 2 * p) ** steps) / 2;
       curve(248, 142, 512, 204, cyan, u);
       curve(248, 204, 512, 142, violet, u);
       ellipse(180, 173, 63, 63, cyan, "#58ddeb29");
@@ -523,18 +523,20 @@ const tourScenes = [
       text("A", 180, 180, cyan, 26);
       text("B", 580, 180, violet, 26);
       text(`p = ${format(p)} EACH WAY`, 380, 89);
-      text(`AFTER 16 STEPS · A ${format(1 - b)}   B ${format(b)}`, 380, 315);
+      text(`STEP ${steps} · A ${format(1 - b)}   B ${format(b)}`, 380, 315);
     },
   },
   {
-    caption: "At time zero both model readouts are one. The colored bars compare the predictions at time two.",
-    challenge: "Match the reference rate, then change it. Which measurement time reveals the difference?",
+    caption: "At time zero both model readouts are one. The colored bars compare the predictions at the selected observation time.",
+    challenge: "Choose a different rate. Scrub forward from time zero and find where the models diverge most clearly.",
     presets: [["Same law", 50], ["No decay in second model", 0]],
-    draw({bar, text}, u) {
-      bar(116, 136, 520, Math.exp(-2), cyan);
-      bar(116, 250, 520, Math.exp(-4 * u), violet);
-      text(`REFERENCE · ${format(Math.exp(-2))}`, 380, 119);
-      text(`SECOND MODEL · ${format(Math.exp(-4 * u))}`, 380, 234);
+    draw({bar, text}, u, time) {
+      const reference = Math.exp(-time);
+      const candidate = Math.exp(-2 * u * time);
+      bar(116, 136, 520, reference, cyan);
+      bar(116, 250, 520, candidate, violet);
+      text(`REFERENCE · ${format(reference)}`, 380, 119);
+      text(`SECOND MODEL · ${format(candidate)}`, 380, 234);
       text("BOTH MODELS START AT 1.00", 380, 327);
     },
   },
@@ -622,6 +624,23 @@ function drawDimensionScene(context, scene, parameter, time) {
   }, parameter, time);
 }
 
+const dimensionGallery = {
+  4: ["worldlines", "Two luminous clock rings trace separate paths toward a common point", "#213344",
+    "Two travelers start together and reunite. Can both give different, equally correct answers about how much time passed?"],
+  5: ["futures", "A lone observer stands at the root of luminous paths that branch toward distinct horizons", "#342549",
+    "How many futures can a mind represent, and how many of them can its next action actually reach?"],
+  6: ["coupling", "A thin light bridge crosses the gap between two suspended translucent structures", "#123936",
+    "If a hidden state exists but nothing you can do interacts with it, what could ever reveal it?"],
+  7: ["landscape", "A vast dark archive holds distinct luminous cosmic structures in translucent enclosures", "#3d3042",
+    "If one theory admits many worlds with different effective laws, what evidence tells us which of those possibilities nature realizes?"],
+  8: ["network", "Luminous spheres form a sparse web with gaps between some of the nodes", "#2e2851",
+    "A connection drawn between two worlds is a proposal. What would have to travel across it for an observer to notice?"],
+  9: ["laws", "Two optical paths start together and lose brightness differently farther downstream", "#23364e",
+    "Two laws can agree on everything you have seen so far. Which next observation would make them disagree?"],
+  10: ["readout", "An observer approaches a luminous aperture where distinct cosmic landscapes and lattices converge into a single beam", "#342741",
+    "If an observer receives the same record from many possible worlds, how much of the world can that record reveal?"],
+};
+
 const dimensionTour = document.getElementById("dimension-tour-controls");
 if (dimensionTour) {
   const context = document.getElementById("dimension-tour-plot").getContext("2d");
@@ -629,6 +648,17 @@ if (dimensionTour) {
   const sceneCaption = document.getElementById("dimension-scene-caption");
   const stageTitle = document.getElementById("dimension-stage-title");
   const stageCategory = document.getElementById("dimension-stage-category");
+  const galleryArt = document.getElementById("dimension-gallery-art");
+  const galleryImage = galleryArt.querySelector("img");
+  const galleryQuestion = document.getElementById("dimension-gallery-question");
+  const galleryDialog = document.getElementById("dimension-art-dialog");
+  document.getElementById("dimension-art-open").addEventListener("click", () => {
+    const enlarged = galleryDialog.querySelector("img");
+    enlarged.src = galleryImage.src;
+    enlarged.alt = galleryImage.alt;
+    galleryDialog.querySelector("h3").textContent = stageTitle.textContent;
+    galleryDialog.showModal();
+  });
   const prompt = document.getElementById("dimension-tour-prompt");
   const presets = [...dimensionTour.querySelectorAll("[data-tour-preset]")];
   const slider = document.getElementById("dimension-tour-parameter");
@@ -637,6 +667,12 @@ if (dimensionTour) {
   const timeControl = document.getElementById("dimension-time-control");
   const timeSlider = document.getElementById("dimension-sample-time");
   const timeOutput = timeControl.querySelector("output");
+  const timeLabel = document.getElementById("dimension-time-label");
+  const timeSettings = {
+    6: {label: "Sample time", max: 8, step: .05, value: 8},
+    8: {label: "Transition steps", max: 16, step: 1, value: 16},
+    9: {label: "Observation time", max: 5, step: .05, value: 2},
+  };
   const caption = document.getElementById("dimension-tour-caption");
   const readout = document.getElementById("dimension-tour-readout");
   const buttons = [...dimensionTour.querySelectorAll("[data-tour-stop]")];
@@ -711,20 +747,26 @@ if (dimensionTour) {
       return [tilt, "The wells illustrate candidate configurations. Dots mark fixed comparison points, not the moving minima.",
         `At q = −1, V = ${format(potential(-1))} · at q = +1, V = ${format(potential(1))}.`];
     },
-    (u) => {
+    (u, steps) => {
       const probability = u / 2;
       const chance = (k) => (1 - (1 - 2 * probability) ** k) / 2;
-      chart(context, [0, 16], [0, 1], "Transition step", "Probability of state B")
-        .line(sampled(0, 16, chance, 16), cyan);
-      return [probability, "Each step uses the same symmetric rule for A → B and B → A.", `Probability of being in B after 16 steps ${format(chance(16))}.`];
+      const plot = chart(context, [0, 16], [0, 1], "Transition step", "Probability of state B");
+      plot.line(sampled(0, 16, chance, 16), cyan);
+      plot.dot(steps, chance(steps), violet);
+      return [probability, "Each step uses the same symmetric rule for A → B and B → A.",
+        `Probability of being in B at step ${steps} is ${format(chance(steps))}.`];
     },
-    (u) => {
+    (u, time) => {
       const rate = 2 * u;
+      const reference = (t) => Math.exp(-t);
+      const candidate = (t) => Math.exp(-rate * t);
       const plot = chart(context, [0, 5], [0, 1], "Time (model units)", "State");
-      plot.line(sampled(0, 5, (t) => Math.exp(-t)), cyan);
-      plot.line(sampled(0, 5, (t) => Math.exp(-rate * t)), violet, 2, [6, 4]);
-      return [rate, "The two models start at the same observed value. The cyan reference has rate 1.",
-        `At time 2, the predictions differ by ${format(Math.abs(Math.exp(-2) - Math.exp(-2 * rate)))}.`];
+      plot.line(sampled(0, 5, reference), cyan);
+      plot.line(sampled(0, 5, candidate), violet, 2, [6, 4]);
+      plot.dot(time, reference(time), cyan);
+      plot.dot(time, candidate(time), violet);
+      return [rate, "The cyan reference has rate 1. Dots mark the selected observation time.",
+        `At time ${format(time)}, the predictions differ by ${format(Math.abs(reference(time) - candidate(time)))}.`];
     },
     (u) => {
       const plot = chart(context, [-1, 1], [-1, 1], "Underlying state x", "Readout y");
@@ -742,7 +784,8 @@ if (dimensionTour) {
     settings[selected] = Number(slider.value);
     const parameter = settings[selected] / 100;
     const time = Number(timeSlider.value);
-    timeOutput.value = format(time);
+    if (timeSettings[selected]) timeSettings[selected].value = time;
+    timeOutput.value = selected === 8 ? String(time) : format(time);
     const [value, description, result] = stages[selected](parameter, time);
     drawDimensionScene(sceneContext, tourScenes[selected], parameter, time);
     output.value = format(value);
@@ -759,8 +802,26 @@ if (dimensionTour) {
     label.textContent = panel.dataset.tourLabel;
     stageTitle.textContent = panel.querySelector("h3").textContent;
     stageCategory.textContent = panel.querySelector(".topo-label").textContent;
+    const artwork = dimensionGallery[selected];
+    galleryArt.hidden = galleryQuestion.hidden = !artwork;
+    if (artwork) {
+      const [name, description, wash, question] = artwork;
+      galleryImage.alt = description;
+      galleryImage.src = `assets/research-vi/dimension-gallery/${name}.webp`;
+      galleryArt.parentElement.style.setProperty("--dimension-wash", wash);
+      galleryQuestion.textContent = question;
+      galleryArt.querySelector("figcaption").textContent = selected === 10
+        ? "The Aperture · AI-generated concept artwork" : "AI-generated concept artwork";
+    }
     sceneCaption.textContent = scene.caption;
-    timeControl.hidden = selected !== 6;
+    const timing = timeSettings[selected];
+    timeControl.hidden = !timing;
+    if (timing) {
+      timeLabel.textContent = timing.label;
+      timeSlider.max = timing.max;
+      timeSlider.step = timing.step;
+      timeSlider.value = timing.value;
+    }
     prompt.textContent = scene.challenge;
     presets.forEach((button, position) => { button.textContent = scene.presets[position][0]; });
     slider.value = settings[selected];

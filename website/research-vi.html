@@ -7,8 +7,8 @@
 <title>Research VI · Beyond Spacetime | Mathematical Consciousness Bridge</title>
 <link rel="stylesheet" href="scientific-observatory.css?v=compact-research">
 <link rel="stylesheet" href="research-v.css?v=reference-calibration">
-<link rel="stylesheet" href="research-vi.css?v=dimension-studio">
-<script src="research-vi.js?v=dimension-studio" defer></script>
+<link rel="stylesheet" href="research-vi.css?v=dimension-gallery">
+<script src="research-vi.js?v=dimension-gallery" defer></script>
 </head>
 <body class="research-landing obs-page topo-page beyond-page">
 <a class="platform-skip" href="#content">Skip to content</a>
@@ -54,23 +54,40 @@
       <fieldset class="dimension-stops">
         <legend>Choose a stop from 0 to 10</legend>
         <div class="dimension-stop-buttons">
-          <button type="button" data-tour-stop="0" aria-pressed="true" aria-label="Stop 0. A point has no direction">0</button>
-          <button type="button" data-tour-stop="1" aria-pressed="false" aria-label="Stop 1. One direction is enough">1</button>
-          <button type="button" data-tour-stop="2" aria-pressed="false" aria-label="Stop 2. Two directions make a surface">2</button>
-          <button type="button" data-tour-stop="3" aria-pressed="false" aria-label="Stop 3. Depth can hide structure">3</button>
-          <button type="button" data-tour-stop="4" aria-pressed="false" aria-label="Stop 4. Time belongs to spacetime">4</button>
-          <button type="button" data-tour-stop="5" aria-pressed="false" aria-label="Stop 5. Alternative futures can be represented">5</button>
-          <button type="button" data-tour-stop="6" aria-pressed="false" aria-label="Stop 6. Existence and access are separate">6</button>
-          <button type="button" data-tour-stop="7" aria-pressed="false" aria-label="Stop 7. A library of candidate laws">7</button>
-          <button type="button" data-tour-stop="8" aria-pressed="false" aria-label="Stop 8. A network needs a transition rule">8</button>
-          <button type="button" data-tour-stop="9" aria-pressed="false" aria-label="Stop 9. Changing laws means changing the model">9</button>
-          <button type="button" data-tour-stop="10" aria-pressed="false" aria-label="Stop 10. A single readout can hide many states">10</button>
+          <button type="button" data-tour-stop="0" aria-pressed="true" aria-label="Stop 0. A point has no direction"><span>0</span><small>Point</small></button>
+          <button type="button" data-tour-stop="1" aria-pressed="false" aria-label="Stop 1. One direction is enough"><span>1</span><small>Line</small></button>
+          <button type="button" data-tour-stop="2" aria-pressed="false" aria-label="Stop 2. Two directions make a surface"><span>2</span><small>Plane</small></button>
+          <button type="button" data-tour-stop="3" aria-pressed="false" aria-label="Stop 3. Depth can hide structure"><span>3</span><small>Space</small></button>
+          <button type="button" data-tour-stop="4" aria-pressed="false" aria-label="Stop 4. Time belongs to spacetime"><span>4</span><small>Time</small></button>
+          <button type="button" data-tour-stop="5" aria-pressed="false" aria-label="Stop 5. Alternative futures can be represented"><span>5</span><small>Futures</small></button>
+          <button type="button" data-tour-stop="6" aria-pressed="false" aria-label="Stop 6. Existence and access are separate"><span>6</span><small>Access</small></button>
+          <button type="button" data-tour-stop="7" aria-pressed="false" aria-label="Stop 7. A library of candidate laws"><span>7</span><small>Vacua</small></button>
+          <button type="button" data-tour-stop="8" aria-pressed="false" aria-label="Stop 8. A network needs a transition rule"><span>8</span><small>Network</small></button>
+          <button type="button" data-tour-stop="9" aria-pressed="false" aria-label="Stop 9. Changing laws means changing the model"><span>9</span><small>Laws</small></button>
+          <button type="button" data-tour-stop="10" aria-pressed="false" aria-label="Stop 10. A single readout can hide many states"><span>10</span><small>Readout</small></button>
         </div>
       </fieldset>
       <div class="dimension-stage-heading">
-        <p class="topo-label" id="dimension-stage-category"></p>
-        <h3 id="dimension-stage-title"></h3>
+        <div class="dimension-stage-copy">
+          <p class="topo-label" id="dimension-stage-category"></p>
+          <h3 id="dimension-stage-title"></h3>
+          <p id="dimension-gallery-question" hidden></p>
+        </div>
+        <figure id="dimension-gallery-art" class="dimension-gallery-art" hidden>
+          <button type="button" id="dimension-art-open" aria-haspopup="dialog" aria-label="View the concept artwork at full size">
+            <img width="440" height="440" alt="" decoding="async">
+            <span aria-hidden="true">View artwork</span>
+          </button>
+          <figcaption>AI-generated concept artwork</figcaption>
+        </figure>
       </div>
+      <dialog id="dimension-art-dialog" aria-labelledby="dimension-art-dialog-title">
+        <div class="dimension-dialog-heading">
+          <h3 id="dimension-art-dialog-title">Concept artwork</h3>
+          <form method="dialog"><button type="submit" autofocus>Close</button></form>
+        </div>
+        <img alt="">
+      </dialog>
       <div class="beyond-instrument">
         <figure class="beyond-plot">
           <canvas id="dimension-tour-scene" width="760" height="370" role="img" aria-labelledby="dimension-scene-caption" aria-describedby="dimension-tour-readout"></canvas>
@@ -80,7 +97,7 @@
           <label for="dimension-tour-parameter"><span id="dimension-tour-label">Position</span><output for="dimension-tour-parameter"></output></label>
           <input id="dimension-tour-parameter" type="range" min="0" max="100" step="1" value="50">
           <div id="dimension-time-control" hidden>
-            <label for="dimension-sample-time">Sample time <output for="dimension-sample-time">8</output></label>
+            <label for="dimension-sample-time"><span id="dimension-time-label">Sample time</span><output for="dimension-sample-time">8</output></label>
             <input id="dimension-sample-time" type="range" min="0" max="8" step=".05" value="8">
           </div>
           <div class="portrait-presets dimension-presets">
