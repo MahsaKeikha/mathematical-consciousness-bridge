@@ -12,7 +12,7 @@ If accessible spacetime is embedded in a richer mathematical structure, which di
 
 | Investigation | Model | Scope |
 | --- | --- | --- |
-| Zero to Ten | A staged tour from coordinate geometry to alternative trajectories and observation models | Interactive models with explicit assumptions. |
+| Zero to Ten | A staged tour from coordinate geometry to alternative trajectories and observation models | Transcript-inspired comparisons with explicit assumptions. |
 | Four-dimensional portrait | Hopf circles and paired-state projections | Exact geometry and a visual essay on observer access. |
 | Observer accessibility atlas | Spectral flow, two-sector survival, and record discrimination versus joint visibility | Exact forward models under stated assumptions. |
 | Frontier experiment | Fixed-design optimal probing for a polynomial coefficient in the presence of unknown lower-order calibration | Exact information bound and bounded-bias power in the declared model. |
@@ -27,9 +27,9 @@ If accessible spacetime is embedded in a richer mathematical structure, which di
 
 ## Zero to Ten from story to research
 
-The numbered stops organize the chapter’s progression from coordinate geometry to observer access. Stops 5 to 10 examine distinct research questions about trajectories, couplings, and readouts.
+**Source.** User-supplied reading of the on-screen English subtitles for *The 10 Dimensions of the Universe*. The supplied transcript is approximate and contains a gap in the fifth segment. The website paraphrases its images and uses the sequence as an editorial structure. No attribution beyond the supplied title is assumed.
 
-| Stop | Conceptual example | Scientific status | Research interpretation |
+| Stop | Image from the subtitles | Scientific status | Research interpretation |
 | --- | --- | --- | --- |
 | 0 | A GPS marker | Geometry | A singleton has no independent local coordinate. The latitude and longitude of a GPS marker describe the surrounding map. Its dot is a symbol for a chosen point. |
 | 1 | A line through the point | Geometry | On a line, one coordinate locates a point. A circle is also one-dimensional because locally one coordinate suffices. Dimension describes the number of independent directions, while boundedness and topology are different properties. |
@@ -37,11 +37,11 @@ The numbered stops organize the chapter’s progression from coordinate geometry
 | 3 | Passing a sphere through a flat world | Geometry | A slice fixes a coordinate. A projection discards one. A moving sphere presents a growing and shrinking disk to a two-dimensional plane, while its orthogonal shadow can stay the same size. These are different measurements of the same object. |
 | 4 | Two travelers reunite with different ages | Established physics | Relativity joins three spatial coordinates and one time coordinate. A clock measures proper time along its worldline. Here an ideal traveler makes a symmetric round trip at constant speed on each leg with an instantaneous turnaround. The home clock is inertial. Gravity can also affect clock comparisons, but this example uses flat spacetime. |
 | 5 | A branching tree of choices | Decision model · Quantum interpretation | A tree is a useful model of counterfactual outcomes. A planned route, a stochastic trajectory and an Everettian branch have different physical meanings. Everettian branching concerns quantum states and decoherence. It supplies no fifth coordinate that records human choices. |
-| 6 | Two potential states connected by an interaction | Two-state quantum model | A model may contain several states while the observer has no operation that connects them. Here two effective quantum levels exchange an excitation only when a coupling is added. The transition rate depends on the interaction. The same model describes conventional coupled levels and gives no warrant for crossing into another life. |
+| 6 | Two realities you can supposedly step between | Two-state quantum model | A model may contain several states while the observer has no operation that connects them. Here two effective quantum levels exchange an excitation only when a coupling is added. The transition rate depends on the interaction. The same model describes conventional coupled levels and gives no warrant for crossing into another life. |
 | 7 | Books with different beginnings or rules | Toy landscape | Some theories admit several solutions or vacua with different effective physics. A potential with two minima illustrates why a theory can offer more than one configuration. It leaves open whether either configuration is realized elsewhere and how often. A landscape of vacua is different from a seventh spatial direction. |
 | 8 | Universes linked into a web | Classical transition model | Edges in a network assert a specific relationship. This model stipulates a symmetric probability of moving between two states at each step. A physical account of one universe giving rise to another needs its own dynamics and observations. A graph by itself supplies neither. |
 | 9 | Folding a sheet to rewrite the rules | Model comparison | A drawing can fold while preserving intrinsic geometry. By contrast, changing the parameter of a dynamical law changes its predictions. This example shows a family of decay curves. Observing only their shared starting point gives no information about which law generated the subsequent motion. |
-| 10 | Distinct states share one readout | String-theory context · Observation model | Perturbative superstring theory uses ten spacetime dimensions, conventionally nine spatial and one temporal. In familiar compactifications, six spatial dimensions are modeled as compact. The experiment models a many-to-one measurement. When gain vanishes, different states give one reading. The states themselves still differ. |
+| 10 | All possibilities converge to one point | String-theory context · Observation model | Perturbative superstring theory uses ten spacetime dimensions, conventionally nine spatial and one temporal. In familiar compactifications, six spatial dimensions are modeled as compact. The video’s return to a point can instead be made precise as a many-to-one measurement. When gain vanishes, different states give one reading. The states themselves still differ. |
 
 ### The hinge between alternatives and access
 
