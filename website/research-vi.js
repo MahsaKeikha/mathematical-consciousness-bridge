@@ -79,6 +79,66 @@ function normalCdf(z) {
 }
 
 const models = {
+  portrait(context, values) {
+    const angle = values["portrait-angle"] * Math.PI / 180;
+    const r = values["portrait-radius"];
+    const hidden = Math.sqrt(1 - r * r);
+    const {width, height} = context.canvas;
+    const scale = height * 0.41;
+    const project = (x, y, z, w) => [
+      width / 2 + scale * (x + .28 * z),
+      height / 2 - scale * (y * Math.cos(angle) + w * Math.sin(angle) - .24 * z),
+    ];
+    const trace = (points) => {
+      context.beginPath();
+      context.moveTo(...points[0]);
+      points.slice(1).forEach((point) => context.lineTo(...point));
+      context.stroke();
+    };
+
+    const background = context.createRadialGradient(width / 2, height / 2, 16, width / 2, height / 2, width * .57);
+    background.addColorStop(0, "#172448");
+    background.addColorStop(1, "#060b17");
+    context.fillStyle = background;
+    context.fillRect(0, 0, width, height);
+
+    for (let band = 1; band <= 7; band += 1) {
+      const latitude = band * Math.PI / 16;
+      const a = Math.cos(latitude);
+      const b = Math.sin(latitude);
+      for (let phase = 0; phase < 13; phase += 1) {
+        const offset = (phase + band / 7) * 2 * Math.PI / 13;
+        const points = Array.from({length: 85}, (_, index) => {
+          const t = index * 2 * Math.PI / 84;
+          return project(a * Math.cos(t), a * Math.sin(t), b * Math.cos(t + offset), b * Math.sin(t + offset));
+        });
+        context.lineWidth = 1;
+        context.strokeStyle = `hsla(${180 + 13 * band}, 94%, 72%, .30)`;
+        trace(points);
+      }
+    }
+
+    const upper = project(r, 0, 0, hidden);
+    const lower = project(r, 0, 0, -hidden);
+    context.strokeStyle = "#e7f6ff";
+    context.lineWidth = 1.3;
+    context.setLineDash([5, 5]);
+    trace([upper, lower]);
+    context.setLineDash([]);
+    [upper, lower].forEach(([x, y], index) => {
+      context.strokeStyle = index === 0 ? cyan : violet;
+      context.lineWidth = 2.5;
+      context.beginPath();
+      context.arc(x, y, index === 0 ? 5 : 9, 0, 2 * Math.PI);
+      context.stroke();
+    });
+
+    const separation = 2 * hidden * Math.abs(Math.sin(angle));
+    if (r === 1) return "The two states meet at the boundary of the projected ball. Their separation is 0.00 for every angle.";
+    if (separation < 1e-10) return `Two distinct states (hidden coordinates ±${format(hidden)}) · one identical readout · separation 0.00.`;
+    return `Two distinct states (hidden coordinates ±${format(hidden)}) · two readouts · projected separation ${format(separation)} coordinate units.`;
+  },
+
   atlas(context, values, lab) {
     const mode = values["atlas-mode"];
     const caption = lab.querySelector("#atlas-caption");
@@ -309,4 +369,12 @@ document.querySelectorAll("[data-model]").forEach((lab) => {
   }
   controls.forEach((control) => control.addEventListener("input", draw));
   draw();
+});
+
+document.querySelectorAll("[data-portrait-angle]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const angle = document.getElementById("portrait-angle");
+    angle.value = button.dataset.portraitAngle;
+    angle.dispatchEvent(new Event("input"));
+  });
 });

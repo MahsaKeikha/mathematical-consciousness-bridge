@@ -126,3 +126,47 @@
   color: var(--obs-muted);
   font-size: .81rem;
 }
+
+.portrait-art {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--obs-line);
+  border-radius: var(--obs-radius);
+  background: #0b1527;
+}
+.portrait-art img { aspect-ratio: 2.2; object-fit: cover; object-position: center 48%; }
+.portrait-art figcaption { color: var(--obs-muted); font-size: .78rem; }
+.portrait-intro { max-width: 75ch; padding-block: clamp(23px, 5vw, 52px) 8px; }
+.portrait-intro p, .portrait-questions p { color: var(--obs-muted); }
+.portrait-intro .portrait-lead {
+  font-size: clamp(1.22rem, 2.5vw, 1.85rem);
+  line-height: 1.4;
+  color: var(--obs-ink);
+}
+.portrait-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.beyond-page .portrait-presets button {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #546782;
+  color: var(--obs-ink);
+  background: #111f34;
+  cursor: pointer;
+  font-size: .86rem;
+}
+.portrait-presets button:is(:hover,:focus-visible) { outline: 2px solid var(--obs-accent); outline-offset: 2px; }
+.portrait-questions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.portrait-questions article {
+  padding: clamp(14px, 2.5vw, 24px);
+  background: var(--obs-panel);
+  border: 1px solid var(--obs-line);
+  border-radius: var(--obs-radius);
+}
+@media (max-width: 760px) {
+  .portrait-questions { grid-template-columns: 1fr; }
+  .portrait-art img { aspect-ratio: 1.4; object-position: 62% center; }
+}

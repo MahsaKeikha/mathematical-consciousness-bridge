@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Research VI explores higher-dimensional geometry, decoherence and conscious agency through ten interactive scientific models.">
+<meta name="description" content="Research VI explores higher-dimensional geometry, decoherence and conscious agency through eleven interactive scientific models.">
 <title>Research VI · Beyond Spacetime | Mathematical Consciousness Bridge</title>
 <link rel="stylesheet" href="scientific-observatory.css?v=compact-research">
 <link rel="stylesheet" href="research-v.css?v=reference-calibration">
-<link rel="stylesheet" href="research-vi.css?v=observer-atlas">
-<script src="research-vi.js?v=observer-atlas" defer></script>
+<link rel="stylesheet" href="research-vi.css?v=observer-portrait">
+<script src="research-vi.js?v=observer-portrait" defer></script>
 </head>
 <body class="research-landing obs-page topo-page beyond-page">
 <a class="platform-skip" href="#content">Skip to content</a>
@@ -26,18 +26,64 @@
       <p class="topo-label">Research VI · Proposed program</p>
       <h1 id="chapter-title">Beyond<br>Spacetime</h1>
       <p class="hero-lead">If other dimensions or worlds coexist with ours, what could a conscious observer ever discover about them?</p>
-      <div class="topo-actions"><a class="topo-action primary" href="#atlas">Explore the observer atlas</a><a class="topo-action" href="https://github.com/mahsakeikha/mathematical-consciousness-bridge/blob/main/docs/research_vi_beyond_spacetime.md">Read the research protocol</a></div>
+      <div class="topo-actions"><a class="topo-action primary" href="#portrait">Enter the four-dimensional portrait</a><a class="topo-action" href="https://github.com/mahsakeikha/mathematical-consciousness-bridge/blob/main/docs/research_vi_beyond_spacetime.md">Read the research protocol</a></div>
       <p class="byline">Mahsa Keikha</p>
     </div>
     <p class="art-credit">AI-generated concept illustration</p>
   </section>
   <nav class="topo-jumps beyond-jumps" aria-label="On this page">
-    <a href="#atlas">Observer atlas</a><a href="#frontier">Frontier experiment</a><a href="#dimensions">Dimensions</a><a href="#geometry">Geometry</a><a href="#architectures">Multiverse</a><a href="#decoherence">Decoherence</a><a href="#agency">Agency</a><a href="#trajectories">Trajectories</a><a href="#hypotheses">Experiments</a><a href="#accessibility">Open questions</a>
+    <a href="#portrait">Four-dimensional portrait</a><a href="#atlas">Observer atlas</a><a href="#frontier">Frontier experiment</a><a href="#dimensions">Dimensions</a><a href="#geometry">Geometry</a><a href="#architectures">Multiverse</a><a href="#decoherence">Decoherence</a><a href="#agency">Agency</a><a href="#trajectories">Trajectories</a><a href="#hypotheses">Experiments</a><a href="#accessibility">Open questions</a>
   </nav>
   <div class="beyond-intro">
-    <p>A spatial dimension, a quantum branch and a future reachable through action are different mathematical objects. Across ten investigations, this chapter asks what an observer can infer about each from the measurements and interventions available to them.</p>
+    <p>A spatial dimension, a quantum branch and a future reachable through action are different mathematical objects. Across eleven investigations, this chapter asks what an observer can infer about each from the measurements and interventions available to them.</p>
     <noscript><p>Enable JavaScript to run the interactive models. The explanations, equations and references are available below.</p></noscript>
   </div>
+
+  <section class="beyond-section beyond-portrait" id="portrait" aria-labelledby="portrait-title">
+    <figure class="portrait-art">
+      <img src="assets/research-vi/mind-portrait.webp" alt="A face woven from luminous optical filaments dissolves into overlapping geometric forms" width="1440" height="810" loading="lazy">
+      <figcaption>AI-generated concept artwork · Consciousness imagined as a structure seen from several angles</figcaption>
+    </figure>
+    <div class="portrait-intro">
+      <p class="topo-label">Concept artwork · Four-dimensional geometry</p>
+      <h2 id="portrait-title">The shape a mind leaves behind</h2>
+      <p class="portrait-lead">Suppose two worlds leave you with exactly the same memories. If every observation and every action also has the same consequences, what could it mean to say you live in one of them?</p>
+      <p>Start with a simpler mystery you can manipulate. A three-dimensional shadow can hide the difference between two points in four dimensions. Rotate the measurement and the two points can separate. The geometry is exact. The portrait asks what it would take to make an analogous distinction about an observer’s experience.</p>
+    </div>
+    <div class="beyond-instrument" data-model="portrait">
+      <figure class="beyond-plot">
+        <canvas width="760" height="460" role="img" aria-labelledby="portrait-caption" aria-describedby="portrait-readout"></canvas>
+        <figcaption id="portrait-caption">Sampled Hopf circles on a three-sphere in four coordinates. Cyan and violet markers are two hidden states that share one readout when the measurement angle is zero.</figcaption>
+      </figure>
+      <div class="instrument-controls">
+        <label for="portrait-angle">Measurement angle (degrees) <output for="portrait-angle">0</output></label>
+        <input id="portrait-angle" type="range" min="0" max="180" step="1" value="0">
+        <label for="portrait-radius">Shared coordinate r <output for="portrait-radius">0.45</output></label>
+        <input id="portrait-radius" type="range" min="0" max="1" step=".01" value=".45">
+        <div class="portrait-presets">
+          <button type="button" data-portrait-angle="0">Merge the shadows</button>
+          <button type="button" data-portrait-angle="90">Reveal the difference</button>
+        </div>
+        <p class="instrument-equation">Readout = (r, ±√(1−r²) sin θ, 0)</p>
+        <p id="portrait-readout" class="beyond-readout" aria-live="polite" aria-atomic="true"></p>
+      </div>
+    </div>
+    <div class="portrait-questions">
+      <article>
+        <h3>The unwritten memory</h3>
+        <p>Two observers agree on everything they can remember, but their environments hold different records of the past. At what point does a new measurement change what each observer knows about their own history?</p>
+      </article>
+      <article>
+        <h3>The two futures</h3>
+        <p>Two future models give the same forecasts if you stay still. One predicts a different outcome if you act. Their disagreement is invisible in the forecast and visible in the consequences.</p>
+      </article>
+      <article>
+        <h3>The map of a mind</h3>
+        <p>A model needs ten coordinates to predict a person’s reports. What would show that those coordinates describe something about experience itself, beyond what they explain about memory, attention, and behavior?</p>
+      </article>
+    </div>
+    <p class="beyond-source"><a href="https://github.com/MahsaKeikha/mathematical-consciousness-bridge/blob/main/docs/research_vi_beyond_spacetime.md#the-shape-a-mind-leaves-behind">Geometry, derivation, and proposed tests</a></p>
+  </section>
 
   <section class="beyond-section beyond-atlas" id="atlas" aria-labelledby="atlas-title">
     <div class="beyond-feature">

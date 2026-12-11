@@ -12,6 +12,7 @@ If accessible spacetime is embedded in a richer mathematical structure, which di
 
 | Investigation | Model | Scope |
 | --- | --- | --- |
+| Four-dimensional portrait | Hopf circles and paired-state projections | Exact geometry and a visual essay on observer access. |
 | Observer accessibility atlas | Spectral flow, two-sector survival, and record discrimination versus joint visibility | Exact forward models under stated assumptions. |
 | Frontier experiment | Fixed-design optimal probing for a polynomial coefficient in the presence of unknown lower-order calibration | Exact information bound and bounded-bias power in the declared model. |
 | Dimension explorer | Rotate vertices and edges of the Euclidean n-cube in the plane of the first and last coordinates and project onto the first two coordinates | Projection geometry for 1D to 10D. Relativistic causality requires a separate spacetime metric. |
@@ -22,6 +23,24 @@ If accessible spacetime is embedded in a richer mathematical structure, which di
 | Trajectory optimization | Scalar integrator, quadratic terminal loss, quadratic effort, additive independent noise | Comparison of feedback and a fixed action sequence with identical disturbances. |
 | Falsifiability | One-sided Gaussian z-test with known variance and a declared 5% false-positive rate | Power conditional on the model. Equal readout distributions cannot identify a mechanism. |
 | Accessibility | Controlled Gaussian discrimination with a shared observation variance | An analytic example of how a probe can break passive observational equivalence. |
+
+## The shape a mind leaves behind
+
+The portrait is a visual essay about incomplete observation. Its geometry models an observer's measurements. Extending it to consciousness requires an independent account connecting mathematical state variables to experience, reports, or other defined observables.
+
+### Geometry of the portrait
+
+The curves are sampled fibers of the Hopf fibration. In complex coordinates, a unit vector (a, b) in C² traces a fiber as it is multiplied by exp(it). The ratio b/a remains fixed where a is nonzero. The display chooses different magnitudes and relative phases and draws these circles after a rotation and projection. The lines belong to a unit three-sphere in four real coordinates. The rendering uses a fixed oblique view to draw the three retained coordinates on a flat screen.
+
+Take the paired states s± = (r, 0, 0, ±√(1−r²)) for 0 ≤ r ≤ 1. Omitting the fourth coordinate gives both states the same measurement (r, 0, 0). Rotate in the plane of the second and fourth coordinates by θ and retain the first three coordinates. The new readings are (r, ±√(1−r²) sin θ, 0), separated by 2√(1−r²)|sin θ|. At r = 1 the states already coincide. At θ = 0 or π, the distinct interior states remain aliased. The same algebra also describes two conventional state variables mixed by a sensor, so the result cannot identify the physical origin of a hidden coordinate.
+
+### From the artwork to a study
+
+- **Unwritten memory.** Compare observer models that fit the same memory report before access to an independently stored record is randomized. Test whether they predict different updates afterward.
+- **Two futures.** Fit two transition models to identical passive trajectories. Hold out a specified intervention and score the competing post-intervention predictions against new data.
+- **Map of a mind.** Compare state representations with different dimensionalities using equally calibrated prediction protocols and out-of-sample reports. Test whether the additional coordinates predict anything after matching observable task demands and accounting for attention, memory, and behavioral performance.
+
+If two models give the same conditional law for every available measurement under every allowed intervention, these observations leave the models equivalent. A new measurement helps only when their predictions for it differ. That is an operational limit on the study, while questions of personal identity and subjective experience require additional assumptions.
 
 ## Observer accessibility atlas
 
