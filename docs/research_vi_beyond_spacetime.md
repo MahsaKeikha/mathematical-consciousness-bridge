@@ -12,6 +12,7 @@ If accessible spacetime is embedded in a richer mathematical structure, which di
 
 | Investigation | Model | Scope |
 | --- | --- | --- |
+| Observer accessibility atlas | Spectral flow, two-sector survival, and record discrimination versus joint visibility | Exact forward models under stated assumptions. |
 | Frontier experiment | Fixed-design optimal probing for a polynomial coefficient in the presence of unknown lower-order calibration | Exact information bound and bounded-bias power in the declared model. |
 | Dimension explorer | Rotate vertices and edges of the Euclidean n-cube in the plane of the first and last coordinates and project onto the first two coordinates | Projection geometry for 1D to 10D. Relativistic causality requires a separate spacetime metric. |
 | Geometry laboratory | Product model M₄ × K₆ with the scalar mass spectrum of one flat compact circle as a worked example | Geometry can enter effective observables. Detector ceiling is idealized. |
@@ -21,6 +22,32 @@ If accessible spacetime is embedded in a richer mathematical structure, which di
 | Trajectory optimization | Scalar integrator, quadratic terminal loss, quadratic effort, additive independent noise | Comparison of feedback and a fixed action sequence with identical disturbances. |
 | Falsifiability | One-sided Gaussian z-test with known variance and a declared 5% false-positive rate | Power conditional on the model. Equal readout distributions cannot identify a mechanism. |
 | Accessibility | Controlled Gaussian discrimination with a shared observation variance | An analytic example of how a probe can break passive observational equivalence. |
+
+## Observer accessibility atlas
+
+The atlas places three forward models side by side. A common operational question ties them together. Which preparations, interventions and measurements would yield a different distribution of records under two rival accounts? This borrows the distinction between classes of multiverse proposals from [Tegmark](https://arxiv.org/abs/astro-ph/0302131). The models below make predictions for specified laboratory observables.
+
+### Compact geometry and spectral flow
+
+A complex field obeying φ(y + 2πR) = exp(2πiα)φ(y) has Fourier wave numbers (n + α)/R for integer n. In natural units and in the flat product-space model, the effective masses are mₙ = √(m₀² + (n + α)²/R²). The lab fixes m₀ = 0.4 and draws the five labeled modes from n = −2 through n = +2. At α = 1/2 the n = 0 and n = −1 modes coincide. The entire spectrum is periodic under α ↦ α + 1 because this shift permutes the integer mode labels.
+
+The research target is joint identification from controlled spectra. Fit lines as a function of boundary phase, propagate finite resolution and noise, and compare predictions under rival geometries and conventional internal-mode models. A fixed spectrum alone can be reproduced by an internal oscillator tower. If a rival reproduces all measured responses to the available twists, the spectrum leaves the rival geometries equivalent for that experiment. A physical extra dimension further requires a theory that explains how the boundary phase is generated or controlled.
+
+### Coexisting sectors and visible survival
+
+Let the effective Hamiltonian in a declared two-state subspace be the real matrix with rows (0,g) and (g,Δ), in units with ℏ = 1. Prepare the first state. After subtracting half the trace, the residual Hamiltonian squares to (Δ² + 4g²)I/4. Exponentiating gives the transfer probability
+
+    P₂(t) = [4g²/(Δ² + 4g²)] sin²(t √(Δ² + 4g²)/2).
+
+At g = 0 the second sector is inaccessible under this preparation and visible-population readout, and P₂(t) = 0 including the degenerate case Δ = 0. At Δ = 0 and g ≠ 0, transfer reaches unity at t = π/(2|g|). The same Hamiltonian can describe two conventional levels. Distinguishing that realization from a bulk-mediated interaction would require additional predictions, for example a calibrated dependence of g on an independently varied geometric control.
+
+### Records, coherence and conscious access
+
+Let equally weighted branches correlate a system label with a product of twelve pure environment fragments. The magnitude of the overlap of the two conditional states of any one fragment is s. The two conditional states on k accessible fragments then have overlap magnitude sᵏ. For equal prior probabilities, the Helstrom measurement on those fragments correctly identifies the branch record with probability (1 + √(1 − s²ᵏ))/2. At k = 0 the success probability is 1/2.
+
+For a separate interference experiment, retain the system and the same k fragments and trace out the remaining fragments. Partial trace multiplies the off-diagonal branch term by the overlap of the discarded conditional states. The two retained branch vectors are orthogonal because they include distinct system labels. An ideal joint recombination measurement in their span achieves fringe visibility s^(12−k). At k = 12 this ideal visibility is one. The guessing and interference curves describe distinct measurement choices. The product assumption makes the account tractable. Correlated, mixed records and imperfect joint control are explicit extensions. See [Chefles on quantum state discrimination](https://doi.org/10.1080/00107510010002599) and [Schlosshauer on decoherence](https://doi.org/10.1103/RevModPhys.76.1267).
+
+The consciousness research question is whether access to a physically encoded variable changes independently measured report or inference when ordinary sensory cues, action, and confidence are controlled. Randomize access to an encoded variable, match the observable task demands, and predeclare what change in out-of-sample report accuracy each model predicts. A higher-dimensional claim requires an independently supported physical account of the encoded variable and a prediction that survives comparison with conventional information channels. A mathematical state space can have many dimensions even when its physical implementation has ordinary spatial geometry.
 
 ## Interventional accessibility benchmark
 

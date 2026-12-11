@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Research VI explores higher-dimensional geometry, decoherence and conscious agency through nine interactive scientific models.">
+<meta name="description" content="Research VI explores higher-dimensional geometry, decoherence and conscious agency through ten interactive scientific models.">
 <title>Research VI · Beyond Spacetime | Mathematical Consciousness Bridge</title>
 <link rel="stylesheet" href="scientific-observatory.css?v=compact-research">
 <link rel="stylesheet" href="research-v.css?v=reference-calibration">
-<link rel="stylesheet" href="research-vi.css?v=optimal-probes">
-<script src="research-vi.js?v=optimal-probes" defer></script>
+<link rel="stylesheet" href="research-vi.css?v=observer-atlas">
+<script src="research-vi.js?v=observer-atlas" defer></script>
 </head>
 <body class="research-landing obs-page topo-page beyond-page">
 <a class="platform-skip" href="#content">Skip to content</a>
@@ -25,19 +25,85 @@
     <div class="beyond-hero-copy">
       <p class="topo-label">Research VI · Proposed program</p>
       <h1 id="chapter-title">Beyond<br>Spacetime</h1>
-      <p class="hero-lead">What could a conscious observer discover if the universe had dimensions it could never see directly?</p>
-      <div class="topo-actions"><a class="topo-action primary" href="#frontier">Run the frontier experiment</a><a class="topo-action" href="https://github.com/mahsakeikha/mathematical-consciousness-bridge/blob/main/docs/research_vi_beyond_spacetime.md">Read the research protocol</a></div>
+      <p class="hero-lead">If other dimensions or worlds coexist with ours, what could a conscious observer ever discover about them?</p>
+      <div class="topo-actions"><a class="topo-action primary" href="#atlas">Explore the observer atlas</a><a class="topo-action" href="https://github.com/mahsakeikha/mathematical-consciousness-bridge/blob/main/docs/research_vi_beyond_spacetime.md">Read the research protocol</a></div>
       <p class="byline">Mahsa Keikha</p>
     </div>
     <p class="art-credit">AI-generated concept illustration</p>
   </section>
   <nav class="topo-jumps beyond-jumps" aria-label="On this page">
-    <a href="#frontier">Frontier experiment</a><a href="#dimensions">Dimensions</a><a href="#geometry">Geometry</a><a href="#architectures">Multiverse</a><a href="#decoherence">Decoherence</a><a href="#agency">Agency</a><a href="#trajectories">Trajectories</a><a href="#hypotheses">Experiments</a><a href="#accessibility">Open questions</a>
+    <a href="#atlas">Observer atlas</a><a href="#frontier">Frontier experiment</a><a href="#dimensions">Dimensions</a><a href="#geometry">Geometry</a><a href="#architectures">Multiverse</a><a href="#decoherence">Decoherence</a><a href="#agency">Agency</a><a href="#trajectories">Trajectories</a><a href="#hypotheses">Experiments</a><a href="#accessibility">Open questions</a>
   </nav>
   <div class="beyond-intro">
-    <p>A spatial dimension, a quantum branch and a future reachable through action are different mathematical objects. Across nine investigations, this chapter asks what an observer can infer about each from the measurements and interventions available to them.</p>
+    <p>A spatial dimension, a quantum branch and a future reachable through action are different mathematical objects. Across ten investigations, this chapter asks what an observer can infer about each from the measurements and interventions available to them.</p>
     <noscript><p>Enable JavaScript to run the interactive models. The explanations, equations and references are available below.</p></noscript>
   </div>
+
+  <section class="beyond-section beyond-atlas" id="atlas" aria-labelledby="atlas-title">
+    <div class="beyond-feature">
+      <figure class="beyond-art">
+        <img src="assets/research-vi/observer-atlas.webp" alt="A scientist faces a luminous compact ring, parallel membranes and a cloud of photon records in a vast observatory" width="1200" height="675">
+        <figcaption>AI-generated concept illustration</figcaption>
+      </figure>
+      <div class="beyond-copy">
+        <p class="topo-label">Three models · Three meanings of access</p>
+        <h2 id="atlas-title">How much of reality can an observer recover?</h2>
+        <p>Imagine three laboratories. In the first, an unseen circle changes a particle’s spectrum. In the second, a hidden sector can exchange an excitation with a visible one. In the third, a quantum record is scattered across the environment. Each laboratory gives the observer a different way to ask whether something beyond their immediate view is physically accessible.</p>
+        <p class="beyond-source"><a href="https://arxiv.org/abs/astro-ph/0302131">Tegmark · Parallel Universes</a> · <a href="https://github.com/MahsaKeikha/mathematical-consciousness-bridge/blob/main/docs/research_vi_beyond_spacetime.md#observer-accessibility-atlas">Derivations and research protocol</a></p>
+      </div>
+    </div>
+    <div class="beyond-instrument" data-model="atlas">
+      <figure class="beyond-plot">
+        <canvas width="760" height="320" role="img" aria-labelledby="atlas-caption" aria-describedby="atlas-readout"></canvas>
+        <figcaption id="atlas-caption">Spectral flow of five momentum modes. Violet dots show the spectrum at the selected twist.</figcaption>
+      </figure>
+      <div class="instrument-controls">
+        <label for="atlas-mode">Choose a physical model</label>
+        <select id="atlas-mode">
+          <option value="0">A hidden spatial circle</option>
+          <option value="1">Two coexisting sectors</option>
+          <option value="2">A distributed quantum record</option>
+        </select>
+        <fieldset data-atlas-controls="0">
+          <legend>Change the geometry and boundary phase</legend>
+          <label for="atlas-radius">Compact radius R <output for="atlas-radius">1.25</output></label>
+          <input id="atlas-radius" type="range" min=".5" max="3" step=".05" value="1.25">
+          <label for="atlas-twist">Boundary twist α (turns) <output for="atlas-twist">0.5</output></label>
+          <input id="atlas-twist" type="range" min="0" max="1" step=".01" value=".5">
+        </fieldset>
+        <fieldset data-atlas-controls="1" hidden>
+          <legend>Change how the sectors interact</legend>
+          <label for="atlas-link">Coupling g <output for="atlas-link">0.5</output></label>
+          <input id="atlas-link" type="range" min="0" max="1" step=".01" value=".5">
+          <label for="atlas-gap">Detuning Δ <output for="atlas-gap">0</output></label>
+          <input id="atlas-gap" type="range" min="0" max="3" step=".05" value="0">
+        </fieldset>
+        <fieldset data-atlas-controls="2" hidden>
+          <legend>Choose how much of the record is accessible</legend>
+          <label for="atlas-overlap">Single-fragment overlap s <output for="atlas-overlap">0.72</output></label>
+          <input id="atlas-overlap" type="range" min="0" max="1" step=".01" value=".72">
+          <label for="atlas-fragments">Accessible fragments k of 12 <output for="atlas-fragments">6</output></label>
+          <input id="atlas-fragments" type="range" min="0" max="12" step="1" value="6">
+        </fieldset>
+        <p id="atlas-readout" class="beyond-readout" aria-live="polite" aria-atomic="true"></p>
+      </div>
+    </div>
+    <div class="beyond-proof-grid">
+      <details open>
+        <summary>Hidden geometry · A dimension can leave a spectral fingerprint</summary>
+        <p>A complex field on a flat circle of radius R can acquire a phase 2πα on going around the circle. In natural units its mode masses satisfy mₙ² = m₀² + (n + α)²/R². At half a turn, the two lightest momentum modes meet. A full turn restores the complete spectrum by relabeling the modes. An engineered spectrum in a lower-dimensional model can reproduce the same measured lines. A geometric interpretation needs additional predictions, such as how the lines shift together when the phase changes.</p>
+      </details>
+      <details>
+        <summary>Coexisting sectors · A connection is measurable only through its effects</summary>
+        <p>The model permits an excitation to move between two orthogonal sectors. At zero coupling, every measurement of the initially occupied sector agrees with the isolated model for the declared preparation. With coupling, its survival probability oscillates. An ordinary pair of coupled levels gives the same curve. Calling one level a universe adds a physical hypothesis that would need independent evidence. Geometric branes, Everettian branches, and a landscape of candidate vacua each use a different meaning of coexistence.</p>
+      </details>
+      <details>
+        <summary>Conscious access · An observer can inherit a record without inheriting its coherence</summary>
+        <p>In this model, twelve environmental fragments each carry information about the same record with single-fragment overlap s. Access to k fragments gives optimum record-guessing probability (1 + √(1 − s²ᵏ))/2. Tracing out the others leaves visibility s¹²⁻ᵏ for a joint interference measurement in the retained branch subspace. For some settings, the record is already easy to identify while interference is weak. This models physical access to information. A theory of conscious experience needs a separate link between that information and reports or other independently defined observables.</p>
+        <p><a href="https://doi.org/10.1080/00107510010002599">Chefles · Quantum state discrimination</a> · <a href="https://doi.org/10.1103/RevModPhys.76.1267">Schlosshauer · Decoherence</a></p>
+      </details>
+    </div>
+  </section>
 
   <section class="beyond-section beyond-frontier" id="frontier" aria-labelledby="frontier-title">
     <div class="beyond-feature">

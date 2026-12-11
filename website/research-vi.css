@@ -113,3 +113,16 @@
 }
 .beyond-proof-grid summary { cursor: pointer; color: var(--obs-accent); font-weight: 650; }
 .beyond-proof-grid p { max-width: 84ch; color: var(--obs-muted); }
+
+.beyond-atlas fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.beyond-atlas legend {
+  padding: 0;
+  margin-bottom: 10px;
+  color: var(--obs-muted);
+  font-size: .81rem;
+}

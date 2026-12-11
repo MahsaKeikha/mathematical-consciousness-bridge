@@ -79,6 +79,54 @@ function normalCdf(z) {
 }
 
 const models = {
+  atlas(context, values, lab) {
+    const mode = values["atlas-mode"];
+    const caption = lab.querySelector("#atlas-caption");
+    lab.querySelectorAll("[data-atlas-controls]").forEach((group) => {
+      group.hidden = Number(group.dataset.atlasControls) !== mode;
+    });
+
+    if (mode === 0) {
+      const radius = values["atlas-radius"];
+      const twist = values["atlas-twist"];
+      const mass = (n, alpha) => Math.hypot(0.4, (n + alpha) / radius);
+      const plot = chart(context, [0, 1], [0, 1.05 * mass(2, 1)], "Boundary twist α (turns)", "Effective mass");
+      [-2, -1, 0, 1, 2].forEach((n) => {
+        plot.line(sampled(0, 1, (alpha) => mass(n, alpha)), cyan);
+        plot.dot(twist, mass(n, twist), violet);
+      });
+      const lightest = Math.min(mass(-1, twist), mass(0, twist));
+      caption.textContent = "Spectral flow of five labeled momentum modes. Violet dots mark the selected twist. The full mode spectrum is periodic, although this displayed subset has edges.";
+      return `Lightest mass ${format(lightest)} · n = 0 and n = −1 mass difference ${format(Math.abs(mass(0, twist) - mass(-1, twist)))}.`;
+    }
+
+    if (mode === 1) {
+      const coupling = values["atlas-link"];
+      const delta = values["atlas-gap"];
+      const frequency = Math.hypot(2 * coupling, delta);
+      const amplitude = coupling === 0 ? 0 : (2 * coupling / frequency) ** 2;
+      const transfer = (time) => amplitude * Math.sin(frequency * time / 2) ** 2;
+      const plot = chart(context, [0, 12], [0, 1], "Time (model units)", "Probability");
+      plot.line(sampled(0, 12, (time) => 1 - transfer(time)), cyan);
+      plot.line(sampled(0, 12, transfer), violet);
+      plot.line([[0, 1], [12, 1]], gray, 1.5, [5, 5]);
+      caption.textContent = "Cyan is survival in the visible sector, violet is transfer to the other sector, and the dashed reference shows an isolated visible sector.";
+      return `Peak possible transfer ${format(amplitude)} · visible-sector survival at time 12 is ${format(1 - transfer(12))}. An ordinary pair of coupled levels yields the same probabilities.`;
+    }
+
+    const overlap = values["atlas-overlap"];
+    const accessible = values["atlas-fragments"];
+    const guess = (k) => (1 + Math.sqrt(1 - overlap ** (2 * k))) / 2;
+    const visibility = (k) => overlap ** (12 - k);
+    const plot = chart(context, [0, 12], [0, 1], "Accessible environmental fragments", "Probability or visibility");
+    plot.line(sampled(0, 12, guess, 12), cyan);
+    plot.line(sampled(0, 12, visibility, 12), violet);
+    plot.dot(accessible, guess(accessible), cyan);
+    plot.dot(accessible, visibility(accessible), violet);
+    caption.textContent = "Cyan shows optimum record discrimination using the accessible fragments. Violet shows visibility in a distinct experiment that coherently measures the system and those fragments together.";
+    return `Using ${accessible} fragments · optimal record guessing ${(100 * guess(accessible)).toFixed(1)}% · joint interference visibility ${format(visibility(accessible))}.`;
+  },
+
   frontier(context, values) {
     const degree = values["frontier-degree"];
     const count = 2 * degree * values["frontier-blocks"];
@@ -250,7 +298,7 @@ document.querySelectorAll("[data-model]").forEach((lab) => {
     lab.querySelectorAll("output").forEach((output) => {
       output.value = values[output.htmlFor.value];
     });
-    readout.textContent = models[lab.dataset.model](context, values);
+    readout.textContent = models[lab.dataset.model](context, values, lab);
   };
   if (lab.dataset.model === "dimensions") {
     const dimension = lab.querySelector("#n");
