@@ -2,7 +2,7 @@
 
 **Mathematical Consciousness Bridge · Proposed research program**
 
-[Interactive chapter](https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-vi.html)
+Mahsa Keikha · [Interactive chapter](https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-vi.html)
 
 ## Abstract
 
