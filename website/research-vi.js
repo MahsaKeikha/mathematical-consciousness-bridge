@@ -1,0 +1,236 @@
+"use strict";
+
+const cyan = "#95f1f1";
+const violet = "#c6acff";
+const gray = "#8b9db8";
+const format = (number) => number.toFixed(2);
+const sampled = (min, max, fn, count = 100) => Array.from({ length: count + 1 }, (_, index) => {
+  const x = min + (max - min) * index / count;
+  return [x, fn(x, index)];
+});
+
+function chart(context, xRange, yRange, xLabel, yLabel, square = false) {
+  const { width, height } = context.canvas;
+  const top = 38;
+  const bottom = height - 52;
+  const left = square ? (width - (bottom - top)) / 2 : 58;
+  const right = square ? width - left : width - 26;
+  const x = (value) => left + (value - xRange[0]) / (xRange[1] - xRange[0]) * (right - left);
+  const y = (value) => bottom - (value - yRange[0]) / (yRange[1] - yRange[0]) * (bottom - top);
+  context.fillStyle = "#0b1527";
+  context.fillRect(0, 0, width, height);
+  context.font = "15px system-ui, sans-serif";
+  context.fillStyle = "#b6c5d9";
+  context.textAlign = "left";
+  context.fillText(yLabel, left, 23);
+  context.strokeStyle = "#283a52";
+  context.lineWidth = 1;
+  context.beginPath();
+  for (let index = 0; index <= 4; index += 1) {
+    const xValue = xRange[0] + index * (xRange[1] - xRange[0]) / 4;
+    const yValue = yRange[0] + index * (yRange[1] - yRange[0]) / 4;
+    context.moveTo(x(xValue), top);
+    context.lineTo(x(xValue), bottom);
+    context.moveTo(left, y(yValue));
+    context.lineTo(right, y(yValue));
+    context.textAlign = "right";
+    context.fillText(Number(yValue.toFixed(2)), left - 8, y(yValue) + 5);
+    context.textAlign = "center";
+    context.fillText(Number(xValue.toFixed(2)), x(xValue), bottom + 19);
+  }
+  context.stroke();
+  context.fillText(xLabel, (left + right) / 2, height - 9);
+
+  return {
+    line(points, color, weight = 2.5, dash = []) {
+      context.strokeStyle = color;
+      context.lineWidth = weight;
+      context.setLineDash(dash);
+      context.beginPath();
+      points.forEach(([a, b], index) => {
+        if (index === 0) context.moveTo(x(a), y(b));
+        else context.lineTo(x(a), y(b));
+      });
+      context.stroke();
+      context.setLineDash([]);
+    },
+    dot(a, b, color) {
+      context.fillStyle = color;
+      context.beginPath();
+      context.arc(x(a), y(b), 5, 0, 2 * Math.PI);
+      context.fill();
+    },
+  };
+}
+
+function normalDraws(count, seed) {
+  const uniform = () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return (seed + 1) / 4294967297;
+  };
+  return Array.from({ length: count }, () => Math.sqrt(-2 * Math.log(uniform())) * Math.cos(2 * Math.PI * uniform()));
+}
+
+function normalCdf(z) {
+  const t = 1 / (1 + 0.2316419 * Math.abs(z));
+  const tail = Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI) *
+    t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+  return z >= 0 ? 1 - tail : tail;
+}
+
+const models = {
+  dimensions(context, { n, angle }) {
+    const radians = angle * Math.PI / 180;
+    const vertices = 2 ** n;
+    const point = (vertex) => {
+      const axis = (index) => (vertex & (1 << index)) ? 1 : -1;
+      const horizontal = n === 1 ? axis(0) : axis(0) * Math.cos(radians) + axis(n - 1) * Math.sin(radians);
+      const vertical = n === 1 ? 0 : n === 2
+        ? -axis(0) * Math.sin(radians) + axis(1) * Math.cos(radians) : axis(1);
+      return [horizontal, vertical];
+    };
+    const plot = chart(context, [-2, 2], [-2, 2], "Projected coordinate 1", "Projected coordinate 2", true);
+    const edges = new Map();
+    for (let vertex = 0; vertex < vertices; vertex += 1) {
+      for (let axis = 0; axis < n; axis += 1) {
+        if (vertex & (1 << axis)) continue;
+        const edge = [point(vertex), point(vertex | (1 << axis))];
+        const key = edge.map((pair) => pair.map((value) => value.toFixed(6)).join(",")).sort().join("|");
+        edges.set(key, edge);
+      }
+    }
+    edges.forEach((edge) => plot.line(edge, "#477f9b", 1.5));
+    const tracked = [point(0), point(1 << (n - 1))];
+    plot.line(tracked, violet, 3);
+    tracked.forEach(([x, y]) => plot.dot(x, y, cyan));
+    const separation = Math.hypot(tracked[0][0] - tracked[1][0], tracked[0][1] - tracked[1][1]);
+    return `${vertices} original vertices · ${n * vertices / 2} original edges · tracked projected separation ${format(separation)} of 2.00 coordinate units.`;
+  },
+
+  geometry(context, { radius, threshold }) {
+    const masses = sampled(0, 8, (n) => Math.hypot(0.4, n / radius), 8);
+    const plot = chart(context, [0, 8], [0, 28], "Mode number n", "Effective mass");
+    plot.line([[0, threshold], [8, threshold]], violet, 2, [4, 4]);
+    masses.forEach(([n, mass]) => {
+      const color = mass <= threshold ? cyan : gray;
+      plot.line([[n, 0], [n, mass]], color);
+      plot.dot(n, mass, color);
+    });
+    const visible = masses.filter(([, mass]) => mass <= threshold).length;
+    return `${visible} of the 9 plotted mass levels lie below or at the ceiling. First excited mass ${format(masses[1][1])}.`;
+  },
+
+  architectures(context, { architecture, setting }) {
+    if (architecture === 0) {
+      const attenuation = 0.25 + 2.75 * setting;
+      const curve = (distance) => Math.exp(-attenuation * distance);
+      const plot = chart(context, [0, 4], [0, 1], "Separation d", "Illustrative transfer");
+      plot.line(sampled(0, 4, curve), cyan);
+      plot.dot(2, curve(2), violet);
+      return `Attenuation κ = ${format(attenuation)}. Assumed shared-field transfer at d = 2 is ${format(curve(2))}.`;
+    }
+    if (architecture === 1) {
+      const curve = (phase) => (1 + setting * Math.cos(phase * Math.PI / 180)) / 2;
+      chart(context, [0, 360], [0, 1], "Phase (degrees)", "Outcome probability").line(sampled(0, 360, curve), cyan);
+      return `Environmental overlap and fringe visibility are both ${format(setting)} in this model.`;
+    }
+    const tilt = 1.6 * (setting - 0.5);
+    const potential = (q) => (q * q - 1) ** 2 + tilt * q;
+    chart(context, [-1.6, 1.6], [-1.5, 4.5], "Configuration q", "Potential V(q)").line(sampled(-1.6, 1.6, potential), cyan);
+    return `Tilt b = ${format(tilt)}. Potential at q = −1 is ${format(potential(-1))} and at q = +1 is ${format(potential(1))}.`;
+  },
+
+  decoherence(context, { overlap, phase }) {
+    const probability = (degrees) => (1 + overlap * Math.cos(degrees * Math.PI / 180)) / 2;
+    const plot = chart(context, [0, 360], [0, 1], "Phase (degrees)", "P(+) in interference basis");
+    plot.line(sampled(0, 360, probability), cyan);
+    plot.dot(phase, probability(phase), violet);
+    return `P(+) = ${format(probability(phase))} · fringe visibility = ${format(overlap)} · populations in the original basis = 0.50 each.`;
+  },
+
+  agency(context, { noise, memory }) {
+    const truth = Array.from({ length: 61 }, (_, t) => Math.sin(t / 7) + 0.6 * Math.sin(t / 3));
+    const reads = normalDraws(truth.length, 17).map((error, t) => truth[t] + noise * error);
+    const estimate = reads.map((_, t) => {
+      const window = reads.slice(Math.max(0, t - memory + 1), t + 1);
+      return window.reduce((sum, value) => sum + value, 0) / window.length;
+    });
+    const limit = Math.max(2, ...reads.map(Math.abs)) + 0.2;
+    const plot = chart(context, [0, 60], [-limit, limit], "Time step", "State");
+    [reads, truth, estimate].forEach((series, index) => plot.line(series.map((value, t) => [t, value]), [gray, cyan, violet][index]));
+    const rmse = (values) => Math.sqrt(values.reduce((sum, value, t) => sum + (value - truth[t]) ** 2, 0) / truth.length);
+    return `Tracking RMSE · single reading ${format(rmse(reads))} · rolling estimate ${format(rmse(estimate))}.`;
+  },
+
+  trajectories(context, { horizon, effort, disturbance }) {
+    const goal = 8;
+    const simulate = (feedback, draws) => {
+      let state = 0;
+      let energy = 0;
+      const path = [[0, state]];
+      draws.forEach((noise, t) => {
+        const action = feedback ? (goal - state) / (effort + horizon - t) : goal / (effort + horizon);
+        state += action + disturbance * noise;
+        energy += action ** 2;
+        path.push([t + 1, state]);
+      });
+      return { path, cost: (state - goal) ** 2 + effort * energy };
+    };
+    const draws = normalDraws(horizon, 91);
+    const fixed = simulate(false, draws);
+    const feedback = simulate(true, draws);
+    const states = [...fixed.path, ...feedback.path].map(([, value]) => value);
+    const plot = chart(context, [0, horizon], [Math.min(-1, ...states), Math.max(goal + 1, ...states)], "Time step", "Position");
+    plot.line([[0, goal], [horizon, goal]], gray, 1.5, [6, 4]);
+    plot.line(fixed.path, violet);
+    plot.line(feedback.path, cyan);
+    const averageCost = [false, true].map((policy) => {
+      let sum = 0;
+      for (let trial = 0; trial < 64; trial += 1) {
+        sum += simulate(policy, normalDraws(horizon, 91 + trial * 739)).cost;
+      }
+      return sum / 64;
+    });
+    return `Mean cost across 64 paired trials · fixed plan ${format(averageCost[0])} · feedback ${format(averageCost[1])}. The plot shows the first trial.`;
+  },
+
+  hypotheses(context, { coupling, trials }) {
+    const power = (mean) => normalCdf(Math.sqrt(trials) * mean - 1.64485362695147);
+    const plot = chart(context, [0, 1], [0, 1], "Standardized mean shift", "Detection probability");
+    plot.line(sampled(0, 1, power), cyan);
+    plot.dot(coupling, power(coupling), violet);
+    return `${(100 * power(coupling)).toFixed(1)}% detection power under either equal-shift explanation. At zero shift it is 5.0%.`;
+  },
+
+  accessibility(context, { probe, sensitivity, sensor }) {
+    const gap = sensitivity * probe;
+    const density = (value, mean) => Math.exp(-0.5 * ((value - mean) / sensor) ** 2) / (sensor * Math.sqrt(2 * Math.PI));
+    const limits = [-4 * sensor, gap + 4 * sensor];
+    const plot = chart(context, limits, [0, 1.1 * density(0, 0)], "Readout", "Probability density");
+    plot.line(sampled(...limits, (x) => density(x, 0)), cyan, 4);
+    plot.line(sampled(...limits, (x) => density(x, gap)), violet, 2, [6, 4]);
+    return `Predicted mean separation ${format(gap)} · KL divergence ${format(gap ** 2 / (2 * sensor ** 2))} nats per reading.`;
+  },
+};
+
+document.querySelectorAll("[data-model]").forEach((lab) => {
+  const context = lab.querySelector("canvas").getContext("2d");
+  const controls = [...lab.querySelectorAll("input, select")];
+  const readout = lab.querySelector(".beyond-readout");
+  const draw = () => {
+    const values = Object.fromEntries(controls.map((control) => [control.id, Number(control.value)]));
+    lab.querySelectorAll("output").forEach((output) => {
+      output.value = values[output.htmlFor.value];
+    });
+    readout.textContent = models[lab.dataset.model](context, values);
+  };
+  if (lab.dataset.model === "dimensions") {
+    const dimension = lab.querySelector("#n");
+    const angle = lab.querySelector("#angle");
+    const updateRotation = () => { angle.disabled = Number(dimension.value) === 1; };
+    dimension.addEventListener("input", updateRotation);
+    updateRotation();
+  }
+  controls.forEach((control) => control.addEventListener("input", draw));
+  draw();
+});

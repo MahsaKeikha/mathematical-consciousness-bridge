@@ -64,6 +64,12 @@
           description: 'Proposed topology-aware decoding and embodied agency, with interactive mathematical models.',
         },
         {
+          file: 'research-vi.html',
+          kicker: 'Research VI',
+          label: 'Beyond Spacetime',
+          description: 'Higher-dimensional geometry, decoherence, conscious agency and observer accessibility.',
+        },
+        {
           file: 'physics-mathematics.html',
           kicker: 'Foundations',
           label: 'Physics & mathematics',
