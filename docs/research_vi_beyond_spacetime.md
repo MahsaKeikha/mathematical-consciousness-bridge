@@ -71,7 +71,8 @@ A state-space coordinate can represent a memory variable, an action plan, or a p
 - Schlosshauer, *Decoherence, the Measurement Problem, and Interpretations of Quantum Mechanics*. [Decoherence review](https://doi.org/10.1103/RevModPhys.76.1267)
 - Candelas, Horowitz, Strominger and Witten, *Vacuum Configurations for Superstrings*. [Compactification](https://doi.org/10.1016/0550-3213(85)90602-9)
 - Douglas, *The String Theory Landscape*. [Landscape review](https://arxiv.org/abs/1812.08260)
-- Tegmark, *Parallel Universes*. [Multiverse classification](https://arxiv.org/abs/astro-ph/0302131)
+- Guth, *Eternal inflation and its implications* (2007). [Review of future-eternal inflation and its predictions](https://doi.org/10.1088/1751-8113/40/25/S25)
+- Vilenkin, *Birth of inflationary universes* (1983). [Early model of continuing inflation](https://doi.org/10.1103/PhysRevD.27.2848)
 
 ## The shape a mind leaves behind
 
@@ -93,7 +94,7 @@ If two models give the same conditional law for every available measurement unde
 
 ## Observer accessibility atlas
 
-The atlas places three forward models side by side. A common operational question ties them together. Which preparations, interventions and measurements would yield a different distribution of records under two rival accounts? This borrows the distinction between classes of multiverse proposals from [Tegmark](https://arxiv.org/abs/astro-ph/0302131). The models below make predictions for specified laboratory observables.
+The atlas places three forward models side by side. A common operational question ties them together. Which preparations, interventions and measurements would yield a different distribution of records under two rival accounts? The models below make predictions for specified laboratory observables. For the separate cosmological question of how inflation can end locally and continue elsewhere, see [Guth’s review](https://doi.org/10.1088/1751-8113/40/25/S25) and [Vilenkin’s early model](https://doi.org/10.1103/PhysRevD.27.2848). The atlas’s two-state Hamiltonian describes a laboratory readout and has no inflationary dynamics.
 
 ### Compact geometry and spectral flow
 
