@@ -191,7 +191,6 @@
   padding: clamp(15px, 3vw, 28px);
 }
 .dimension-tour-text article p { max-width: 88ch; }
-.dimension-video-image { color: var(--obs-muted); }
 
 .dimension-stage-heading h3 { margin-bottom: 0 !important; }
 .dimension-presets { margin-top: 12px; }
