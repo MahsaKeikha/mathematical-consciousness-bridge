@@ -4,16 +4,16 @@
 
 Mahsa Keikha · [Interactive chapter](https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-vi.html)
 
-## Research question
+## Abstract
 
-If accessible spacetime is embedded in a richer mathematical structure, which distinctions in that structure could an observer resolve through physically available measurements and interventions? The program connects that question to a tractable study of how agents represent and influence reachable futures.
+Research VI studies identifiability under restricted observation and control. Given competing models with latent states, the central question is which physically admissible measurements can distinguish their predictions. The program develops worked examples in projected geometry, quantum dynamics, and statistical experiment design. In a fixed-design Gaussian model with polynomial calibration nuisance terms, it gives an exact information bound, an attaining probe schedule, and a worst-case power calculation under bounded systematic bias. A separate set of proposed behavioral studies concerns information access, planning, and conscious report. The analytic results hold under the stated model assumptions. Extra-dimensional couplings and claims about subjective experience remain hypotheses requiring independently specified observations and controls.
 
 ## Models and implementation
 
 | Investigation | Model | Scope |
 | --- | --- | --- |
-| Zero to Ten | A staged tour from coordinate geometry to alternative trajectories and observation models | Transcript-inspired comparisons with explicit assumptions. |
-| Four-dimensional portrait | Hopf circles and paired-state projections | Exact geometry and a visual essay on observer access. |
+| Zero to Ten | Coordinate geometry, special relativity, controlled dynamics, and observation models | Demonstrations with explicit mathematical and physical assumptions. |
+| Four-dimensional portrait | Hopf circles and paired-state projections | Exact geometry of projection-induced observational equivalence. |
 | Observer accessibility atlas | Spectral flow, two-sector survival, and record discrimination versus joint visibility | Exact forward models under stated assumptions. |
 | Frontier experiment | Fixed-design optimal probing for a polynomial coefficient in the presence of unknown lower-order calibration | Exact information bound and bounded-bias power in the declared model. |
 | Dimension explorer | Rotate vertices and edges of the Euclidean n-cube in the plane of the first and last coordinates and project onto the first two coordinates | Projection geometry for 1D to 10D. Relativistic causality requires a separate spacetime metric. |
@@ -25,42 +25,44 @@ If accessible spacetime is embedded in a richer mathematical structure, which di
 | Falsifiability | One-sided Gaussian z-test with known variance and a declared 5% false-positive rate | Power conditional on the model. Equal readout distributions cannot identify a mechanism. |
 | Accessibility | Controlled Gaussian discrimination with a shared observation variance | An analytic example of how a probe can break passive observational equivalence. |
 
-## Zero to Ten from story to research
+<a id="zero-to-ten-from-story-to-research"></a>
 
-**Source.** User-supplied reading of the on-screen English subtitles for *The 10 Dimensions of the Universe*. The supplied transcript is approximate and contains a gap in the fifth segment. The website paraphrases its images and uses the sequence as an editorial structure. No attribution beyond the supplied title is assumed.
+## Dimensionality, reachability, and observation
 
-| Stop | Image from the subtitles | Scientific status | Research interpretation |
-| --- | --- | --- | --- |
-| 0 | A GPS marker | Geometry | A singleton has no independent local coordinate. The latitude and longitude of a GPS marker describe the surrounding map. Its dot is a symbol for a chosen point. |
-| 1 | A line through the point | Geometry | On a line, one coordinate locates a point. A circle is also one-dimensional because locally one coordinate suffices. Dimension describes the number of independent directions, while boundedness and topology are different properties. |
-| 2 | A world with length and width | Geometry | A plane needs two coordinates. A curved surface can also be two-dimensional even when it sits in three-dimensional space. Intersect a solid sphere with a plane and the result is a disk. Intersect just the spherical shell and you get its circular boundary. |
-| 3 | Passing a sphere through a flat world | Geometry | A slice fixes a coordinate. A projection discards one. A moving sphere presents a growing and shrinking disk to a two-dimensional plane, while its orthogonal shadow can stay the same size. These are different measurements of the same object. |
-| 4 | Two travelers reunite with different ages | Established physics | Relativity joins three spatial coordinates and one time coordinate. A clock measures proper time along its worldline. Here an ideal traveler makes a symmetric round trip at constant speed on each leg with an instantaneous turnaround. The home clock is inertial. Gravity can also affect clock comparisons, but this example uses flat spacetime. |
-| 5 | A branching tree of choices | Decision model · Quantum interpretation | A tree is a useful model of counterfactual outcomes. A planned route, a stochastic trajectory and an Everettian branch have different physical meanings. Everettian branching concerns quantum states and decoherence. It supplies no fifth coordinate that records human choices. |
-| 6 | Two realities you can supposedly step between | Two-state quantum model | A model may contain several states while the observer has no operation that connects them. Here two effective quantum levels exchange an excitation only when a coupling is added. The transition rate depends on the interaction. The same model describes conventional coupled levels and gives no warrant for crossing into another life. |
-| 7 | Books with different beginnings or rules | Toy landscape | Some theories admit several solutions or vacua with different effective physics. A potential with two minima illustrates why a theory can offer more than one configuration. It leaves open whether either configuration is realized elsewhere and how often. A landscape of vacua is different from a seventh spatial direction. |
-| 8 | Universes linked into a web | Classical transition model | Edges in a network assert a specific relationship. This model stipulates a symmetric probability of moving between two states at each step. A physical account of one universe giving rise to another needs its own dynamics and observations. A graph by itself supplies neither. |
-| 9 | Folding a sheet to rewrite the rules | Model comparison | A drawing can fold while preserving intrinsic geometry. By contrast, changing the parameter of a dynamical law changes its predictions. This example shows a family of decay curves. Observing only their shared starting point gives no information about which law generated the subsequent motion. |
-| 10 | All possibilities converge to one point | String-theory context · Observation model | Perturbative superstring theory uses ten spacetime dimensions, conventionally nine spatial and one temporal. In familiar compactifications, six spatial dimensions are modeled as compact. The video’s return to a point can instead be made precise as a many-to-one measurement. When gain vanishes, different states give one reading. The states themselves still differ. |
+The interactive sequence begins with coordinate geometry and special relativity. Its later numbered demonstrations examine separate model classes. A spacetime dimension is a coordinate in the physical model. A state-space dimension counts independent variables in a mathematical representation. An index labeling alternatives, configurations, or hypotheses has a different role from either kind of coordinate.
 
-### The hinge between alternatives and access
+| Demonstration | Mathematical object | Observable or inference problem |
+| --- | --- | --- |
+| 0 | Singleton | The object has zero intrinsic dimension. Its location can still have coordinates in an ambient space. |
+| 1 | Line | A single coordinate specifies position. A bounded interval can contain infinitely many points. |
+| 2 | Plane and planar section of a solid ball | Fixing the third coordinate defines a section. A nondegenerate section is a disk. |
+| 3 | Orthogonal projection of a solid ball | The projected disk retains its radius even when the section is empty. |
+| 4 | Timelike worldlines in flat spacetime | Integrating proper time along each worldline gives the elapsed time measured by its clock. |
+| 5 | Stochastic decision tree | Weights describe alternatives in a declared model. Everettian branching is a separate interpretation of quantum dynamics. |
+| 6 | Resonant two-level Hamiltonian | The coupling fixes transfer between the levels under the declared preparation. |
+| 7 | Tilted quartic potential | The extrema illustrate candidate configurations. Their existence alone supplies no cosmological population probabilities. |
+| 8 | Symmetric two-state Markov chain | A transition kernel determines how the state distribution evolves. |
+| 9 | Family of exponential decay laws | Different rates share the same initial observation and can be distinguished by later samples. |
+| 10 | Linear measurement with adjustable gain | At zero gain the measurement has rank zero even though the input space has dimension one. Ten-dimensional superstring spacetime is a separate theoretical setting. |
 
-Let S be model states, U the interventions an agent can perform, and Y the resulting measurable record. The mathematical existence of s and s′ in S says nothing about whether the agent can reach one from the other. Reachability depends on the allowed transition dynamics and initial state. Distinguishability asks a separate question. Do the record laws P(Y | s, u) and P(Y | s′, u) differ for an allowed u? A successful discrimination measurement need not transport the agent. Transport need not identify a mechanism.
+### Operational definitions
+
+Let S denote the state space, U the admissible interventions, and Y the measured record. Reachability is defined by the transition dynamics, initial condition, and allowed controls. Two states s and s′ are observationally equivalent relative to U if P(Y | s, u) = P(Y | s′, u) for every u in U. Distinguishability requires at least one intervention under which those laws differ. The criterion describes identifiability within a stated experiment.
 
 Stops 5 and 6 exhibit this distinction with a counterfactual tree and a resonantly coupled two-level Hamiltonian. With ℏ = 1, off-diagonal entries g and zero diagonal, an initial A state evolves into cos(gt)A − i sin(gt)B. The B probability is sin²(gt). At g = 0, B still belongs to the model and the transfer probability is identically zero. Both a proposed hidden sector and an ordinary calibrated two-level system could have that Hamiltonian. A physical discriminator needs an independently specified intervention that makes their predictions diverge. For example, if two forward models predict different response probabilities under a novel calibrated control, use paired or randomized control assignments and predeclare the effect, expected instrument error, baseline, and decision rule. If all allowed experiments yield the same probability law, these models remain operationally equivalent in that experiment.
 
-### Reading the illustrations
+### Interactive implementation
 
 Each stop pairs a qualitative scene with its quantitative plot. All eleven stops also have a concept illustration and a question about what an observer can infer. The artwork evokes the topic while the diagrams encode the stated models. At stop 3, the section and the orthogonal shadow are shown face-on at the same scale. At stop 4, each clock ring is filled by its own elapsed time as a fraction of the one-hour home interval. At stop 6, disk area is proportional to population, and the sample-time control selects the instant shown in both the diagram and the plot. At stop 8, the step control selects a discrete point of the Markov trajectory. At stop 9, a separate time control selects the instant at which two candidate laws are compared. At stop 10, five illustrative inputs remain fixed while gain changes their readout separation. The presets put each comparison on screen directly and the sliders let the reader inspect intermediate cases.
 
-### Calculations behind the other stops
+### Model calculations
 
 - **Slices and shadows.** Solving x² + y² + z² ≤ 1 at fixed z gives a disk of radius √(1−z²) for |z| ≤ 1. Orthogonal projection gives the entire unit disk, since each point in that disk already has a preimage with z = 0.
 - **Clock comparison.** In flat spacetime each constant-speed leg accumulates proper time dt √(1−v²/c²). Adding the two legs gives the displayed ratio. Smooth turns and curved geometries require integrating proper time along the actual path. A mismatch of elapsed times is a physical measurement, independent of how the observer reports the duration.
 - **Network.** If qₖ is the chance of being in B, one symmetric transition gives qₖ₊₁ = p + (1−2p)qₖ. Starting at q₀ = 0 yields qₖ = [1−(1−2p)ᵏ]/2. This is a stipulated discrete-time Markov model.
 - **The final point.** Multiplication by a has rank one for nonzero a and rank zero at a = 0. At zero, every state in the interval maps to the same readout. This loss of observability requires no change in the dimension of the underlying state space.
 
-### Consciousness, agency, and a testable bridge
+### Proposed behavioral tests
 
 A state-space coordinate can represent a memory variable, an action plan, or a parameter inferred from observations. Its dimension is a property of the model. Compare an observer model that uses only present cues with one that integrates latent history. Randomize whether a specific encoded variable is available, control for ordinary sensory cues and response demands, and score predeclared predictions on held-out reports and decisions. Include a matched model without the candidate variable. An agency claim predicts a change in reachable outcome probabilities when a physical control becomes available. A claim about extra spatial dimensions must separately specify the coupling and the observable difference from conventional mechanisms.
 
@@ -76,7 +78,7 @@ A state-space coordinate can represent a memory variable, an action plan, or a p
 
 ## The shape a mind leaves behind
 
-The portrait is a visual essay about incomplete observation. Its geometry models an observer's measurements. Extending it to consciousness requires an independent account connecting mathematical state variables to experience, reports, or other defined observables.
+This demonstration models incomplete observation by projecting a four-coordinate state into three measured coordinates. A behavioral application requires a specified measurement model linking the candidate variables to reports or other defined outcomes.
 
 ### Geometry of the portrait
 
@@ -84,7 +86,7 @@ The curves are sampled fibers of the Hopf fibration. In complex coordinates, a u
 
 Take the paired states s± = (r, 0, 0, ±√(1−r²)) for 0 ≤ r ≤ 1. Omitting the fourth coordinate gives both states the same measurement (r, 0, 0). Rotate in the plane of the second and fourth coordinates by θ and retain the first three coordinates. The new readings are (r, ±√(1−r²) sin θ, 0), separated by 2√(1−r²)|sin θ|. At r = 1 the states already coincide. At θ = 0 or π, the distinct interior states remain aliased. The same algebra also describes two conventional state variables mixed by a sensor, so the result cannot identify the physical origin of a hidden coordinate.
 
-### From the artwork to a study
+### Proposed study designs
 
 - **Unwritten memory.** Compare observer models that fit the same memory report before access to an independently stored record is randomized. Test whether they predict different updates afterward.
 - **Two futures.** Fit two transition models to identical passive trajectories. Hold out a specified intervention and score the competing post-intervention predictions against new data.
@@ -143,7 +145,7 @@ Write vᵢ = pᵢᵐ and let X have columns for the powers from zero through m�
 
 **Explicit estimator and robustness.** On the optimal design, set ĝ = Σr(pᵢ)yᵢ / Σr(pᵢ)². It is Gaussian with standard error s = σ · 2^(m−1)/√N. If the mean of each reading has an additional deterministic perturbation of magnitude ≤ δ, the intercept, gain and other declared polynomial nuisance terms still cancel. The perturbations can shift ĝ by at most B = 2^(m−1)δ. This bound is sharp because perturbations can have the sign of each residual. To test g = 0 against g > 0, reject when ĝ > B + z₀.₉₅s. This controls the worst-case false-positive rate at 5%, while the worst-case power at fixed g is Φ((g − 2B)/s − z₀.₉₅). The page reports both this guaranteed power and the nominal power of the test with δ = 0.
 
-**Frontier question.** Classical optimal design supplies the benchmark. The next research problem is to characterize accessibility under a joint limit on amplitude, total energy and calibration error, especially when drift is correlated over time or the detector changes state after probing. A physical application requires rival forward models and a measurement or intervention where they disagree. A matched extra-dimensional and conventional model with the same conditional readout law remains experimentally equivalent within that instrument, even if g is measured with high precision. A follow-up experiment could pre-register a joint prediction across two detector configurations, test it on an independently calibrated instrument, and then ask whether the signal depends on an independently manipulated conscious state.
+**Open problem.** Classical optimal design supplies the benchmark. The next research problem is to characterize accessibility under a joint limit on amplitude, total energy and calibration error, especially when drift is correlated over time or the detector changes state after probing. A physical application requires rival forward models and a measurement or intervention where they disagree. A matched extra-dimensional and conventional model with the same conditional readout law remains experimentally equivalent within that instrument, even if g is measured with high precision. A follow-up experiment could pre-register a joint prediction across two detector configurations, test it on an independently calibrated instrument, and then ask whether the signal depends on an independently manipulated conscious state.
 
 For background, see William J. Studden, [*Optimal Designs on Tchebycheff Points*](https://doi.org/10.1214/aoms/1177698123), Annals of Mathematical Statistics 39(5), 1435 to 1447 (1968). The chapter applies classical polynomial design to a declared observer-accessibility example and makes the finite-sample robustness calculation explicit.
 
@@ -166,4 +168,6 @@ For the scalar control model, with m steps remaining and state x, the nominal op
 - Kaelbling, Littman & Cassandra. [Planning and acting in partially observable stochastic domains](https://doi.org/10.1016/S0004-3702(98)00023-X).
 - Kullback & Leibler. [On information and sufficiency](https://doi.org/10.1214/aoms/1177729694).
 
-The illustrations are AI-generated concept artwork. Quantitative results on the chapter page are mathematical or synthetic model outputs.
+## Implementation and evidence status
+
+The interactive chapter evaluates closed-form predictions and deterministic synthetic examples in the browser. The equations, parameter values, and seeded examples can be inspected in the implementation. The accompanying illustrations are AI-generated concept artwork. The document presents analytic and synthetic results, and the behavioral and physical experiments described above are proposed. [Interactive implementation](../website/research-vi.js)
