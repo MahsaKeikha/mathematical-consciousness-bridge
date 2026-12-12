@@ -8,8 +8,8 @@
 <link rel="stylesheet" href="scientific-observatory.css?v=compact-research">
 <link rel="stylesheet" href="research-v.css?v=reference-calibration">
 <link rel="stylesheet" href="research-vi.css?v=dimension-examples">
-<link rel="stylesheet" href="research-vi-quantum.css?v=lab-presets">
-<script src="research-vi-quantum.js?v=lab-presets" defer></script>
+<link rel="stylesheet" href="research-vi-quantum.css?v=visual-edition">
+<script src="research-vi-quantum.js?v=visual-edition" defer></script>
 </head>
 <body class="research-landing obs-page topo-page beyond-page quantum-page">
 <a class="platform-skip" href="#content">Skip to content</a>
@@ -26,7 +26,7 @@
     <div class="beyond-hero-copy">
       <p class="topo-label">Research VI · Quantum correlations and conscious access</p>
       <h1 id="quantum-title">What can<br>entanglement reveal?</h1>
-      <p class="hero-lead">An image can emerge when two detectors compare records. What can either detector know on its own?</p>
+      <p class="hero-lead">Match two records and a hidden image appears. Change one detector’s setting and test what the other can learn.</p>
       <div class="topo-actions">
         <a class="topo-action primary" href="#coincidence">Reconstruct a hidden image</a>
         <a class="topo-action" href="https://github.com/mahsakeikha/mathematical-consciousness-bridge/blob/main/docs/research_vi_quantum_correlations.md">Read the research protocol</a>
@@ -38,26 +38,42 @@
     <a href="#experiment">The experiment</a><a href="#coincidence">Coincidence imaging</a><a href="#bell">Entanglement and signalling</a><a href="#conscious-access">Conscious access</a><a href="#sources">Sources</a>
   </nav>
   <noscript><p>Enable JavaScript to run the three labs. The published result and study protocol are described below.</p></noscript>
-  <section class="quantum-intro" id="experiment" aria-labelledby="experiment-title">
-    <p class="topo-label">Published experiment · Nature Physics</p>
-    <h2 id="experiment-title">What the microscope measured</h2>
-    <p>Preimesberger and colleagues used transition radiation in a transmission electron microscope to generate electron-photon pairs. They measured transverse position and momentum correlations through coincidence-based imaging and evaluated an entanglement witness derived from an uncertainty relation. The authors reported a violation of the separability bound exceeding 24 standard deviations under their analysis.</p>
-    <p>The witness concerns the joint quantum state. A ghost image uses paired records. A message would require one party to choose an input that changes what the other party can infer from its own records. Those are different experimental claims. The paper reports electron-photon entanglement, and no human communication experiment was part of the study.</p>
-    <p><a href="https://doi.org/10.1038/s41567-026-03506-x">Preimesberger et al. · Experimental demonstration of electron-photon entanglement</a></p>
+  <nav class="quantum-lab-index" aria-label="Choose an experiment">
+    <a href="#coincidence"><span class="topo-label">Lab 01</span><strong>Recover an image</strong><span>Match the detector records →</span></a>
+    <a href="#bell"><span class="topo-label">Lab 02</span><strong>Flip a correlation</strong><span>Watch Bob’s odds →</span></a>
+    <a href="#conscious-access"><span class="topo-label">Lab 03</span><strong>Test a claim</strong><span>Set an evidence threshold →</span></a>
+  </nav>
+  <section class="beyond-section quantum-evidence" id="experiment" aria-labelledby="experiment-title">
+    <div class="beyond-feature">
+      <figure class="beyond-art">
+        <a class="quantum-art-link" href="assets/research-vi/quantum/transition-radiation.webp" data-quantum-art><img src="assets/research-vi/quantum/transition-radiation.webp" alt="A microscope column and optical collector arranged around a thin sample" width="1200" height="675" loading="lazy"><span>View artwork</span></a>
+        <figcaption>AI-generated concept illustration · Transition radiation apparatus</figcaption>
+      </figure>
+      <div class="beyond-copy">
+        <p class="topo-label">Published experiment · Nature Physics</p>
+        <h2 id="experiment-title">What the microscope measured</h2>
+        <p>Coincident electron and photon detections revealed correlations in transverse position and momentum.</p>
+        <div class="quantum-metric"><strong>&gt;24σ</strong><span>Reported violation of the separability bound under the authors’ analysis</span></div>
+        <details class="quantum-details">
+          <summary>How the experiment established entanglement</summary>
+          <p>Preimesberger and colleagues generated electron-photon pairs by transition radiation in a transmission electron microscope. They evaluated a continuous-variable entanglement witness derived from an uncertainty relation. The reported significance concerns violation of that witness bound under their analysis.</p>
+          <p>A communication experiment would instead ask whether a freely chosen sender input changes what the receiver can infer from a local record. The microscopy experiment tested the joint state.</p>
+        </details>
+        <p class="beyond-source"><a href="https://doi.org/10.1038/s41567-026-03506-x">Read the original paper</a></p>
+      </div>
+    </div>
   </section>
 
   <section class="beyond-section quantum-module" id="coincidence" aria-labelledby="coincidence-title">
     <div class="beyond-feature">
       <figure class="beyond-art">
-        <img src="assets/research-vi/quantum/microscope.webp" alt="Electron microscope and photon collection optics beside a luminous reconstruction grid" width="768" height="768" loading="lazy">
+        <a class="quantum-art-link" href="assets/research-vi/quantum/microscope.webp" data-quantum-art><img src="assets/research-vi/quantum/microscope.webp" alt="Electron microscope and photon collection optics beside a luminous reconstruction grid" width="768" height="768" loading="lazy"><span>View artwork</span></a>
         <figcaption>AI-generated concept illustration · Electron and photon collection</figcaption>
       </figure>
       <div class="beyond-copy">
         <p class="topo-label">Lab 01 · Synthetic classical reference</p>
         <h2 id="coincidence-title">An image hidden in the joint record</h2>
-        <p>One detector records a position. The other records only a click after its partner encounters a mask. Pair the click with the position from the same event and the mask appears. Shift the event alignment and compare what happens to the image when both detectors retain exactly the same records.</p>
-        <p>This simulator uses classically shared positions. It shows why image recovery alone cannot establish entanglement. The paper’s evidence comes from the additional position-momentum witness. The images below are synthetic.</p>
-        <p class="instrument-equation">P(click | position) = a + (1 − a)ηM(position)</p>
+        <p>Keep both detector records fixed. Shift their alignment by one event and watch the pattern disappear into sampling noise.</p>
       </div>
     </div>
     <div class="beyond-instrument quantum-instrument" data-quantum-lab="ghost">
@@ -77,23 +93,27 @@
         <select id="ghost-alignment"><option value="0">Matched events</option><option value="1">Shifted by one event</option></select>
         <div class="portrait-presets quantum-presets"><button type="button" data-quantum-preset="ghost-alignment=0">Match records</button><button type="button" data-quantum-preset="ghost-alignment=1">Shift records</button></div>
         <p class="beyond-readout" data-readout aria-live="polite"></p>
-        <p class="instrument-note">Each count panel uses its own brightness scale. The readout reports the number of accepted events and the expected mask contrast.</p>
+        <p class="instrument-note">Each count panel has its own brightness scale.</p>
       </div>
     </div>
+    <details class="quantum-details">
+      <summary>How the reconstruction works</summary>
+      <p>One detector records a position. Its partner records a click after encountering a mask. Select positions whose partners clicked and the mask appears. Shifting the events preserves the click count and the position marginal. It breaks the within-pair association in this independent-event simulator.</p>
+      <p class="instrument-equation">P(click | position) = a + (1 − a)ηM(position)</p>
+      <p>The simulator uses classically shared positions and produces synthetic images. Image recovery is compatible with classical correlations. The published entanglement claim relies on the additional position and momentum witness.</p>
+    </details>
   </section>
 
   <section class="beyond-section quantum-module" id="bell" aria-labelledby="bell-title">
     <div class="beyond-feature">
       <figure class="beyond-art">
-        <img src="assets/research-vi/quantum/detectors.webp" alt="Two separated optical detector stations face a common source" width="768" height="768" loading="lazy">
+        <a class="quantum-art-link" href="assets/research-vi/quantum/detectors.webp" data-quantum-art><img src="assets/research-vi/quantum/detectors.webp" alt="Two separated optical detector stations face a common source" width="768" height="768" loading="lazy"><span>View artwork</span></a>
         <figcaption>AI-generated concept illustration · Separated measurement stations</figcaption>
       </figure>
       <div class="beyond-copy">
         <p class="topo-label">Lab 02 · Idealized two-qubit experiment</p>
         <h2 id="bell-title">The correlation changes. The receiver sees the same odds.</h2>
-        <p>Change Alice’s measurement setting. The joint outcome table may change, but Bob’s outcomes remain evenly split when he uses his own record. Compare the two local odds with the outcomes after the records are aligned.</p>
-        <p>The CHSH statistic combines correlations from four setting pairs. This simulator uses a depolarized Bell state and fixed optimal angles. It is a separate demonstration from the electron-photon experiment, which used a continuous-variable entanglement witness.</p>
-        <p class="instrument-equation">CHSH magnitude = 2√2 × visibility</p>
+        <p>Reverse the joint correlation and watch Bob’s local probabilities stay at 50:50.</p>
       </div>
     </div>
     <div class="beyond-instrument quantum-instrument" data-quantum-lab="bell">
@@ -119,20 +139,24 @@
         <p class="beyond-readout" data-readout aria-live="polite"></p>
       </div>
     </div>
-    <p class="quantum-note">Bob can recover a conditional distribution once Alice’s outcomes are available for comparison. Standard quantum mechanics leaves his unconditional local probabilities unchanged by Alice’s choice of measurement.</p>
+    <details class="quantum-details">
+      <summary>What CHSH and no-signalling each test</summary>
+      <p>CHSH combines correlations from four setting pairs. This simulator uses a depolarized Bell state and fixed measurement settings. The microscopy paper used a separate continuous-variable witness.</p>
+      <p class="instrument-equation">CHSH magnitude = 2√2 × visibility</p>
+      <p>Bob can recover a conditional distribution once Alice’s outcomes are available for comparison. His unconditional local probabilities remain independent of Alice’s setting in standard quantum mechanics.</p>
+    </details>
   </section>
 
   <section class="beyond-section quantum-module" id="conscious-access" aria-labelledby="conscious-title">
     <div class="beyond-feature">
       <figure class="beyond-art">
-        <img src="assets/research-vi/quantum/observer.webp" alt="A participant sits inside a shielded behavioral testing booth beside separate recording systems" width="768" height="768" loading="lazy">
+        <a class="quantum-art-link" href="assets/research-vi/quantum/observer.webp" data-quantum-art><img src="assets/research-vi/quantum/observer.webp" alt="A participant sits inside a shielded behavioral testing booth beside separate recording systems" width="768" height="768" loading="lazy"><span>View artwork</span></a>
         <figcaption>AI-generated concept illustration · Proposed behavioral testing design</figcaption>
       </figure>
       <div class="beyond-copy">
         <p class="topo-label">Lab 03 · Proposed study and exact testing</p>
         <h2 id="conscious-title">What would count as evidence of conscious access?</h2>
-        <p>Pre-register a sender-receiver task. Generate each target bit independently. Lock the receiver’s response before revealing the target. Use matched sham sessions, audit timing and ordinary communication channels, and reserve new data for replication.</p>
-        <p>If receiver predictions beat a calibrated null, the first finding is an unexplained association under that protocol. A quantum explanation needs independent evidence that manipulating a verified entangled resource alters the effect under conditions that exclude conventional alternatives. A consciousness-specific claim additionally needs a defined and independently assessed measure of conscious access.</p>
+        <p>Set the number of trials and planned tests. See how many correct responses the study would need.</p>
       </div>
     </div>
     <div class="beyond-instrument quantum-instrument" data-quantum-lab="audit">
@@ -142,7 +166,7 @@
           <div><dt>Power at selected accuracy</dt><dd data-power>Pending</dd></div>
         </dl>
         <div class="quantum-meter" aria-hidden="true"><span></span></div>
-        <p class="instrument-note">Exact one-sided binomial test. The null cap must be justified independently. Bonferroni allocates the family-wise 5% error budget across the selected number of tests.</p>
+        <p class="instrument-note">Exact one-sided binomial test · 5% family-wise error budget</p>
       </div>
       <div class="instrument-controls">
         <label for="audit-trials">Independent trials <output for="audit-trials"></output></label>
@@ -157,47 +181,62 @@
         <p class="beyond-readout" data-readout aria-live="polite"></p>
       </div>
     </div>
-    <div class="portrait-questions">
-      <article><h3>Correlation</h3><p>Ask whether aligning records predicts more than a matched accidental-coincidence baseline.</p></article>
-      <article><h3>Communication</h3><p>Ask whether a chosen input can be decoded from the receiver’s record before a comparison channel opens.</p></article>
-      <article><h3>Conscious access</h3><p>Separate report accuracy from confidence and ordinary cue use. Predeclare the effect that a change in conscious access should produce.</p></article>
-    </div>
+    <details class="quantum-details">
+      <summary>Study design, controls, and interpretation</summary>
+      <p>Generate each target bit independently and lock the receiver’s response before revealing it. Specify a primary endpoint in advance. Match active and sham sessions, audit timing and ordinary communication channels, and reserve new data for replication.</p>
+      <p>Justify the null accuracy cap independently. The calculation assumes independent trials and uses Bonferroni correction across the planned test family.</p>
+      <ul>
+        <li><strong>Correlation.</strong> Compare aligned records with a calibrated accidental-coincidence baseline.</li>
+        <li><strong>Communication.</strong> Test whether a receiver can decode a chosen input before any record comparison.</li>
+        <li><strong>Conscious access.</strong> Measure report accuracy, confidence, and ordinary cue use separately. An entanglement claim requires a verified resource and a prespecified comparison with a separable control.</li>
+      </ul>
+    </details>
   </section>
 
   <section class="quantum-sources" id="sources" aria-labelledby="sources-title">
     <h2 id="sources-title">Sources and reproducibility</h2>
-    <div class="quantum-sources-grid">
-      <article>
-        <p class="topo-label">Electron optics · Experiment</p>
-        <h3>Electron-photon entanglement</h3>
-        <p>Preimesberger et al. used coincidence imaging to estimate transverse position and momentum correlations and evaluated an entanglement witness.</p>
-        <a href="https://doi.org/10.1038/s41567-026-03506-x">Nature Physics · 2026</a>
-      </article>
-      <article>
-        <p class="topo-label">Imaging · Experiments</p>
-        <h3>What reconstruction alone establishes</h3>
-        <p>Pittman et al. reconstructed an image using entangled photons. Bennink et al. demonstrated coincidence imaging with a classical source.</p>
-        <a href="https://doi.org/10.1103/PhysRevA.52.R3429">Pittman et al. · 1995</a> · <a href="https://doi.org/10.1103/PhysRevLett.89.113601">Bennink et al. · 2002</a>
-      </article>
-      <article>
-        <p class="topo-label">Bell tests · Theory and experiment</p>
-        <h3>From a bound to a laboratory test</h3>
-        <p>Clauser et al. derived the Bell test used in Lab 02. Hensen et al. tested a Bell inequality with separated electron spins.</p>
-        <a href="https://doi.org/10.1103/PhysRevLett.23.880">Clauser et al. · 1969</a> · <a href="https://doi.org/10.1038/nature15759">Hensen et al. · 2015</a>
-      </article>
-      <article>
-        <p class="topo-label">Quantum foundations · Theory</p>
-        <h3>Correlations and local information</h3>
-        <p>Compare locality, entanglement, and steering. These distinctions determine which inferences are possible from measurements made at one or both stations.</p>
-        <a href="https://doi.org/10.1007/BF02728628">Eberhard · 1978</a> · <a href="https://doi.org/10.1103/PhysRevLett.98.140402">Wiseman et al. · 2007</a>
-      </article>
-    </div>
+    <details class="quantum-details">
+      <summary>Browse the primary sources</summary>
+      <div class="quantum-sources-grid">
+        <article>
+          <p class="topo-label">Electron optics · Experiment</p>
+          <h3>Electron-photon entanglement</h3>
+          <p>Preimesberger et al. used coincidence imaging to estimate transverse position and momentum correlations and evaluated an entanglement witness.</p>
+          <a href="https://doi.org/10.1038/s41567-026-03506-x">Nature Physics · 2026</a>
+        </article>
+        <article>
+          <p class="topo-label">Imaging · Experiments</p>
+          <h3>What reconstruction alone establishes</h3>
+          <p>Pittman et al. reconstructed an image using entangled photons. Bennink et al. demonstrated coincidence imaging with a classical source.</p>
+          <a href="https://doi.org/10.1103/PhysRevA.52.R3429">Pittman et al. · 1995</a> · <a href="https://doi.org/10.1103/PhysRevLett.89.113601">Bennink et al. · 2002</a>
+        </article>
+        <article>
+          <p class="topo-label">Bell tests · Theory and experiment</p>
+          <h3>From a bound to a laboratory test</h3>
+          <p>Clauser et al. derived the Bell test used in Lab 02. Hensen et al. tested a Bell inequality with separated electron spins.</p>
+          <a href="https://doi.org/10.1103/PhysRevLett.23.880">Clauser et al. · 1969</a> · <a href="https://doi.org/10.1038/nature15759">Hensen et al. · 2015</a>
+        </article>
+        <article>
+          <p class="topo-label">Quantum foundations · Theory</p>
+          <h3>Correlations and local information</h3>
+          <p>Compare locality, entanglement, and steering. These distinctions determine which inferences are possible from measurements made at one or both stations.</p>
+          <a href="https://doi.org/10.1007/BF02728628">Eberhard · 1978</a> · <a href="https://doi.org/10.1103/PhysRevLett.98.140402">Wiseman et al. · 2007</a>
+        </article>
+      </div>
+    </details>
     <div class="topo-actions">
       <a class="topo-action primary" href="https://github.com/mahsakeikha/mathematical-consciousness-bridge/blob/main/docs/research_vi_quantum_correlations.md">Read the derivations and study protocol</a>
       <a class="topo-action" href="https://github.com/mahsakeikha/mathematical-consciousness-bridge/blob/main/docs/research_vi_quantum_correlations.md#benchmark-figure">View the analytic benchmarks</a>
       <a class="topo-action" href="research-vi.html">Back to Beyond Spacetime</a>
     </div>
   </section>
+  <dialog class="quantum-art-dialog" aria-labelledby="quantum-art-title">
+    <div class="quantum-art-heading">
+      <h2 id="quantum-art-title">Concept artwork</h2>
+      <form method="dialog"><button type="submit" autofocus>Close artwork</button></form>
+    </div>
+    <img alt="">
+  </dialog>
 </main>
 </body>
 </html>

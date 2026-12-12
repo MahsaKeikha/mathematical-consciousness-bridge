@@ -2,8 +2,6 @@
 .quantum-hero img { object-position: 72% 52%; }
 .quantum-hero::after { background: linear-gradient(90deg, #060b17f6, #0a1126c2 47%, #10132d08 90%), linear-gradient(0deg, #080e19ef, transparent 72%); }
 .quantum-page .quantum-hero h1 { max-width: none; font-size: clamp(2.4rem, 5.3vw, 5.2rem) !important; line-height: .95; overflow-wrap: normal; word-break: normal; }
-.quantum-page main.topo-wrap > .quantum-intro { max-width: 80ch; padding-top: 15px; margin-bottom: 52px; }
-.quantum-intro p, .quantum-note { color: var(--obs-muted); }
 .quantum-page .quantum-module img { aspect-ratio: 1.65; object-position: center; }
 .quantum-page .quantum-instrument { align-items: stretch; gap: 14px; }
 .quantum-visuals, .quantum-matrix, .quantum-audit {
@@ -22,7 +20,6 @@
 .quantum-matrix th, .quantum-matrix td { padding: clamp(8px, 1.7vw, 20px); text-align: center; }
 .quantum-matrix td { border: 1px solid #56638b; border-radius: 6px; color: #f2f5ff; font: 600 1.08rem var(--topo-mono); }
 .quantum-matrix .quantum-marginal td { border-color: #53aebc; background: #183642; }
-.quantum-note { max-width: 82ch; margin-top: 16px; }
 .quantum-audit { display: grid; align-content: center; }
 .quantum-audit dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .quantum-audit dt { color: var(--obs-muted); }
@@ -30,7 +27,6 @@
 .quantum-meter { height: 12px; margin: 8px 0 16px; overflow: hidden; border-radius: 10px; background: #293956; }
 .quantum-meter span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, #a991ff, #95f1f1); }
 .quantum-sources { border-top: 1px solid var(--obs-line); padding-top: 26px !important; }
-.quantum-sources li { margin-bottom: .5rem; }
 @media (max-width: 760px) {
   .quantum-hero::after { background: linear-gradient(0deg, #070d1bf5 10%, #070d1bae 60%, #070d1b20); }
   .quantum-visuals { gap: 6px; }
@@ -54,3 +50,79 @@
 }
 
 .quantum-presets { margin: 12px 0; }
+
+.quantum-lab-index {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 clamp(40px, 6vw, 72px);
+}
+.quantum-lab-index a {
+  display: grid;
+  gap: 7px;
+  background: radial-gradient(ellipse at 95% 2%, #232b50, transparent 85%), #101a2a;
+  color: var(--obs-ink);
+  border: 1px solid var(--obs-line);
+  border-radius: var(--obs-radius);
+  padding: clamp(14px, 2.4vw, 26px);
+  text-decoration: none;
+}
+.quantum-lab-index a:hover { border-color: var(--obs-accent); }
+.quantum-lab-index a > :last-child { color: var(--obs-muted); font-size: .85rem; }
+.quantum-page .quantum-lab-index .topo-label { margin: 0; }
+.quantum-metric {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  color: var(--obs-muted);
+}
+.quantum-metric strong { font-size: clamp(1.7rem, 3.5vw, 2.6rem); color: var(--obs-accent); white-space: nowrap; }
+.quantum-metric span { max-width: 33ch; line-height: 1.35; }
+.quantum-details {
+  margin-top: 12px;
+  padding: 12px 16px;
+  background: var(--obs-panel);
+  border: 1px solid var(--obs-line);
+  border-radius: var(--obs-radius);
+}
+.quantum-details summary { cursor: pointer; color: var(--obs-accent); font-weight: 650; }
+.quantum-details :is(p, ul) { max-width: 78ch; }
+.quantum-details p:last-child { margin-bottom: 0; }
+.quantum-art-link { display: block; position: relative; color: #edf4ff; }
+.quantum-art-link:focus-visible { outline-offset: -4px !important; }
+.quantum-art-link span {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 5px 9px;
+  border: 1px solid #8493af;
+  border-radius: 5px;
+  background: #091426f5;
+  color: #edf4ff;
+  font-size: .75rem;
+}
+.quantum-art-dialog {
+  width: min(920px, calc(100% - 26px));
+  max-height: calc(100% - 26px);
+  padding: 12px;
+  background: #0b1425;
+  color: var(--obs-ink);
+  border-radius: var(--obs-radius);
+  border: 1px solid #546782;
+}
+.quantum-art-dialog::backdrop { background: #030712e6; }
+.quantum-art-dialog img { max-height: 76vh; object-fit: contain; }
+.quantum-art-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+.quantum-art-heading h2 { margin: 0; font-size: 1rem; }
+.quantum-art-heading button {
+  border: 1px solid var(--obs-line);
+  border-radius: 6px;
+  background: #182542;
+  color: var(--obs-ink);
+  padding: 6px 12px;
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  .quantum-lab-index { grid-template-columns: 1fr; gap: 7px; }
+}

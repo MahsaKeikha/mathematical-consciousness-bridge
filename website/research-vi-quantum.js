@@ -120,3 +120,15 @@ document.querySelectorAll("[data-quantum-lab]").forEach((lab) => {
   });
   draw();
 });
+
+const artworkDialog = document.querySelector(".quantum-art-dialog");
+document.querySelectorAll("[data-quantum-art]").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const art = artworkDialog.querySelector("img");
+    art.src = link.href;
+    art.alt = link.querySelector("img").alt;
+    artworkDialog.showModal();
+  });
+});
