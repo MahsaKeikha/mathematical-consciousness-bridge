@@ -91,13 +91,16 @@ const quantumLabs = {
     lab.querySelector("[data-threshold]").textContent = `${critical} / ${trials}`;
     lab.querySelector("[data-power]").textContent = percent(power);
     lab.querySelector(".quantum-meter span").style.width = `${Math.min(1, power) * 100}%`;
-    return `Per-test error budget ${(100 * alpha).toFixed(2)}%. Exact null tail at the threshold ${percent(nullTails[critical])}. Power assumes a fixed accuracy of ${percent(effect)}.`;
+    return `Test error budget ${(100 * alpha).toFixed(2)}% · Exact null tail ${percent(nullTails[critical])}.`;
   },
 };
 
 document.querySelectorAll("[data-quantum-lab]").forEach((lab) => {
   const controls = [...lab.querySelectorAll("input, select")];
   const readout = lab.querySelector("[data-readout]");
+  const presets = Array.from(lab.querySelectorAll("[data-quantum-preset]"), (button) => ({
+    button, values: new URLSearchParams(button.dataset.quantumPreset),
+  }));
   const draw = () => {
     const values = Object.fromEntries(controls.map((control) => [control.id.split("-")[1], Number(control.value)]));
     lab.querySelectorAll("output").forEach((output) => {
@@ -107,11 +110,15 @@ document.querySelectorAll("[data-quantum-lab]").forEach((lab) => {
         && ["pairs", "trials", "tests"].includes(name) ? value.toLocaleString() : percent(value);
     });
     readout.textContent = quantumLabs[lab.dataset.quantumLab](lab, values);
+    presets.forEach(({button, values: settings}) => {
+      const active = controls.every((control) => !settings.has(control.id)
+        || Number(control.value) === Number(settings.get(control.id)));
+      button.setAttribute("aria-pressed", active);
+    });
   };
   controls.forEach((control) => control.addEventListener("input", draw));
-  lab.querySelectorAll("[data-quantum-preset]").forEach((button) => {
+  presets.forEach(({button, values}) => {
     button.addEventListener("click", () => {
-      const values = new URLSearchParams(button.dataset.quantumPreset);
       controls.forEach((control) => {
         if (values.has(control.id)) control.value = values.get(control.id);
       });
