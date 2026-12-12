@@ -42,6 +42,30 @@ $$
 
 A projective measurement followed by preparation of its result attains equality. In the isotropic model above, pure-state fidelity exceeds this benchmark iff $v>1/3$. Different input priors, additional copies, known preparation labels, or selective acceptance require their own benchmark. [Massar and Popescu (1995)](https://doi.org/10.1103/PhysRevLett.74.1259) · [Horodecki, Horodecki and Horodecki (1999)](https://doi.org/10.1103/PhysRevA.60.1888)
 
+## Time travel, proper time, and causal loops
+
+[Interactive clock comparison and loop model](https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-vi-teleportation.html#time-travel)
+
+### Clock comparison in flat spacetime
+
+Let home-frame coordinate time run from $0$ to $T$ between departure and reunion. The home clock remains at rest. The traveler moves at speed $v<c$ on two equal coordinate-time legs with opposite velocities and an idealized instantaneous turnaround. In flat spacetime the proper-time differential is $d\tau=dt\sqrt{1-v(t)^2/c^2}$. The constant-speed legs give
+
+$$
+\tau_{\mathrm{home}}=T,\qquad
+\tau_{\mathrm{traveler}}=T\sqrt{1-v^2/c^2},\qquad
+\Delta\tau=T-\tau_{\mathrm{traveler}}.
+$$
+
+At $T=10$ years and $v=0.8c$, the clocks read 10 and 6 elapsed years at reunion. Both travelers reach the same future event. Their elapsed times differ because the worldlines differ, independently of the observers' reports. Both clocks advance along future-directed timelike paths. Implementing a finite turnaround or including gravity requires integrating proper time along the corresponding trajectories. Hafele and Keating measured relativistic clock differences using airborne atomic clocks in Earth's gravitational field. Their experiment combines motion and gravity. [Hafele and Keating (1972)](https://doi.org/10.1126/science.177.4044.168)
+
+A behavioral extension can compare physical elapsed time with judged duration. Randomize cues and attention across matched clock intervals, record duration estimates and confidence separately, and reserve held-out trials to assess the model. A change in the report under fixed clock readings would concern judgment of duration. The relativistic calculation predicts the clock readings and contains no model of that judgment.
+
+### A stipulated causal loop
+
+Some formal spacetime solutions contain closed timelike curves under specified assumptions. Consider a separate abstract model that assumes an available loop and carries a classical bit. For deterministic update $f$ and incoming bit $b$, require $f(b)=b$. The identity map has two fixed points. Reset to zero has one. Inversion has none. If instead consistency is imposed on probability distributions, inversion maps probability $p$ of bit one to $1-p$ and fixes $p=1/2$. That stationary ensemble does not supply a consistent individual classical bit history.
+
+The fixed-point exercise imposes a boundary condition on a model and supplies no physical mechanism for generating the loop. Proposed spacetime constructions face questions of energy conditions, stability, and chronology protection. The teleportation calculation in this protocol uses ordinary causal ordering and requires the classical outcome before the Pauli correction can reconstruct the input. [Morris, Thorne and Yurtsever (1988)](https://doi.org/10.1103/PhysRevLett.61.1446) · [Hawking (1992)](https://doi.org/10.1103/PhysRevD.46.603)
+
 ## A proposed measurement of observer access
 
 ### Predicted physical decoding and behavioral reporting

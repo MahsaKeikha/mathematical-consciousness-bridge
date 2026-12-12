@@ -12,7 +12,7 @@ Research VI studies identifiability under restricted observation and control. Gi
 
 The companion protocol examines what position and momentum correlations establish in electron-photon imaging, derives the no-signalling constraint on local records, and specifies a proposed sender-receiver experiment. [Technical protocol](research_vi_quantum_correlations.md) · [Interactive chapter](https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-vi-quantum.html)
 
-The teleportation extension distinguishes corrected quantum state transfer, physical decoding, and subsequent behavioral report. [Teleportation protocol](research_vi_teleportation.md) · [Interactive chapter](https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-vi-teleportation.html)
+The teleportation extension distinguishes corrected quantum state transfer, physical decoding, and subsequent behavioral report. [Teleportation protocol](research_vi_teleportation.md) · [Interactive chapter](https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-vi-teleportation.html) The extension also compares relativistic proper time and consistency in a hypothetical causal loop. [Time-travel model](research_vi_teleportation.md#time-travel-proper-time-and-causal-loops)
 
 ## Models and implementation
 

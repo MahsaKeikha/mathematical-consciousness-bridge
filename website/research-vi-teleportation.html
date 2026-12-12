@@ -9,8 +9,8 @@
 <link rel="stylesheet" href="research-v.css?v=reference-calibration">
 <link rel="stylesheet" href="research-vi.css?v=dimension-examples">
 <link rel="stylesheet" href="research-vi-quantum.css?v=guided-labs">
-<link rel="stylesheet" href="research-vi-teleportation.css">
-<script src="research-vi-teleportation.js" defer></script>
+<link rel="stylesheet" href="research-vi-teleportation.css?v=time-travel">
+<script src="research-vi-teleportation.js?v=time-travel" defer></script>
 </head>
 <body class="research-landing obs-page topo-page beyond-page quantum-page teleportation-page">
 <a class="platform-skip" href="#content">Skip to content</a>
@@ -36,7 +36,7 @@
     <p class="art-credit">AI-generated concept illustration</p>
   </section>
   <nav class="topo-jumps beyond-jumps" aria-label="On this page">
-    <a href="#principle">The protocol</a><a href="#protocol-lab">State transfer lab</a><a href="#access-lab">Conscious access lab</a><a href="#sources">Sources</a>
+    <a href="#principle">The protocol</a><a href="#protocol-lab">State transfer lab</a><a href="#access-lab">Conscious access lab</a><a href="#time-travel">Time travel</a><a href="#sources">Sources</a>
   </nav>
   <noscript><p>Enable JavaScript to run both labs. The explanations and sources are available below.</p></noscript>
   <section class="beyond-section" id="principle" aria-labelledby="principle-title">
@@ -148,6 +148,77 @@
       <p>Use fresh, balanced random targets. Record device accuracy before collecting the participant’s report. Keep the displays and response demands matched across channel conditions. Predeclare objective discrimination and a separate measure of subjective visibility or confidence. Compare held-out trials with a calibrated classical control.</p>
       <p>The lab uses the optimal two-state discrimination rule and a stipulated random-response model. A participant who reports a displayed bit may demonstrate access to the display. Showing that a quantum resource changed information available at the receiver requires a separate calibrated channel comparison.</p>
     </details>
+  </section>
+
+  <section class="beyond-section" id="time-travel" aria-labelledby="time-travel-title">
+    <div class="beyond-feature">
+      <figure class="beyond-art">
+        <img src="assets/research-vi/teleportation/time-travel.webp" alt="Two illuminated optical clocks trace separate paths toward a shared point in an observatory" width="1200" height="675" loading="lazy">
+        <figcaption>AI-generated concept illustration · Two paths, one reunion</figcaption>
+      </figure>
+      <div class="beyond-copy">
+        <p class="topo-label">Time travel · Relativity and causal structure</p>
+        <h2 id="time-travel-title">Can two travelers reach the same future at different ages?</h2>
+        <p>Yes. Clocks that follow different paths through spacetime can accumulate different elapsed times. Travelling into the past would require a different physical mechanism.</p>
+        <details class="quantum-details">
+          <summary>What has been measured</summary>
+          <p>Hafele and Keating compared airborne and ground-based atomic clocks. Their experiment tested relativistic clock shifts, including contributions from motion and gravity. The simulator below isolates the effect of motion in flat spacetime.</p>
+          <p><a href="https://doi.org/10.1126/science.177.4044.168">Hafele and Keating · Observed relativistic time gains</a></p>
+        </details>
+      </div>
+    </div>
+    <div class="beyond-instrument quantum-instrument">
+      <figure class="beyond-plot teleportation-figure">
+        <canvas id="time-worldlines" width="760" height="380" role="img" aria-label="Home and traveling clock worldlines" aria-describedby="time-worldline-caption time-clock-readout"></canvas>
+        <figcaption id="time-worldline-caption">Cyan marks the home clock. Violet marks the traveler’s path when moving. The dashed reference is a light-speed round trip on these axes. At rest both paths overlap.</figcaption>
+      </figure>
+      <div class="instrument-controls">
+        <fieldset class="teleportation-steps">
+          <legend>Compare the clocks</legend>
+          <button type="button" data-time-speed="0">Stay home</button>
+          <button type="button" data-time-speed="80">Travel at 0.8c</button>
+          <button type="button" data-time-speed="99">Travel at 0.99c</button>
+        </fieldset>
+        <label for="time-speed">Traveler’s speed <output for="time-speed"></output></label>
+        <input type="range" id="time-speed" min="0" max="99" step="1" value="80">
+        <label for="time-years">Home clock at reunion <output for="time-years"></output></label>
+        <input type="range" id="time-years" min="1" max="100" step="1" value="10">
+        <p class="beyond-readout" id="time-clock-readout" aria-live="polite"></p>
+      </div>
+    </div>
+    <details class="quantum-details">
+      <summary>How the clocks and conscious time differ</summary>
+      <p>Proper time is the interval a clock accumulates along its path. The home clock is inertial. The traveler makes two equal-duration legs at constant speed in opposite directions, with an idealized instantaneous turnaround. For home elapsed time T and speed v, the traveler’s elapsed time is T√(1 − v²/c²).</p>
+      <p>The clocks compare physical intervals. A participant’s felt duration is a separate measurement. A proposed study could match physical intervals while varying sequence and attentional cues, collect timing estimates and confidence, and compare those reports with independently recorded clock values. The simulation predicts clock readings.</p>
+    </details>
+
+    <div class="time-loop">
+      <h3>Could a message be consistent with its own past?</h3>
+      <p>Suppose a bit returns to the event where it was received. A consistent loop requires the outgoing bit to match the incoming bit.</p>
+      <div class="beyond-instrument quantum-instrument">
+        <div class="quantum-matrix">
+          <table>
+            <caption>One circuit around a hypothetical causal loop</caption>
+            <thead><tr><th scope="col">Incoming</th><th scope="col">Outgoing</th><th scope="col">Consistent</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">0</th><td data-time-output></td><td data-time-consistency></td></tr>
+              <tr><th scope="row">1</th><td data-time-output></td><td data-time-consistency></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="instrument-controls">
+          <label for="time-loop-rule">Rule applied to the incoming bit</label>
+          <select id="time-loop-rule"><option value="copy">Keep the bit</option><option value="flip" selected>Invert the bit</option><option value="reset">Set it to 0</option></select>
+          <p class="beyond-readout" id="time-loop-readout" aria-live="polite"></p>
+        </div>
+      </div>
+      <details class="quantum-details">
+        <summary>What the loop model assumes</summary>
+        <p>The loop is stipulated. A deterministic history requires a fixed point of the bit update. Inverting a bit leaves neither individual value fixed. An equal mixture is invariant under swapping its probabilities, which is a different condition from consistency of an individual classical bit.</p>
+        <p>Some general-relativistic constructions admit closed timelike curves under specific assumptions. Their physical realization is unresolved. The causal-loop table is a consistency calculation. Quantum teleportation still requires classical communication to arrive before the receiver can recover the state.</p>
+        <p><a href="https://doi.org/10.1103/PhysRevLett.61.1446">Morris, Thorne and Yurtsever · Wormholes and time machines</a> · <a href="https://doi.org/10.1103/PhysRevD.46.603">Hawking · Chronology protection conjecture</a></p>
+      </details>
+    </div>
   </section>
 
   <section class="quantum-sources" id="sources" aria-labelledby="sources-title">

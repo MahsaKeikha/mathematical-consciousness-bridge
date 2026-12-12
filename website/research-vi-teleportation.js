@@ -150,3 +150,94 @@ protocolControls.forEach((id) => element(id).addEventListener("input", updatePro
 accessControls.forEach((id) => element(id).addEventListener("input", updateAccess));
 updateProtocol();
 updateAccess();
+
+const speedControl = element("time-speed");
+const yearsControl = element("time-years");
+const timePlot = element("time-worldlines").getContext("2d");
+const timeRule = element("time-loop-rule");
+
+function drawWorldlines(beta) {
+  const {width, height} = timePlot.canvas;
+  const origin = 245;
+  const bottom = 310;
+  const top = 64;
+  const midpoint = (bottom + top) / 2;
+  const turn = origin + 285 * beta;
+  const path = (points, color, weight, dash = []) => {
+    timePlot.beginPath();
+    timePlot.moveTo(...points[0]);
+    points.slice(1).forEach((point) => timePlot.lineTo(...point));
+    timePlot.strokeStyle = color;
+    timePlot.lineWidth = weight;
+    timePlot.setLineDash(dash);
+    timePlot.stroke();
+    timePlot.setLineDash([]);
+  };
+  const label = (words, x, y, color = "#c4d0e5") => {
+    timePlot.fillStyle = color;
+    timePlot.font = "600 17px system-ui";
+    timePlot.fillText(words, x, y);
+  };
+
+  const background = timePlot.createLinearGradient(0, 0, width, height);
+  background.addColorStop(0, "#152841");
+  background.addColorStop(1, "#131a32");
+  timePlot.fillStyle = background;
+  timePlot.fillRect(0, 0, width, height);
+  path([[105, bottom], [620, bottom]], "#596982", 1);
+  path([[origin, bottom], [origin + 285, midpoint], [origin, top]], "#6f7896", 1, [5, 6]);
+  path([[origin, bottom], [origin, top]], "#95f1f1", 5);
+  if (beta > 0) path([[origin, bottom], [turn, midpoint], [origin, top]], "#c6acff", 5);
+  const events = [[origin, bottom], [origin, top]];
+  if (beta > 0) events.push([turn, midpoint]);
+  events.forEach(([x, y]) => {
+    timePlot.beginPath();
+    timePlot.arc(x, y, 6, 0, Math.PI * 2);
+    timePlot.fillStyle = "#f3efff";
+    timePlot.fill();
+  });
+  label("Reunion", origin - 98, top + 6);
+  label("Departure", origin - 106, bottom + 6);
+  label("Home clock", origin - 135, midpoint, "#95f1f1");
+  if (beta > 0) label("Turnaround", turn + 14, midpoint - 12, "#c6acff");
+  label("Position in home frame →", 375, 349);
+  label("Home-frame time ↑", 95, 32);
+}
+
+function updateClocks() {
+  const beta = Number(speedControl.value) / 100;
+  const home = Number(yearsControl.value);
+  const travel = home * Math.sqrt(1 - beta ** 2);
+  speedControl.labels[0].querySelector("output").value = `${beta.toFixed(2)}c`;
+  yearsControl.labels[0].querySelector("output").value = `${home} yr`;
+  drawWorldlines(beta);
+  element("time-clock-readout").textContent = `At reunion · Home ${home.toFixed(2)} yr · Traveler ${travel.toFixed(2)} yr · Difference ${(home - travel).toFixed(2)} yr.`;
+}
+
+function updateLoop() {
+  const outputs = {copy: [0, 1], flip: [1, 0], reset: [0, 0]}[timeRule.value];
+  const results = [...document.querySelectorAll("[data-time-consistency]")];
+  document.querySelectorAll("[data-time-output]").forEach((cell, input) => {
+    cell.textContent = outputs[input];
+    const consistent = outputs[input] === input;
+    results[input].textContent = consistent ? "Yes" : "No";
+    results[input].classList.toggle("time-consistent", consistent);
+  });
+  const conclusion = {
+    copy: "Both bits are consistent. The rule leaves the loop’s initial value undetermined.",
+    flip: "Neither bit is consistent. A fair probability distribution is invariant, even though neither individual bit is fixed.",
+    reset: "Only 0 is consistent. The rule selects a unique deterministic history.",
+  };
+  element("time-loop-readout").textContent = conclusion[timeRule.value];
+}
+
+[speedControl, yearsControl].forEach((control) => control.addEventListener("input", updateClocks));
+document.querySelectorAll("[data-time-speed]").forEach((button) => {
+  button.addEventListener("click", () => {
+    speedControl.value = button.dataset.timeSpeed;
+    updateClocks();
+  });
+});
+timeRule.addEventListener("input", updateLoop);
+updateClocks();
+updateLoop();

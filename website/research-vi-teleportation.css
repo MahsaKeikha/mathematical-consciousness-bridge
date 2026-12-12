@@ -18,3 +18,7 @@
 .teleportation-benchmark-track { position: relative; height: 10px; margin: 12px 0 7px; background: #263652; border-radius: 5px; }
 .teleportation-benchmark-track span { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, #aa94ff, #95f1f1); }
 .teleportation-benchmark-track i { position: absolute; left: 66.6667%; top: -3px; bottom: -3px; width: 2px; background: #f2f6ff; }
+
+.time-loop { margin-top: clamp(26px, 5vw, 54px); }
+.time-loop > p { max-width: 73ch; color: var(--obs-muted); }
+.quantum-matrix .time-consistent { border-color: #63baba; background: #193741; }
