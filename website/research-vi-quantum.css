@@ -1,0 +1,37 @@
+.quantum-page { background: radial-gradient(ellipse at 78% 2%, #202547, transparent 46rem), #080e19; }
+.quantum-hero img { object-position: 72% 52%; }
+.quantum-hero::after { background: linear-gradient(90deg, #060b17f6, #0a1126c2 47%, #10132d08 90%), linear-gradient(0deg, #080e19ef, transparent 72%); }
+.quantum-page .quantum-hero h1 { max-width: none; font-size: clamp(2.4rem, 5.3vw, 5.2rem) !important; line-height: .95; overflow-wrap: normal; word-break: normal; }
+.quantum-page main.topo-wrap > .quantum-intro { max-width: 80ch; padding-top: 15px; margin-bottom: 52px; }
+.quantum-intro p, .quantum-note { color: var(--obs-muted); }
+.quantum-page .quantum-module img { aspect-ratio: 1.65; object-position: center; }
+.quantum-page .quantum-instrument { align-items: stretch; gap: 14px; }
+.quantum-visuals, .quantum-matrix, .quantum-audit {
+  background: radial-gradient(ellipse at top, #1a2543, #0b1425 80%);
+  border: 1px solid var(--obs-line);
+  border-radius: var(--obs-radius);
+  padding: clamp(12px, 2vw, 26px);
+}
+.quantum-visuals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-content: center; }
+.quantum-visuals figure { margin: 0; min-width: 0; }
+.quantum-visuals canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 5px; image-rendering: pixelated; }
+.quantum-visuals figcaption { padding-inline: 0; color: var(--obs-muted); font-size: .75rem; }
+.quantum-matrix { display: grid; align-items: center; }
+.quantum-matrix table { width: 100%; margin: 0; border-collapse: separate; border-spacing: 5px; }
+.quantum-matrix caption { color: var(--obs-muted); text-align: left; padding: 8px; }
+.quantum-matrix th, .quantum-matrix td { padding: clamp(8px, 1.7vw, 20px); text-align: center; }
+.quantum-matrix td { border: 1px solid #56638b; border-radius: 6px; color: #f2f5ff; font: 600 1.08rem var(--topo-mono); }
+.quantum-matrix .quantum-marginal td { border-color: #53aebc; background: #183642; }
+.quantum-note { max-width: 82ch; margin-top: 16px; }
+.quantum-audit { display: grid; align-content: center; }
+.quantum-audit dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.quantum-audit dt { color: var(--obs-muted); }
+.quantum-audit dd { color: var(--obs-accent); font-size: clamp(1.5rem, 4vw, 3rem); margin: 6px 0 0; line-height: 1; }
+.quantum-meter { height: 12px; margin: 8px 0 16px; overflow: hidden; border-radius: 10px; background: #293956; }
+.quantum-meter span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, #a991ff, #95f1f1); }
+.quantum-sources { border-top: 1px solid var(--obs-line); padding-top: 26px !important; }
+.quantum-sources li { margin-bottom: .5rem; }
+@media (max-width: 760px) {
+  .quantum-hero::after { background: linear-gradient(0deg, #070d1bf5 10%, #070d1bae 60%, #070d1b20); }
+  .quantum-visuals { gap: 6px; }
+}

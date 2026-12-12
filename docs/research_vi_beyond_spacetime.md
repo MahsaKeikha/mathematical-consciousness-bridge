@@ -8,6 +8,10 @@ Mahsa Keikha · [Interactive chapter](https://mahsakeikha.github.io/mathematical
 
 Research VI studies identifiability under restricted observation and control. Given competing models with latent states, the central question is which physically admissible measurements can distinguish their predictions. The program develops worked examples in projected geometry, quantum dynamics, and statistical experiment design. In a fixed-design Gaussian model with polynomial calibration nuisance terms, it gives an exact information bound, an attaining probe schedule, and a worst-case power calculation under bounded systematic bias. A separate set of proposed behavioral studies concerns information access, planning, and conscious report. The analytic results hold under the stated model assumptions. Extra-dimensional couplings and claims about subjective experience remain hypotheses requiring independently specified observations and controls.
 
+## Quantum correlations and conscious access
+
+The companion protocol examines what position and momentum correlations establish in electron-photon imaging, derives the no-signalling constraint on local records, and specifies a proposed sender-receiver experiment. [Technical protocol](research_vi_quantum_correlations.md) · [Interactive chapter](https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-vi-quantum.html)
+
 ## Models and implementation
 
 | Investigation | Model | Scope |
