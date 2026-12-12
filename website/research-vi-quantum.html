@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="scientific-observatory.css?v=compact-research">
 <link rel="stylesheet" href="research-v.css?v=reference-calibration">
 <link rel="stylesheet" href="research-vi.css?v=dimension-examples">
-<link rel="stylesheet" href="research-vi-quantum.css?v=compact-labs">
+<link rel="stylesheet" href="research-vi-quantum.css?v=guided-labs">
 <script src="research-vi-quantum.js?v=compact-labs" defer></script>
 </head>
 <body class="research-landing obs-page topo-page beyond-page quantum-page">
@@ -26,9 +26,9 @@
     <div class="beyond-hero-copy">
       <p class="topo-label">Research VI · Quantum correlations and conscious access</p>
       <h1 id="quantum-title">What can<br>entanglement reveal?</h1>
-      <p class="hero-lead">Match two records and a hidden image appears. Change one detector’s setting and test what the other can learn.</p>
+      <p class="hero-lead">Comparing two detector records can reveal an image. Can a receiver learn what the sender chose from their own record alone?</p>
       <div class="topo-actions">
-        <a class="topo-action primary" href="#coincidence">Reconstruct a hidden image</a>
+        <a class="topo-action primary" href="#experiment">Start with the published experiment</a>
         <a class="topo-action" href="https://github.com/mahsakeikha/mathematical-consciousness-bridge/blob/main/docs/research_vi_quantum_correlations.md">Read the research protocol</a>
       </div>
     </div>
@@ -38,11 +38,6 @@
     <a href="#experiment">The experiment</a><a href="#coincidence">Coincidence imaging</a><a href="#bell">Entanglement and signalling</a><a href="#conscious-access">Conscious access</a><a href="#sources">Sources</a>
   </nav>
   <noscript><p>Enable JavaScript to run the three labs. The published result and study protocol are described below.</p></noscript>
-  <nav class="quantum-lab-index" aria-label="Choose an experiment">
-    <a href="#coincidence"><span class="topo-label">Lab 01</span><strong>Recover an image</strong></a>
-    <a href="#bell"><span class="topo-label">Lab 02</span><strong>Flip a correlation</strong></a>
-    <a href="#conscious-access"><span class="topo-label">Lab 03</span><strong>Test a claim</strong></a>
-  </nav>
   <section class="beyond-section quantum-evidence" id="experiment" aria-labelledby="experiment-title">
     <div class="beyond-feature">
       <figure class="beyond-art">
@@ -52,6 +47,7 @@
       <div class="beyond-copy">
         <p class="topo-label">Published experiment · Nature Physics</p>
         <h2 id="experiment-title">What the microscope measured</h2>
+        <p>The study found entanglement between electrons and photons. It measured correlations between paired detections. The labs below ask how that differs from sending a message and what a separate human study would need to test.</p>
         <div class="quantum-metric"><strong>&gt;24σ</strong><span>Reported violation of the separability bound under the authors’ analysis</span></div>
         <details class="quantum-details">
           <summary>Methods and original paper</summary>
@@ -64,6 +60,11 @@
     </div>
   </section>
 
+  <nav class="quantum-lab-index" aria-label="Guided experiments">
+    <a href="#coincidence"><span class="topo-label">Lab 01</span><strong>Reconstruct an image</strong></a>
+    <a href="#bell"><span class="topo-label">Lab 02</span><strong>Test for a signal</strong></a>
+    <a href="#conscious-access"><span class="topo-label">Lab 03</span><strong>Plan a human study</strong></a>
+  </nav>
   <section class="beyond-section quantum-module" id="coincidence" aria-labelledby="coincidence-title">
     <div class="beyond-feature">
       <figure class="beyond-art">
@@ -72,14 +73,15 @@
       </figure>
       <div class="beyond-copy">
         <p class="topo-label">Lab 01 · Synthetic classical reference</p>
-        <h2 id="coincidence-title">An image hidden in the joint record</h2>
+        <h2 id="coincidence-title">An image appears when the records match</h2>
+        <p>One detector logs positions and the other logs clicks. Try <strong>Match records</strong> and <strong>Shift records</strong> to see why the pairing matters.</p>
       </div>
     </div>
     <div class="beyond-instrument quantum-instrument" data-quantum-lab="ghost">
       <div class="quantum-visuals">
         <figure><canvas width="240" height="240" role="img" aria-label="Reference mask pattern"></canvas><figcaption>Object mask</figcaption></figure>
-        <figure><canvas width="240" height="240" role="img" aria-label="Position detector singles"></canvas><figcaption>Position record alone</figcaption></figure>
-        <figure><canvas width="240" height="240" role="img" aria-label="Position record conditioned on a bucket click"></canvas><figcaption>Coincidence reconstruction</figcaption></figure>
+        <figure><canvas width="240" height="240" role="img" aria-label="Position detector singles"></canvas><figcaption>Positions alone</figcaption></figure>
+        <figure><canvas width="240" height="240" role="img" aria-label="Position record conditioned on a bucket click"></canvas><figcaption>Positions after pairing</figcaption></figure>
       </div>
       <div class="instrument-controls">
         <div class="portrait-presets quantum-presets"><button type="button" data-quantum-preset="ghost-alignment=0">Match records</button><button type="button" data-quantum-preset="ghost-alignment=1">Shift records</button></div>
@@ -105,6 +107,7 @@
       <p class="instrument-equation">P(click | position) = a + (1 − a)ηM(position)</p>
       <p>The simulator uses classically shared positions and produces synthetic images. Image recovery is compatible with classical correlations. The published entanglement claim relies on the additional position and momentum witness.</p>
     </details>
+    <a class="quantum-next" href="#bell">Next · Test for a signal →</a>
   </section>
 
   <section class="beyond-section quantum-module" id="bell" aria-labelledby="bell-title">
@@ -115,7 +118,8 @@
       </figure>
       <div class="beyond-copy">
         <p class="topo-label">Lab 02 · Idealized two-qubit experiment</p>
-        <h2 id="bell-title">The correlation changes. The receiver sees the same odds.</h2>
+        <h2 id="bell-title">Can the receiver detect a choice?</h2>
+        <p>Alice and Bob each measure one part of the pair. Switch between the two presets and watch <strong>Bob alone</strong> stay at 50:50 even as the joint table changes.</p>
       </div>
     </div>
     <div class="beyond-instrument quantum-instrument" data-quantum-lab="bell">
@@ -151,6 +155,7 @@
       <p class="instrument-equation">CHSH magnitude = 2√2 × visibility</p>
       <p>Bob can recover a conditional distribution once Alice’s outcomes are available for comparison. His unconditional local probabilities remain independent of Alice’s setting in standard quantum mechanics.</p>
     </details>
+    <a class="quantum-next" href="#conscious-access">Next · Plan a human study →</a>
   </section>
 
   <section class="beyond-section quantum-module" id="conscious-access" aria-labelledby="conscious-title">
@@ -161,14 +166,15 @@
       </figure>
       <div class="beyond-copy">
         <p class="topo-label">Lab 03 · Proposed study and exact testing</p>
-        <h2 id="conscious-title">What would count as evidence of conscious access?</h2>
+        <h2 id="conscious-title">What would a human study need to show?</h2>
+        <p>Imagine a sender given a random bit and a receiver trying to guess it. This proposed study starts by asking whether the receiver can do better than a calibrated baseline.</p>
       </div>
     </div>
     <div class="beyond-instrument quantum-instrument" data-quantum-lab="audit">
       <div class="quantum-audit">
         <dl>
-          <div><dt>Minimum correct for rejection</dt><dd data-threshold>Pending</dd></div>
-          <div><dt>Power at selected accuracy</dt><dd data-power>Pending</dd></div>
+          <div><dt>Correct guesses needed</dt><dd data-threshold>Pending</dd></div>
+          <div><dt>Chance of detecting the effect</dt><dd data-power>Pending</dd></div>
         </dl>
         <div class="quantum-meter" aria-hidden="true"><span></span></div>
       </div>
@@ -192,11 +198,11 @@
       <summary>Study design, controls, and interpretation</summary>
       <p>Set the number of trials and planned tests. See how many correct responses the study would need.</p>
       <p>Generate each target bit independently and lock the receiver’s response before revealing it. Specify a primary endpoint in advance. Match active and sham sessions, audit timing and ordinary communication channels, and reserve new data for replication.</p>
-      <p>Justify the null accuracy cap independently. The calculation assumes independent trials and uses Bonferroni correction across the planned test family.</p>
+      <p>Statistical power is the probability that the test detects the effect if the assumed receiver accuracy is correct. Justify the null accuracy cap independently. The calculation assumes independent trials and uses Bonferroni correction across the planned test family.</p>
       <ul>
         <li><strong>Correlation.</strong> Compare aligned records with a calibrated accidental-coincidence baseline.</li>
         <li><strong>Communication.</strong> Test whether a receiver can decode a chosen input before any record comparison.</li>
-        <li><strong>Conscious access.</strong> Measure report accuracy, confidence, and ordinary cue use separately. An entanglement claim requires a verified resource and a prespecified comparison with a separable control.</li>
+        <li><strong>Conscious access.</strong> Measure report accuracy, confidence, and ordinary cue use separately. A claim that entanglement influences performance requires a verified resource and a prespecified comparison with a separable control.</li>
       </ul>
     </details>
   </section>

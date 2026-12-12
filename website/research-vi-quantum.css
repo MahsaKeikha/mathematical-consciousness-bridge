@@ -142,3 +142,16 @@
   .quantum-page main.topo-wrap > .quantum-module { margin-bottom: 46px; }
   .quantum-page .quantum-module .beyond-copy h2 { margin-bottom: 0; }
 }
+
+.quantum-page .quantum-evidence + .quantum-lab-index {
+  margin-top: clamp(-46px, -4vw, -20px);
+}
+.quantum-next {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 5px;
+  color: var(--obs-accent);
+  font-size: .88rem;
+  font-weight: 650;
+}
