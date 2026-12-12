@@ -8,8 +8,8 @@
 <link rel="stylesheet" href="scientific-observatory.css?v=compact-research">
 <link rel="stylesheet" href="research-v.css?v=reference-calibration">
 <link rel="stylesheet" href="research-vi.css?v=dimension-examples">
-<link rel="stylesheet" href="research-vi-quantum.css?v=evidence">
-<script src="research-vi-quantum.js?v=evidence" defer></script>
+<link rel="stylesheet" href="research-vi-quantum.css?v=lab-presets">
+<script src="research-vi-quantum.js?v=lab-presets" defer></script>
 </head>
 <body class="research-landing obs-page topo-page beyond-page quantum-page">
 <a class="platform-skip" href="#content">Skip to content</a>
@@ -75,6 +75,7 @@
         <input id="ghost-background" type="range" min="0" max="1" step=".01" value=".05">
         <label for="ghost-alignment">Record alignment</label>
         <select id="ghost-alignment"><option value="0">Matched events</option><option value="1">Shifted by one event</option></select>
+        <div class="portrait-presets quantum-presets"><button type="button" data-quantum-preset="ghost-alignment=0">Match records</button><button type="button" data-quantum-preset="ghost-alignment=1">Shift records</button></div>
         <p class="beyond-readout" data-readout aria-live="polite"></p>
         <p class="instrument-note">Each count panel uses its own brightness scale. The readout reports the number of accepted events and the expected mask contrast.</p>
       </div>
@@ -114,6 +115,7 @@
         <select id="bell-alice"><option value="0">A₀</option><option value="1">A₁</option></select>
         <label for="bell-bob">Bob’s setting</label>
         <select id="bell-bob"><option value="0">B₀</option><option value="1" selected>B₁</option></select>
+        <div class="portrait-presets quantum-presets"><button type="button" data-quantum-preset="bell-alice=0&amp;bell-bob=1&amp;bell-visibility=1">Correlated outcomes</button><button type="button" data-quantum-preset="bell-alice=1&amp;bell-bob=1&amp;bell-visibility=1">Anticorrelated outcomes</button></div>
         <p class="beyond-readout" data-readout aria-live="polite"></p>
       </div>
     </div>
@@ -151,6 +153,7 @@
         <input id="audit-effect" type="range" min=".50" max=".85" step=".01" value=".65">
         <label for="audit-tests">Number of tests <output for="audit-tests"></output></label>
         <input id="audit-tests" type="range" min="1" max="20" step="1" value="1">
+        <div class="portrait-presets quantum-presets"><button type="button" data-quantum-preset="audit-tests=1">One planned test</button><button type="button" data-quantum-preset="audit-tests=20">Twenty planned tests</button></div>
         <p class="beyond-readout" data-readout aria-live="polite"></p>
       </div>
     </div>
@@ -191,6 +194,7 @@
     </div>
     <div class="topo-actions">
       <a class="topo-action primary" href="https://github.com/mahsakeikha/mathematical-consciousness-bridge/blob/main/docs/research_vi_quantum_correlations.md">Read the derivations and study protocol</a>
+      <a class="topo-action" href="https://github.com/mahsakeikha/mathematical-consciousness-bridge/blob/main/docs/research_vi_quantum_correlations.md#benchmark-figure">View the analytic benchmarks</a>
       <a class="topo-action" href="research-vi.html">Back to Beyond Spacetime</a>
     </div>
   </section>

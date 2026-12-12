@@ -6,6 +6,12 @@
 
 Coincidence imaging estimates properties of a joint record. Communication requires a controlled sender input to change the distribution of the receiver's local record. This note separates those claims through a classical coincidence-imaging model and an exact two-qubit no-signalling calculation. It then specifies how to test a sender-receiver association with a prespecified score, calibrated null, and held-out replication. The calculations apply to the stated models. The proposed behavioral and resource-manipulation experiments have no reported data.
 
+## Interactive demonstrations
+
+- [Coincidence imaging](https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-vi-quantum.html#coincidence). Compare matched and shifted event records with the same singles and accepted-event count.
+- [Bell correlations and no-signalling](https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-vi-quantum.html#bell). Reverse the joint correlation while observing Bob's unchanged local probabilities.
+- [Sender-receiver study design](https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-vi-quantum.html#conscious-access). Compare rejection thresholds and power for different prespecified test families.
+
 ## Experimental basis
 
 Preimesberger, Bogdanov, Bicket, Rembold and Haslinger generated electron-photon pairs by transition radiation in a transmission electron microscope equipped for cathodoluminescence. The authors estimated transverse position and momentum correlations using coincidence-based imaging and assessed a continuous-variable entanglement witness derived from an uncertainty relation. They reported violation of the witness bound at more than 24 standard deviations under their analysis. The result is evidence for electron-photon entanglement under the witness assumptions. The cited experiment concerns the joint physical state and contains no sender-receiver behavioral protocol. Its witness and the two-qubit CHSH calculation below are distinct observables. [Primary paper, Nature Physics (2026)](https://doi.org/10.1038/s41567-026-03506-x)
@@ -77,6 +83,18 @@ P_{q_0}(K\ge k)\le 0.05/m.
 $$
 
 Power is $P_{q_1}(K\ge k)$ under the assumed fixed alternative $q_1$. The Bonferroni family-wise guarantee holds without independence across tests. Each individual test still requires a valid null distribution. If trials share session-level state, use a prespecified blocked randomization or a valid clustered analysis. A fixed binomial sample-size calculation cannot justify unrestricted interim looks or data-dependent endpoints. The selected null cap, test family, and alternative accuracy must be reported with the power estimate.
+
+## Benchmark figure
+
+![Analytic benchmarks with four coincidence model images, Bell joint and marginal probabilities, and two binomial power curves](assets/research-vi/quantum-benchmarks.png)
+
+**Figure 1. Analytic model predictions.** A compares the binary object mask with the expected position densities, using $a=0.05$ and $\eta=0.70$. A2 through A4 share a color scale normalized to uniform density. B fixes Bob's setting at $B_1$ and compares joint and marginal probabilities as the Bell-state visibility varies. C uses null accuracy $q_0=0.50$, alternative accuracy $q_1=0.65$, and a family-wise error budget of 0.05. The sawtooth changes in power arise because the rejection threshold is an integer. All panels are calculated from the specified models.
+
+Regenerate the figure with Python, NumPy, and Matplotlib. [Figure source](../scripts/plot_research_vi_quantum.py)
+
+```sh
+python scripts/plot_research_vi_quantum.py
+```
 
 ## Reproducibility
 

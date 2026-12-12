@@ -109,5 +109,14 @@ document.querySelectorAll("[data-quantum-lab]").forEach((lab) => {
     readout.textContent = quantumLabs[lab.dataset.quantumLab](lab, values);
   };
   controls.forEach((control) => control.addEventListener("input", draw));
+  lab.querySelectorAll("[data-quantum-preset]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const values = new URLSearchParams(button.dataset.quantumPreset);
+      controls.forEach((control) => {
+        if (values.has(control.id)) control.value = values.get(control.id);
+      });
+      draw();
+    });
+  });
   draw();
 });

@@ -52,3 +52,5 @@
 @media (max-width: 640px) {
   .quantum-sources-grid { grid-template-columns: 1fr; }
 }
+
+.quantum-presets { margin: 12px 0; }
