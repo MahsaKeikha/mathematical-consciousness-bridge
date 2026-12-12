@@ -22,3 +22,12 @@
 .time-loop { margin-top: clamp(26px, 5vw, 54px); }
 .time-loop > p { max-width: 73ch; color: var(--obs-muted); }
 .quantum-matrix .time-consistent { border-color: #63baba; background: #193741; }
+
+.futures-lab { margin-top: clamp(26px, 5vw, 52px); }
+.futures-lab > p { max-width: 75ch; color: var(--obs-muted); }
+.futures-results .instrument-note { margin: 10px 0 0; }
+.futures-bar { display: grid; grid-template-columns: minmax(85px, .7fr) minmax(60px, 1fr) 4.4rem; align-items: center; gap: 8px; margin-top: 13px; font-size: .83rem; }
+.futures-bar div { height: 9px; background: #2b3a55; border-radius: 6px; overflow: hidden; }
+.futures-bar div span { display: block; height: 100%; background: #c7a9ff; }
+.futures-bar:last-of-type div span { background: var(--obs-accent); }
+.futures-bar output { text-align: right; color: var(--obs-accent); }

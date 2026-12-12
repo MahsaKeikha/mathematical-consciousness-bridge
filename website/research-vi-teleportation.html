@@ -9,8 +9,8 @@
 <link rel="stylesheet" href="research-v.css?v=reference-calibration">
 <link rel="stylesheet" href="research-vi.css?v=dimension-examples">
 <link rel="stylesheet" href="research-vi-quantum.css?v=guided-labs">
-<link rel="stylesheet" href="research-vi-teleportation.css?v=time-travel">
-<script src="research-vi-teleportation.js?v=time-travel" defer></script>
+<link rel="stylesheet" href="research-vi-teleportation.css?v=possible-futures">
+<script src="research-vi-teleportation.js?v=possible-futures" defer></script>
 </head>
 <body class="research-landing obs-page topo-page beyond-page quantum-page teleportation-page">
 <a class="platform-skip" href="#content">Skip to content</a>
@@ -36,7 +36,7 @@
     <p class="art-credit">AI-generated concept illustration</p>
   </section>
   <nav class="topo-jumps beyond-jumps" aria-label="On this page">
-    <a href="#principle">The protocol</a><a href="#protocol-lab">State transfer lab</a><a href="#access-lab">Conscious access lab</a><a href="#time-travel">Time travel</a><a href="#sources">Sources</a>
+    <a href="#principle">The protocol</a><a href="#protocol-lab">State transfer lab</a><a href="#access-lab">Conscious access lab</a><a href="#time-travel">Time travel</a><a href="#possible-futures">Choosing a future</a><a href="#sources">Sources</a>
   </nav>
   <noscript><p>Enable JavaScript to run both labs. The explanations and sources are available below.</p></noscript>
   <section class="beyond-section" id="principle" aria-labelledby="principle-title">
@@ -217,6 +217,81 @@
         <p>The loop is stipulated. A deterministic history requires a fixed point of the bit update. Inverting a bit leaves neither individual value fixed. An equal mixture is invariant under swapping its probabilities, which is a different condition from consistency of an individual classical bit.</p>
         <p>Some general-relativistic constructions admit closed timelike curves under specific assumptions. Their physical realization is unresolved. The causal-loop table is a consistency calculation. Quantum teleportation still requires classical communication to arrive before the receiver can recover the state.</p>
         <p><a href="https://doi.org/10.1103/PhysRevLett.61.1446">Morris, Thorne and Yurtsever · Wormholes and time machines</a> · <a href="https://doi.org/10.1103/PhysRevD.46.603">Hawking · Chronology protection conjecture</a></p>
+      </details>
+    </div>
+  </section>
+
+  <section class="beyond-section" id="possible-futures" aria-labelledby="futures-title">
+    <div class="beyond-feature">
+      <figure class="beyond-art">
+        <img src="assets/research-vi/teleportation/possible-futures.webp" alt="An observer stands at a control station where several illuminated optical paths diverge" width="1200" height="675" loading="lazy">
+        <figcaption>AI-generated concept illustration · Several possible outcomes</figcaption>
+      </figure>
+      <div class="beyond-copy">
+        <p class="topo-label">Quantum jumps · Conscious agency</p>
+        <h2 id="futures-title">Can we choose which future we experience?</h2>
+        <p>We can choose actions that change the odds of what happens next. Quantum experiments can also change outcome probabilities by changing physical controls. A way for intention alone to select a quantum outcome or move an observer between universes has yet to be demonstrated.</p>
+        <details class="quantum-details">
+          <summary>What physicists mean by a quantum jump</summary>
+          <p>In laboratory quantum optics, a jump can refer to an abrupt transition inferred from a monitored system, such as the start or end of photon fluorescence from an ion. In the Everett interpretation, branches concern decohered components of the quantum state. The interpretation supplies no operation for a person to select a branch by preference or to travel from one branch to another.</p>
+          <p><a href="https://doi.org/10.1103/PhysRevLett.56.2797">Nagourney et al. · Observation of quantum jumps</a> · <a href="https://doi.org/10.1103/RevModPhys.76.1267">Schlosshauer · Decoherence and interpretations</a></p>
+        </details>
+      </div>
+    </div>
+
+    <div class="futures-lab" aria-labelledby="steering-title">
+      <h3 id="steering-title">Change the odds, or change which trials you count?</h3>
+      <p>Rotate a prepared qubit before measurement. Then switch to a record that keeps only target outcomes and compare the success rate with the fraction of trials retained.</p>
+      <div class="beyond-instrument">
+        <div class="quantum-audit futures-results">
+          <dl>
+            <div><dt>Target in all trials</dt><dd id="jump-target">Pending</dd></div>
+            <div><dt>Target in retained trials</dt><dd id="jump-retained">Pending</dd></div>
+          </dl>
+          <div class="quantum-meter" aria-hidden="true"><span id="jump-meter"></span></div>
+          <p class="instrument-note" id="jump-readout" aria-live="polite"></p>
+        </div>
+        <div class="instrument-controls">
+          <fieldset class="teleportation-steps">
+            <legend>Which outcomes enter the report?</legend>
+            <button type="button" data-jump-filter="0" aria-pressed="true">All trials</button>
+            <button type="button" data-jump-filter="1" aria-pressed="false">Target outcomes only</button>
+          </fieldset>
+          <label for="jump-angle">Physical rotation θ <output for="jump-angle"></output></label>
+          <input id="jump-angle" type="range" min="0" max="180" step="1" value="60">
+          <label for="jump-visibility">State visibility <output for="jump-visibility"></output></label>
+          <input id="jump-visibility" type="range" min="0" max="1" step=".01" value=".90">
+        </div>
+      </div>
+      <details class="quantum-details">
+        <summary>The measurement and selection rules</summary>
+        <p>A preparation starting at |0⟩ is rotated about the y axis before a Z measurement. With visibility v, the target outcome |1⟩ has probability (1 − v cos θ)/2. The controller changes the physical rotation. Keeping target outcomes after measurement changes the reporting denominator, while the original probability remains the same.</p>
+      </details>
+    </div>
+
+    <div class="futures-lab" aria-labelledby="agency-futures-title">
+      <h3 id="agency-futures-title">Choose a strategy for a future you can affect</h3>
+      <p>Choose a goal, identify actions that could change its chances, and revise the plan as constraints change. This model compares a cautious action with a faster action that can permanently end the attempt.</p>
+      <div class="beyond-instrument">
+        <div class="quantum-audit futures-results">
+          <p class="instrument-note">Chance of reaching the goal before the deadline</p>
+          <div class="futures-bar"><span>Always cautious</span><div aria-hidden="true"><span></span></div><output data-futures-score></output></div>
+          <div class="futures-bar"><span>Always faster</span><div aria-hidden="true"><span></span></div><output data-futures-score></output></div>
+          <div class="futures-bar"><span>Adaptive strategy</span><div aria-hidden="true"><span></span></div><output data-futures-score></output></div>
+          <p class="instrument-note" id="futures-readout" aria-live="polite"></p>
+        </div>
+        <div class="instrument-controls">
+          <label for="futures-turns">Attempts before the deadline <output for="futures-turns"></output></label>
+          <input id="futures-turns" type="range" min="1" max="12" step="1" value="6">
+          <label for="futures-risk">Chance a faster attempt ends the opportunity <output for="futures-risk"></output></label>
+          <input id="futures-risk" type="range" min="0" max=".45" step=".01" value=".25">
+          <p class="instrument-note">Goal per attempt · Cautious 25% · Faster 55%</p>
+        </div>
+      </div>
+      <details class="quantum-details">
+        <summary>What would test an effect of intention alone?</summary>
+        <p>Use an independently calibrated quantum source. Randomly assign a preferred outcome. Keep preparation, controls, timing, and measurement fixed. Compare all device outcomes with the assigned targets, audit possible information paths, and replicate before explaining an effect. Record experience separately from the instrument outcome. A difference would first challenge the specified baseline. It would take further evidence to attribute it to the proposed mechanism or to infer branch access.</p>
+        <p><a href="https://github.com/mahsakeikha/mathematical-consciousness-bridge/blob/main/docs/research_vi_teleportation.md#choosing-among-possible-futures">Read the models and proposed test on GitHub</a></p>
       </details>
     </div>
   </section>

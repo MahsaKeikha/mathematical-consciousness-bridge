@@ -241,3 +241,59 @@ document.querySelectorAll("[data-time-speed]").forEach((button) => {
 timeRule.addEventListener("input", updateLoop);
 updateClocks();
 updateLoop();
+
+const jumpButtons = [...document.querySelectorAll("[data-jump-filter]")];
+let targetOnly = false;
+
+function updateJump() {
+  updateOutputs(["jump-angle", "jump-visibility"]);
+  const visibility = number("jump-visibility");
+  const theta = radians(number("jump-angle"));
+  const target = (1 - visibility * Math.cos(theta)) / 2;
+  const retained = targetOnly ? target : 1;
+  element("jump-target").textContent = percentage(target);
+  element("jump-retained").textContent = retained === 0
+    ? "Undefined" : percentage(targetOnly ? 1 : target);
+  element("jump-meter").style.width = percentage(target);
+  element("jump-readout").textContent = `Retained fraction of all trials ${percentage(retained)}. ${retained === 0
+    ? "The selected record is empty." : "The bar shows the target probability across all trials."}`;
+}
+
+jumpButtons.forEach((button) => button.addEventListener("click", () => {
+  targetOnly = button.dataset.jumpFilter === "1";
+  jumpButtons.forEach((item) => item.setAttribute("aria-pressed", item === button));
+  updateJump();
+}));
+
+function updateFutures() {
+  const turns = number("futures-turns");
+  const risk = number("futures-risk");
+  document.querySelector('output[for="futures-turns"]').value = turns;
+  document.querySelector('output[for="futures-risk"]').value = percentage(risk);
+  const cautious = (value) => .25 + .75 * value;
+  const faster = (value) => .55 + (.45 - risk) * value;
+  let cautiousOnly = 0;
+  let fasterOnly = 0;
+  let best = 0;
+  let firstAction;
+  for (let turn = 1; turn <= turns; turn += 1) {
+    cautiousOnly = cautious(cautiousOnly);
+    fasterOnly = faster(fasterOnly);
+    const safe = cautious(best);
+    const fast = faster(best);
+    firstAction = safe >= fast ? "cautious" : "faster";
+    best = Math.max(safe, fast);
+  }
+  const results = [cautiousOnly, fasterOnly, best];
+  document.querySelectorAll("[data-futures-score]").forEach((output, index) => {
+    const value = percentage(results[index]);
+    output.value = value;
+    output.previousElementSibling.querySelector("span").style.width = value;
+  });
+  element("futures-readout").textContent = `The adaptive strategy starts with the ${firstAction} action. With one attempt left, the faster action has the higher immediate success probability.`;
+}
+
+["jump-angle", "jump-visibility"].forEach((id) => element(id).addEventListener("input", updateJump));
+["futures-turns", "futures-risk"].forEach((id) => element(id).addEventListener("input", updateFutures));
+updateJump();
+updateFutures();

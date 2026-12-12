@@ -85,3 +85,36 @@ Before communication, both target states at Bob are $I/2$ and optimal accuracy i
 3. **Interpret differences at the measured stage.** Above-chance decoding after classical correction is consistent with the physical protocol. Better reports can follow from a better decoder through an ordinary display. To investigate conscious access, compare a prespecified behavioral measure at matched display evidence. Any claim about transporting conscious experience would require additional operational criteria and independent empirical evidence.
 
 No participant data are reported here. The browser implements the stated Bloch-vector equations, optimal discrimination, and random-response model without fitting parameters. [Implementation](../website/research-vi-teleportation.js) · [State-transfer lab](https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-vi-teleportation.html#protocol-lab) · [Observer study lab](https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-vi-teleportation.html#access-lab)
+
+## Choosing among possible futures
+
+[Interactive probability and strategy models](https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-vi-teleportation.html#possible-futures)
+
+The question is whether an agent can change the chance of a preferred outcome and, if so, which physical intervention mediates the change. In a monitored quantum system a jump can describe an abrupt transition inferred from a detector record. That usage does not identify a transition between Everett branches or between cosmological regions. The models below concern controllable outcome distributions and reachable states. [Nagourney, Sandberg and Dehmelt (1986)](https://doi.org/10.1103/PhysRevLett.56.2797) · [Schlosshauer (2005)](https://doi.org/10.1103/RevModPhys.76.1267)
+
+### Physical preparation and postselection
+
+Prepare $\rho_v=v|0\rangle\langle0|+(1-v)I/2$, with visibility $0\le v\le1$. Apply rotation $R_y(\theta)=\exp(-i\theta Y/2)$ and measure in the computational basis. The Born probability of target outcome $1$ is
+
+$$
+p_1(\theta,v)=v\sin^2(\theta/2)+\frac{1-v}{2}=\frac{1-v\cos\theta}{2}.
+$$
+
+At $v=1$ a rotation by $\pi$ prepares the target eigenstate with certainty in the ideal model. At $v<1$ the largest attainable target probability in this family is $(1+v)/2$. If the retained set is exactly the target outcomes, its expected fraction is $p_1$. Its conditional target probability is one for $p_1>0$ and undefined for $p_1=0$. Report both denominators. Changing $\theta$ alters the physical preparation. Postselection changes the population described by the statistic. The simulator uses probabilities from the model rather than observed events.
+
+### Agency under a deadline
+
+Consider a goal state and a failure state, both absorbing. A cautious attempt reaches the goal with probability $0.25$ and otherwise leaves the opportunity available. A faster attempt reaches the goal with probability $0.55$, permanently loses the opportunity with probability $r\in[0,0.45]$, and otherwise allows another attempt. Assume these transition probabilities hold conditional on the current state and action. For $k$ attempts remaining, the maximum goal probability satisfies
+
+$$
+V_0=0,\qquad
+V_k=\max\left\{0.25+0.75V_{k-1},\;0.55+(0.45-r)V_{k-1}\right\}.
+$$
+
+The rule follows by conditioning on the first transition and continuing optimally if the opportunity remains. Fixed strategies use only their corresponding update. With one attempt left the faster action is optimal. With more time, a cautious first action is optimal when $(0.30+r)V_{k-1}\ge0.30$. The model illustrates how a goal, measured constraints, and a choice of physical actions can change outcome probabilities. Its numerical probabilities are stipulated, and an application would estimate transition probabilities and check uncertainty before selecting a policy.
+
+### Proposed test of an intention-only hypothesis
+
+Hold the apparatus settings fixed and use a previously calibrated binary quantum measurement. Assign a fresh, independent fair target on each trial and reveal it to the participant while isolating the apparatus from the target and participant. Lock the instrument log and evaluation window before matching the outcome to the target. Include blinded sham conditions and account for every scheduled trial according to prespecified rules. Under the null that each fresh target is independent of its corresponding instrument outcome conditional on trial history, the hit indicator has conditional probability $1/2$ even when the instrument has an unequal marginal probability for 0 and 1. For a fixed number of scored trials with complete independently assigned targets, the reference hit count is binomial. If the protocol uses blocked assignments or correlated exclusions, build the reference distribution from the actual randomization protocol.
+
+Predeclare a minimum meaningful effect, report an interval for target agreement, and reserve a separate replication set. A result exceeding the calibrated null would establish a deviation under the tested controls. A branch-selection account would also need a quantitative prediction distinguishing it from ordinary signal leakage, apparatus drift, reporting effects, and other mechanisms. The proposed design does not generate evidence of such an effect. The deliberate choice in the agency model is a choice of action under uncertainty. It does not require altering the Born rule or travelling between universes.
