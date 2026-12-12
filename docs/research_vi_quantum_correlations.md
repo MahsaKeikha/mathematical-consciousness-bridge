@@ -1,6 +1,6 @@
 # Research VI | Quantum Correlations and Conscious Access
 
-[Interactive chapter](https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-vi-quantum.html) · [Research VI protocol](research_vi_beyond_spacetime.md)
+[Interactive chapter](https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-vi-quantum.html) · [Research VI protocol](research_vi_beyond_spacetime.md) · [Teleportation and conscious access](research_vi_teleportation.md)
 
 ## Abstract
 

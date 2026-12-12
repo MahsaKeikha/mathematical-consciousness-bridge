@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive Research VI chapter on quantum teleportation, classical communication, and proposed tests of conscious access.">
+<title>Teleportation and Conscious Access | Research VI</title>
+<link rel="stylesheet" href="scientific-observatory.css?v=compact-research">
+<link rel="stylesheet" href="research-v.css?v=reference-calibration">
+<link rel="stylesheet" href="research-vi.css?v=dimension-examples">
+<link rel="stylesheet" href="research-vi-quantum.css?v=guided-labs">
+<link rel="stylesheet" href="research-vi-teleportation.css">
+<script src="research-vi-teleportation.js" defer></script>
+</head>
+<body class="research-landing obs-page topo-page beyond-page quantum-page teleportation-page">
+<a class="platform-skip" href="#content">Skip to content</a>
+<header class="topo-header">
+  <div class="topo-wrap brand-row">
+    <a href="index.html" class="topo-brand"><span class="brand-mark" aria-hidden="true">◇</span> Mathematical Consciousness Bridge</a>
+    <span class="brand-context">Research observatory</span>
+  </div>
+  <nav class="obs-research-nav topo-wrap" aria-label="Research program navigation"><a href="index.html">Overview</a><a href="observer-research.html">Research I</a><a href="research-map.html">Research II</a><a href="measurement-science.html">Research III</a><a href="research-iv.html">Research IV</a><a href="research-v.html">Research V</a><a href="research-vi.html" aria-current="true">Research VI</a></nav>
+</header>
+<main class="topo-wrap" id="content" tabindex="-1">
+  <section class="beyond-hero quantum-hero" aria-labelledby="teleportation-title">
+    <img src="assets/research-vi/teleportation/observatory.webp" alt="" width="768" height="768" fetchpriority="high">
+    <div class="beyond-hero-copy">
+      <p class="topo-label">Research VI · Teleportation and conscious access</p>
+      <h1 id="teleportation-title">What does teleportation<br>actually transfer?</h1>
+      <p class="hero-lead">A quantum state can be reconstructed at a receiver. When does that state become usable, and what could an observer learn from it?</p>
+      <div class="topo-actions">
+        <a class="topo-action primary" href="#protocol-lab">Run the teleportation protocol</a>
+        <a class="topo-action" href="https://github.com/mahsakeikha/mathematical-consciousness-bridge/blob/main/docs/research_vi_teleportation.md">Read the derivation</a>
+      </div>
+    </div>
+    <p class="art-credit">AI-generated concept illustration</p>
+  </section>
+  <nav class="topo-jumps beyond-jumps" aria-label="On this page">
+    <a href="#principle">The protocol</a><a href="#protocol-lab">State transfer lab</a><a href="#access-lab">Conscious access lab</a><a href="#sources">Sources</a>
+  </nav>
+  <noscript><p>Enable JavaScript to run both labs. The explanations and sources are available below.</p></noscript>
+  <section class="beyond-section" id="principle" aria-labelledby="principle-title">
+    <div class="beyond-feature">
+      <figure class="beyond-art">
+        <img src="assets/research-vi/teleportation/analyzer.webp" alt="An optical analyzer with four illuminated channels" width="768" height="768" loading="lazy">
+        <figcaption>AI-generated concept illustration · Bell-state analyzer</figcaption>
+      </figure>
+      <div class="beyond-copy">
+        <p class="topo-label">Quantum information · Published protocol and experiments</p>
+        <h2 id="principle-title">The receiver needs two classical bits</h2>
+        <p>Alice measures an unknown input qubit together with her half of an entangled pair. Her two-bit result tells Bob which correction to apply to his qubit. Before the message arrives, his local state contains no usable information about the input.</p>
+        <details class="quantum-details">
+          <summary>What experiments have demonstrated</summary>
+          <p>Bennett and colleagues proposed the protocol in 1993. Bouwmeester and colleagues demonstrated photonic quantum teleportation in 1997. The benchmark below uses the ideal four-outcome circuit and a specified noise model. The physical information transferred is the qubit state. The input is consumed by the protocol. Transport of people or subjective experience would require an entirely different physical account and evidence.</p>
+          <p><a href="https://doi.org/10.1103/PhysRevLett.70.1895">Bennett et al. · Original protocol</a> · <a href="https://doi.org/10.1038/37539">Bouwmeester et al. · Photonic experiment</a></p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="beyond-section" id="protocol-lab" aria-labelledby="protocol-title">
+    <div class="beyond-feature">
+      <figure class="beyond-art">
+        <img src="assets/research-vi/teleportation/receiver.webp" alt="Receiver station with a luminous optical sphere and intersecting beams" width="768" height="768" loading="lazy">
+        <figcaption>AI-generated concept illustration · Receiver station</figcaption>
+      </figure>
+      <div class="beyond-copy">
+        <p class="topo-label">Lab 01 · Ideal circuit with isotropic noise</p>
+        <h2 id="protocol-title">Watch the state become recoverable</h2>
+        <p>Choose an input, then step through Bob’s local state, the tagged outcome, and the corrected state. Each of Alice’s outcomes occurs with probability ¼ in this model.</p>
+      </div>
+    </div>
+    <div class="beyond-instrument quantum-instrument">
+      <figure class="beyond-plot teleportation-figure">
+        <canvas id="teleportation-bloch" width="760" height="405" role="img" aria-label="Input and receiver Bloch spheres" aria-describedby="teleportation-caption teleportation-readout"></canvas>
+        <figcaption id="teleportation-caption">Oblique views of the input and receiver Bloch spheres. The center represents the maximally mixed state. The numerical vector gives its full three-dimensional coordinates.</figcaption>
+      </figure>
+      <div class="instrument-controls">
+        <fieldset class="teleportation-steps">
+          <legend>Bob’s access</legend>
+          <button type="button" data-teleport-step="0" aria-pressed="true">Before the bits</button>
+          <button type="button" data-teleport-step="1" aria-pressed="false">Read the bits</button>
+          <button type="button" data-teleport-step="2" aria-pressed="false">Apply the correction</button>
+        </fieldset>
+        <label for="teleportation-outcome">Alice’s Bell outcome</label>
+        <select id="teleportation-outcome"><option value="0">00 · I</option><option value="1" selected>01 · X</option><option value="2">10 · Z</option><option value="3">11 · XZ</option></select>
+        <p id="teleportation-readout" class="beyond-readout" aria-live="polite"></p>
+        <div id="teleportation-benchmark" hidden>
+          <div class="teleportation-benchmark-track" aria-hidden="true"><span></span><i></i></div>
+          <p class="instrument-note">Classical benchmark ⅔ · <output id="teleportation-comparison"></output></p>
+        </div>
+        <details class="quantum-details quantum-settings">
+          <summary>Input and noise settings</summary>
+          <label for="teleportation-theta">Input polar angle θ <output for="teleportation-theta"></output></label>
+          <input type="range" id="teleportation-theta" min="0" max="180" step="1" value="55">
+          <label for="teleportation-phi">Input azimuth φ <output for="teleportation-phi"></output></label>
+          <input type="range" id="teleportation-phi" min="0" max="360" step="1" value="70">
+          <label for="teleportation-visibility">Resource visibility <output for="teleportation-visibility"></output></label>
+          <input type="range" id="teleportation-visibility" min="0" max="1" step=".01" value="1">
+        </details>
+      </div>
+    </div>
+    <details class="quantum-details">
+      <summary>How to interpret transfer fidelity</summary>
+      <p>After the Pauli correction, the isotropic-resource model predicts fidelity (1 + visibility)/2 for every pure input. It crosses the 2/3 classical measure-and-prepare bound when visibility exceeds 1/3. That bound assumes one copy of an unknown qubit drawn uniformly over pure states, deterministic outputs, and an average over the input ensemble. The single-state fidelity shown before correction is not a benchmark for the whole channel.</p>
+      <p><a href="https://doi.org/10.1103/PhysRevLett.74.1259">Massar and Popescu · State estimation</a> · <a href="https://doi.org/10.1103/PhysRevA.60.1888">Horodecki et al. · Teleportation fidelity</a></p>
+    </details>
+    <a class="quantum-next" href="#access-lab">Next · Test what an observer could report →</a>
+  </section>
+
+  <section class="beyond-section" id="access-lab" aria-labelledby="access-title">
+    <div class="beyond-feature">
+      <figure class="beyond-art">
+        <img src="assets/research-vi/teleportation/observer.webp" alt="A participant observes an optical display in a controlled laboratory" width="768" height="768" loading="lazy">
+        <figcaption>AI-generated concept illustration · Proposed receiver study</figcaption>
+      </figure>
+      <div class="beyond-copy">
+        <p class="topo-label">Lab 02 · Model prediction for a proposed study</p>
+        <h2 id="access-title">From a received qubit to a conscious report</h2>
+        <p>Encode a randomly chosen bit in one of two qubit states. A decoder measures the receiver’s state and displays a result. The participant reports what they saw. The lab separates the best physical decoding accuracy from loss in reporting.</p>
+      </div>
+    </div>
+    <div class="beyond-instrument quantum-instrument">
+      <div class="quantum-audit teleportation-audit">
+        <dl>
+          <div><dt>Best physical decoding</dt><dd id="access-optimal">Pending</dd></div>
+          <div><dt>Expected report accuracy</dt><dd id="access-report">Pending</dd></div>
+        </dl>
+        <div class="quantum-meter" aria-hidden="true"><span id="access-meter"></span></div>
+        <p id="access-readout" class="instrument-note" aria-live="polite"></p>
+      </div>
+      <div class="instrument-controls">
+        <fieldset class="teleportation-steps">
+          <legend>Decoder’s input</legend>
+          <button type="button" data-access-bits="0" aria-pressed="true">No classical bits</button>
+          <button type="button" data-access-bits="1" aria-pressed="false">Bits received and corrected</button>
+        </fieldset>
+        <label for="access-angle">Angle between encoded states <output for="access-angle"></output></label>
+        <input type="range" id="access-angle" min="0" max="180" step="1" value="90">
+        <label for="access-visibility">Resource visibility <output for="access-visibility"></output></label>
+        <input type="range" id="access-visibility" min="0" max="1" step=".01" value=".85">
+        <label for="access-lapse">Random response probability <output for="access-lapse"></output></label>
+        <input type="range" id="access-lapse" min="0" max="1" step=".01" value=".10">
+      </div>
+    </div>
+    <details class="quantum-details">
+      <summary>What would the study establish?</summary>
+      <p>Use fresh, balanced random targets. Record device accuracy before collecting the participant’s report. Keep the displays and response demands matched across channel conditions. Predeclare objective discrimination and a separate measure of subjective visibility or confidence. Compare held-out trials with a calibrated classical control.</p>
+      <p>The lab uses the optimal two-state discrimination rule and a stipulated random-response model. A participant who reports a displayed bit may demonstrate access to the display. Showing that a quantum resource changed information available at the receiver requires a separate calibrated channel comparison.</p>
+    </details>
+  </section>
+
+  <section class="quantum-sources" id="sources" aria-labelledby="sources-title">
+    <h2 id="sources-title">Sources and derivations</h2>
+    <details class="quantum-details">
+      <summary>Browse the primary sources</summary>
+      <ul>
+        <li><a href="https://doi.org/10.1103/PhysRevLett.70.1895">Bennett et al. · Quantum teleportation protocol (1993)</a></li>
+        <li><a href="https://doi.org/10.1038/37539">Bouwmeester et al. · Experimental quantum teleportation (1997)</a></li>
+        <li><a href="https://doi.org/10.1103/PhysRevLett.74.1259">Massar and Popescu · Optimal extraction of information from finite quantum ensembles (1995)</a></li>
+        <li><a href="https://doi.org/10.1103/PhysRevA.60.1888">Horodecki et al. · General teleportation channel, singlet fraction, and quasidistillation (1999)</a></li>
+        <li><a href="https://doi.org/10.1080/00107510010002599">Chefles · Quantum state discrimination (2000)</a></li>
+      </ul>
+    </details>
+    <div class="topo-actions">
+      <a class="topo-action primary" href="https://github.com/mahsakeikha/mathematical-consciousness-bridge/blob/main/docs/research_vi_teleportation.md">Read the GitHub protocol</a>
+      <a class="topo-action" href="research-vi-quantum.html?view=labs">Back to Quantum Correlations</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>
