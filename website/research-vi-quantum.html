@@ -8,8 +8,8 @@
 <link rel="stylesheet" href="scientific-observatory.css?v=compact-research">
 <link rel="stylesheet" href="research-v.css?v=reference-calibration">
 <link rel="stylesheet" href="research-vi.css?v=dimension-examples">
-<link rel="stylesheet" href="research-vi-quantum.css">
-<script src="research-vi-quantum.js" defer></script>
+<link rel="stylesheet" href="research-vi-quantum.css?v=evidence">
+<script src="research-vi-quantum.js?v=evidence" defer></script>
 </head>
 <body class="research-landing obs-page topo-page beyond-page quantum-page">
 <a class="platform-skip" href="#content">Skip to content</a>
@@ -25,7 +25,7 @@
     <img src="assets/research-vi/quantum/observatory.webp" alt="" width="768" height="768" fetchpriority="high">
     <div class="beyond-hero-copy">
       <p class="topo-label">Research VI · Quantum correlations and conscious access</p>
-      <h1 id="quantum-title">Can entanglement<br>carry a thought?</h1>
+      <h1 id="quantum-title">What can<br>entanglement reveal?</h1>
       <p class="hero-lead">An image can emerge when two detectors compare records. What can either detector know on its own?</p>
       <div class="topo-actions">
         <a class="topo-action primary" href="#coincidence">Reconstruct a hidden image</a>
@@ -55,7 +55,7 @@
       <div class="beyond-copy">
         <p class="topo-label">Lab 01 · Synthetic classical reference</p>
         <h2 id="coincidence-title">An image hidden in the joint record</h2>
-        <p>One detector records a position. The other records only a click after its partner encounters a mask. Pair the click with the position from the same event and the mask starts to appear. Mix in unrelated clicks and the reconstruction loses contrast.</p>
+        <p>One detector records a position. The other records only a click after its partner encounters a mask. Pair the click with the position from the same event and the mask appears. Shift the event alignment and compare what happens to the image when both detectors retain exactly the same records.</p>
         <p>This simulator uses classically shared positions. It shows why image recovery alone cannot establish entanglement. The paper’s evidence comes from the additional position-momentum witness. The images below are synthetic.</p>
         <p class="instrument-equation">P(click | position) = a + (1 − a)ηM(position)</p>
       </div>
@@ -73,6 +73,8 @@
         <input id="ghost-efficiency" type="range" min="0" max="1" step=".01" value=".70">
         <label for="ghost-background">Accidental click probability a <output for="ghost-background"></output></label>
         <input id="ghost-background" type="range" min="0" max="1" step=".01" value=".05">
+        <label for="ghost-alignment">Record alignment</label>
+        <select id="ghost-alignment"><option value="0">Matched events</option><option value="1">Shifted by one event</option></select>
         <p class="beyond-readout" data-readout aria-live="polite"></p>
         <p class="instrument-note">Each count panel uses its own brightness scale. The readout reports the number of accepted events and the expected mask contrast.</p>
       </div>
@@ -161,13 +163,32 @@
 
   <section class="quantum-sources" id="sources" aria-labelledby="sources-title">
     <h2 id="sources-title">Sources and reproducibility</h2>
-    <ul>
-      <li>Preimesberger et al. <a href="https://doi.org/10.1038/s41567-026-03506-x">Experimental demonstration of electron-photon entanglement</a>.</li>
-      <li>Pittman et al. <a href="https://doi.org/10.1103/PhysRevA.52.R3429">Optical imaging by means of two-photon quantum entanglement</a>.</li>
-      <li>Bennink, Bentley and Boyd. <a href="https://doi.org/10.1103/PhysRevLett.89.113601">“Two-photon” coincidence imaging with a classical source</a>.</li>
-      <li>Clauser et al. <a href="https://doi.org/10.1103/PhysRevLett.23.880">Proposed experiment to test local hidden-variable theories</a>.</li>
-      <li>Eberhard. <a href="https://doi.org/10.1007/BF02728628">Bell’s theorem and the different concepts of locality</a>.</li>
-    </ul>
+    <div class="quantum-sources-grid">
+      <article>
+        <p class="topo-label">Electron optics · Experiment</p>
+        <h3>Electron-photon entanglement</h3>
+        <p>Preimesberger et al. used coincidence imaging to estimate transverse position and momentum correlations and evaluated an entanglement witness.</p>
+        <a href="https://doi.org/10.1038/s41567-026-03506-x">Nature Physics · 2026</a>
+      </article>
+      <article>
+        <p class="topo-label">Imaging · Experiments</p>
+        <h3>What reconstruction alone establishes</h3>
+        <p>Pittman et al. reconstructed an image using entangled photons. Bennink et al. demonstrated coincidence imaging with a classical source.</p>
+        <a href="https://doi.org/10.1103/PhysRevA.52.R3429">Pittman et al. · 1995</a> · <a href="https://doi.org/10.1103/PhysRevLett.89.113601">Bennink et al. · 2002</a>
+      </article>
+      <article>
+        <p class="topo-label">Bell tests · Theory and experiment</p>
+        <h3>From a bound to a laboratory test</h3>
+        <p>Clauser et al. derived the Bell test used in Lab 02. Hensen et al. tested a Bell inequality with separated electron spins.</p>
+        <a href="https://doi.org/10.1103/PhysRevLett.23.880">Clauser et al. · 1969</a> · <a href="https://doi.org/10.1038/nature15759">Hensen et al. · 2015</a>
+      </article>
+      <article>
+        <p class="topo-label">Quantum foundations · Theory</p>
+        <h3>Correlations and local information</h3>
+        <p>Compare locality, entanglement, and steering. These distinctions determine which inferences are possible from measurements made at one or both stations.</p>
+        <a href="https://doi.org/10.1007/BF02728628">Eberhard · 1978</a> · <a href="https://doi.org/10.1103/PhysRevLett.98.140402">Wiseman et al. · 2007</a>
+      </article>
+    </div>
     <div class="topo-actions">
       <a class="topo-action primary" href="https://github.com/mahsakeikha/mathematical-consciousness-bridge/blob/main/docs/research_vi_quantum_correlations.md">Read the derivations and study protocol</a>
       <a class="topo-action" href="research-vi.html">Back to Beyond Spacetime</a>

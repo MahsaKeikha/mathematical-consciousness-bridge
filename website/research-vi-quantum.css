@@ -35,3 +35,20 @@
   .quantum-hero::after { background: linear-gradient(0deg, #070d1bf5 10%, #070d1bae 60%, #070d1b20); }
   .quantum-visuals { gap: 6px; }
 }
+
+.quantum-sources-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-block: 20px 26px;
+}
+.quantum-sources-grid article {
+  border: 1px solid var(--obs-line);
+  border-radius: var(--obs-radius);
+  background: radial-gradient(ellipse at 85% 0%, #1d2b4c, transparent 76%), #101a2a;
+  padding: clamp(15px, 2.4vw, 26px);
+}
+.quantum-sources-grid article p { color: var(--obs-muted); }
+@media (max-width: 640px) {
+  .quantum-sources-grid { grid-template-columns: 1fr; }
+}

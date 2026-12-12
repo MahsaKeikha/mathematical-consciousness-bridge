@@ -26,6 +26,10 @@ $$
 
 The expected bright-dark Michelson contrast is $(q_1-q_0)/(q_1+q_0)$, with $q_0=a$ and $q_1=a+(1-a)\eta$. The same contrast holds for the corresponding conditional probabilities because they share the normalization factor. At $a=\eta=0$ the conditional law and contrast are undefined. Increasing the sample size reduces sampling variability. Accidental events add a uniform component under this reference model. This is a pedagogical model with perfect pairing and independent accidentals. Actual coincidence windows, detector efficiencies, backgrounds and registration require experimental calibration. Image reconstruction alone is compatible with classical correlations. [Pittman et al. (1995)](https://doi.org/10.1103/PhysRevA.52.R3429) · [Bennink, Bentley and Boyd (2002)](https://doi.org/10.1103/PhysRevLett.89.113601)
 
+### Event alignment as a negative control
+
+The lab can pair every accepted click $C_i$ with either its recorded position $X_i$ or the next event's position $X_{i+1}$, using one circular shift to preserve the number of observations. The simulated pairs are sampled independently across events. Under this model, $C_i$ and $X_{i+1}$ are independent, so the shifted click-conditioned position law equals the uniform marginal in expectation. The experiment holds the position record and the number of accepted clicks fixed. Residual structure in the shifted histogram reflects sampling variation. Real instruments can have drift, periodic backgrounds, or serial dependence. For such data, validate the lag or event mixing against independently measured accidental rates before treating a shifted record as a negative control.
+
 ## Joint correlations and local records
 
 Let $\rho_{AB}$ be the shared state and let Alice, after choosing setting $x$, apply a local quantum instrument with Kraus operators $K_{a,j\mid x}$ satisfying $\sum_{a,j}K_{a,j\mid x}^{\dagger}K_{a,j\mid x}=I_A$. Bob's unconditional reduced state is
@@ -46,7 +50,7 @@ P(a,b\mid x,y)=\frac{1+abE_{xy}}4,
 \qquad |S|=2\sqrt 2 v.
 $$
 
-The displayed settings exceed the CHSH local bound of 2 when $v>1/\sqrt 2$. Falling below that threshold does not determine whether the source state is separable. This calculation assumes ideal measurements and uses theory probabilities. A laboratory Bell claim also requires a statistical analysis and control of relevant loopholes. [Clauser, Horne, Shimony and Holt (1969)](https://doi.org/10.1103/PhysRevLett.23.880)
+The displayed settings exceed the CHSH local bound of 2 when $v>1/\sqrt 2$. Falling below that threshold does not determine whether the source state is separable. This calculation assumes ideal measurements and uses theory probabilities. A laboratory Bell claim also requires a statistical analysis and control of relevant loopholes. Bell nonlocality, steering, and entanglement are distinct operational criteria. [Clauser et al. (1969)](https://doi.org/10.1103/PhysRevLett.23.880) · [Hensen et al. (2015)](https://doi.org/10.1038/nature15759) · [Wiseman et al. (2007)](https://doi.org/10.1103/PhysRevLett.98.140402)
 
 ## Proposed sender-receiver study
 

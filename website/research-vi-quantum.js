@@ -42,25 +42,30 @@ function binomialTails(n, p) {
 
 const quantumLabs = {
   ghost(lab, values) {
-    const {pairs, efficiency, background} = values;
+    const {pairs, efficiency, background, alignment} = values;
     const mask = objectMask();
     const singles = new Uint32Array(mask.length);
     const gated = new Uint32Array(mask.length);
     const random = uniformSource(82137);
-    let clicks = 0;
+    const positions = new Uint16Array(pairs);
+    const acceptedEvents = [];
     for (let index = 0; index < pairs; index += 1) {
       const position = Math.floor(random() * mask.length);
-      const accepted = random() < background + (1 - background) * efficiency * mask[position];
+      positions[index] = position;
       singles[position] += 1;
-      if (accepted) {
-        gated[position] += 1;
-        clicks += 1;
+      if (random() < background + (1 - background) * efficiency * mask[position]) {
+        acceptedEvents.push(index);
       }
     }
+    acceptedEvents.forEach((index) => {
+      gated[positions[(index + alignment) % pairs]] += 1;
+    });
     lab.querySelectorAll("canvas").forEach((canvas, index) => paintCounts(canvas, [mask, singles, gated][index]));
     const inside = background + (1 - background) * efficiency;
-    const contrast = inside + background > 0 ? percent((inside - background) / (inside + background)) : "undefined with zero clicks";
-    return `${clicks.toLocaleString()} of ${pairs.toLocaleString()} events accepted. Expected bright–dark contrast ${contrast}.`;
+    const contrast = inside + background > 0
+      ? percent(alignment ? 0 : (inside - background) / (inside + background))
+      : "undefined with zero click probability";
+    return `${acceptedEvents.length.toLocaleString()} of ${pairs.toLocaleString()} events accepted. Expected bright–dark contrast ${contrast}.`;
   },
 
   bell(lab, {visibility, alice, bob}) {
