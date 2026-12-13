@@ -1,0 +1,41 @@
+.bridge-page .beyond-art img { aspect-ratio: 1.55; object-fit: cover; }
+.bridge-page .quantum-hero h1 { font-size: clamp(3rem, 7vw, 6rem) !important; }
+.bridge-console {
+  margin-top: 16px;
+  padding: clamp(12px, 2.6vw, 25px);
+  background: radial-gradient(ellipse at 48% 0%, #25264b, #101a2c 72%);
+  border: 1px solid var(--obs-line);
+  border-radius: var(--obs-radius);
+}
+.bridge-stations { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.bridge-stations > div { display: grid; gap: 4px; padding: clamp(8px, 2vw, 18px); border: 1px solid #4d6281; border-radius: 7px; background: #0b1527; }
+.bridge-page .bridge-stations .topo-label { margin: 0; }
+.bridge-stations > .active { border-color: var(--obs-accent); background: #193244; box-shadow: inset 0 0 18px #74f4f01b; }
+.bridge-case { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+.bridge-page select, .bridge-page .bridge-case button {
+  font: inherit;
+  color: var(--obs-ink);
+  border: 1px solid #546782;
+  border-radius: 6px;
+  background: #111d33;
+  padding: 7px 10px;
+  min-height: 42px;
+}
+.bridge-page .bridge-case button { cursor: pointer; }
+.bridge-page .bridge-case button:disabled { opacity: .54; cursor: default; }
+.bridge-page #bridge-advance:not(:disabled) { color: #071b22; background: var(--obs-accent); }
+.bridge-case button:focus-visible { outline: 2px solid var(--obs-accent); outline-offset: 2px; }
+.bridge-console .beyond-readout { margin-bottom: 0; }
+.bridge-page .bridge-metrics dd { font-size: clamp(1.5rem, 3vw, 2.45rem); }
+.bridge-page .bridge-metrics dt { font-size: .88rem; }
+.bridge-page .bridge-presets { margin-top: 0; }
+.bridge-architecture-readout { padding: 12px; margin-top: 10px; border-left: 2px solid var(--obs-accent); background: #0b1526; color: var(--obs-muted); }
+@media (max-width: 500px) {
+  .bridge-stations strong { font-size: .75rem; line-height: 1.3; }
+  .bridge-stations .topo-label { font-size: .61rem; }
+  .bridge-case label { width: 100%; }
+  .bridge-case select { width: 100%; }
+}
+.bridge-trend { margin: 12px 0 0; min-width: 0; }
+.bridge-trend canvas { width: 100%; height: auto; display: block; }
+.bridge-page .bridge-trend figcaption { color: var(--obs-muted); font-size: .76rem; padding-inline: 0; }

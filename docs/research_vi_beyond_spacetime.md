@@ -14,6 +14,8 @@ The companion protocol examines what position and momentum correlations establis
 
 The teleportation extension distinguishes corrected quantum state transfer, physical decoding, and subsequent behavioral report. [Teleportation protocol](research_vi_teleportation.md) · [Interactive chapter](https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-vi-teleportation.html) The extension also compares relativistic proper time and consistency in a hypothetical causal loop. [Time-travel model](research_vi_teleportation.md#time-travel-proper-time-and-causal-loops) [Choosing among possible futures](research_vi_teleportation.md#choosing-among-possible-futures)
 
+The Quantum Bridge engineering design specifies a two-station experiment, an analytic link budget, and verification gates. [Engineering protocol](research_vi_quantum_bridge.md) · [Interactive machine](https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-vi-quantum-bridge.html)
+
 ## Models and implementation
 
 | Investigation | Model | Scope |

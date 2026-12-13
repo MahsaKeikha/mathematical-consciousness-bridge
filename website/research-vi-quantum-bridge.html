@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Quantum Bridge, an illustrated engineering research proposal for a two-station teleportation demonstrator, link budget, and verification plan.">
+<title>Quantum Bridge · Engineering a Teleportation Machine | Research VI</title>
+<link rel="stylesheet" href="scientific-observatory.css?v=compact-research">
+<link rel="stylesheet" href="research-v.css?v=reference-calibration">
+<link rel="stylesheet" href="research-vi.css?v=dimension-examples">
+<link rel="stylesheet" href="research-vi-quantum.css?v=guided-labs">
+<link rel="stylesheet" href="research-vi-quantum-bridge.css">
+<script src="research-vi-quantum-bridge.js" defer></script>
+</head>
+<body class="research-landing obs-page topo-page beyond-page quantum-page bridge-page">
+<a class="platform-skip" href="#content">Skip to content</a>
+<header class="topo-header">
+  <div class="topo-wrap brand-row">
+    <a href="index.html" class="topo-brand"><span class="brand-mark" aria-hidden="true">◇</span> Mathematical Consciousness Bridge</a>
+    <span class="brand-context">Research observatory</span>
+  </div>
+  <nav class="obs-research-nav topo-wrap" aria-label="Research program navigation"><a href="index.html">Overview</a><a href="observer-research.html">Research I</a><a href="research-map.html">Research II</a><a href="measurement-science.html">Research III</a><a href="research-iv.html">Research IV</a><a href="research-v.html">Research V</a><a href="research-vi.html" aria-current="true">Research VI</a></nav>
+</header>
+<main id="content" class="topo-wrap" tabindex="-1">
+  <section class="beyond-hero quantum-hero" aria-labelledby="bridge-title">
+    <img src="assets/research-vi/quantum-bridge/facility.webp" alt="" width="768" height="768" fetchpriority="high">
+    <div class="beyond-hero-copy">
+      <p class="topo-label">Research VI · Quantum-state transfer demonstrator</p>
+      <h1 id="bridge-title">Quantum Bridge</h1>
+      <p class="hero-lead">Engineering a teleportation machine that transfers a quantum state between two laboratories.</p>
+      <div class="topo-actions">
+        <a class="topo-action primary" href="#machine-cycle">Run the machine</a>
+        <a class="topo-action" href="https://github.com/mahsakeikha/mathematical-consciousness-bridge/blob/main/docs/research_vi_quantum_bridge.md">Read the engineering protocol</a>
+      </div>
+    </div>
+    <p class="art-credit">AI-generated concept illustration · Proposed facility</p>
+  </section>
+  <nav class="topo-jumps beyond-jumps" aria-label="On this page">
+    <a href="#machine-cycle">Machine cycle</a><a href="#link-budget">Link budget</a><a href="#verification">Verification</a><a href="#architectures">Other architectures</a>
+  </nav>
+  <noscript><p>Enable JavaScript to run the machine and link-budget models.</p></noscript>
+
+  <section class="beyond-section" id="machine-cycle" aria-labelledby="cycle-title">
+    <div class="beyond-feature">
+      <figure class="beyond-art"><img src="assets/research-vi/quantum-bridge/sender.webp" alt="The proposed sender station with bundled optical fiber and precision measurement optics" width="768" height="768" loading="lazy"><figcaption>AI-generated concept illustration · Endpoint A</figcaption></figure>
+      <div class="beyond-copy">
+        <p class="topo-label">01 · Machine cycle</p>
+        <h2 id="cycle-title">Two stations. One quantum state.</h2>
+        <p>Station A measures the input and its half of an entangled pair. Station B waits for the classical measurement result, corrects its own qubit, and verifies the output.</p>
+        <details class="quantum-details"><summary>What each station needs</summary>
+          <p>Start with polarization qubits and one entangled-pair source. A needs calibrated input preparation, a partial Bell analyzer, and time tagging. B needs a compatible output carrier, storage or optical delay, a feed-forward controller, and an independently calibrated readout. The topology assumes the shared resource is available before the Bell measurement.</p>
+        </details>
+      </div>
+    </div>
+    <div class="bridge-console">
+      <div class="bridge-stations" aria-label="Machine stages">
+        <div id="bridge-node-a"><span class="topo-label">Endpoint A</span><strong>Prepare and measure</strong></div>
+        <div id="bridge-node-link"><span class="topo-label">Causal link</span><strong>Send the result</strong></div>
+        <div id="bridge-node-b"><span class="topo-label">Endpoint B</span><strong>Correct and verify</strong></div>
+      </div>
+      <div class="bridge-case">
+        <label for="bridge-fault">Trial condition</label>
+        <select id="bridge-fault">
+          <option value="nominal">Nominal trial</option>
+          <option value="no-herald">Entanglement herald missing</option>
+          <option value="packet-loss">Classical result lost</option>
+        </select>
+        <button id="bridge-advance" type="button">Advance one stage</button>
+        <button id="bridge-reset" type="button">Reset trial</button>
+      </div>
+      <p id="bridge-cycle-readout" class="beyond-readout" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="beyond-section" id="link-budget" aria-labelledby="budget-title">
+    <div class="beyond-feature">
+      <figure class="beyond-art"><img src="assets/research-vi/quantum-bridge/receiver.webp" alt="A proposed receiver station with a storage unit and precision correction optics" width="768" height="768" loading="lazy"><figcaption>AI-generated concept illustration · Endpoint B</figcaption></figure>
+      <div class="beyond-copy">
+        <p class="topo-label">02 · Illustrative engineering model</p>
+        <h2 id="budget-title">How far could the prototype reach?</h2>
+        <p>Increase the fiber length. Loss reduces the rate of accepted trials, while waiting for the classical result can reduce fidelity among the accepted trials.</p>
+        <details class="quantum-details"><summary>Read the link and memory assumptions</summary>
+          <p>The model uses 1,000 independent attempts per second, a 10% local pair-availability factor, a 0.5 dB coupling loss and an idealized 50% Bell acceptance factor. The classical message propagates at 200,000 km/s with 0.20 ms of controller overhead. The assumed visibility decays isotropically during that hold. The rate assumes sufficient pipelining and storage. This forecast omits dark counts, drift and multi-pair contamination.</p>
+        </details>
+      </div>
+    </div>
+    <div class="beyond-instrument">
+      <div class="quantum-audit bridge-metrics">
+        <dl>
+          <div><dt>Accepted trials per second</dt><dd id="bridge-rate">Pending</dd></div>
+          <div><dt>Conditional state fidelity</dt><dd id="bridge-fidelity">Pending</dd></div>
+          <div><dt>Optical transmission</dt><dd id="bridge-transmission">Pending</dd></div>
+          <div><dt>Classical result delay</dt><dd id="bridge-delay">Pending</dd></div>
+        </dl>
+        <figure class="bridge-trend">
+          <canvas id="bridge-trend" width="720" height="290" role="img" aria-label="Transmission and conditional fidelity versus fiber length" aria-describedby="bridge-trend-caption"></canvas>
+          <figcaption id="bridge-trend-caption">Cyan shows modeled conditional fidelity. Violet shows optical transmission. Dots mark the selected distance.</figcaption>
+        </figure>
+        <p class="instrument-note" id="bridge-budget-status" aria-live="polite"></p>
+      </div>
+      <div class="instrument-controls">
+        <div class="portrait-presets bridge-presets">
+          <button type="button" data-bridge-distance="5">Campus · 5 km</button>
+          <button type="button" data-bridge-distance="50">Metro · 50 km</button>
+          <button type="button" data-bridge-distance="150">Regional · 150 km</button>
+        </div>
+        <label for="bridge-distance">Fiber length <output for="bridge-distance"></output></label>
+        <input id="bridge-distance" type="range" min="0" max="200" value="50">
+        <label for="bridge-attenuation">Fiber attenuation <output for="bridge-attenuation"></output></label>
+        <input id="bridge-attenuation" type="range" min=".10" max=".50" step=".01" value=".20">
+        <label for="bridge-memory">Memory decay time <output for="bridge-memory"></output></label>
+        <input id="bridge-memory" type="range" min=".10" max="10" step=".10" value="2">
+      </div>
+    </div>
+  </section>
+
+  <section class="beyond-section" id="verification" aria-labelledby="verification-title">
+    <p class="topo-label">03 · Design review</p>
+    <h2 id="verification-title">When can the machine claim success?</h2>
+    <div class="portrait-questions">
+      <article><h3>Verify the circuit</h3><p>Run six test inputs across all four ideal Bell outcomes. Check the correction, then inject known faults.</p></article>
+      <article><h3>Benchmark the channel</h3><p>Blind the input labels, log every attempt, and report acceptance and fidelity with uncertainty.</p></article>
+      <article><h3>Replicate across stations</h3><p>Measure latency, loss and fidelity at a second link length with independent calibration.</p></article>
+    </div>
+    <details class="quantum-details"><summary>Classical benchmark and postselection</summary>
+      <p>The 2/3 reference applies to deterministic classical measure-and-prepare transfer of a uniform pure qubit ensemble, including the equally weighted six Pauli eigenstates. This prototype is heralded. Any experimental comparison must match the input prior, permitted classical resources and acceptance rule, and account for input-dependent loss. A conditional fidelity above the displayed reference alone is insufficient for certification.</p>
+    </details>
+    <details class="quantum-details"><summary>Control, failure handling and scaling</summary>
+      <p>Record calibration, trial identity, heralds, timing, corrections and exclusion reasons. Abort before consuming the input if entanglement fails under the assumed heralding protocol. A lost result after Bell measurement invalidates output verification and cannot generally restore the input. Independent interlocks are a hardware requirement. Larger demonstrations require protected logical qubits as well as higher link rates.</p>
+    </details>
+  </section>
+
+  <section class="beyond-section" id="architectures" aria-labelledby="architectures-title">
+    <div class="beyond-feature">
+      <figure class="beyond-art"><img src="assets/research-vi/quantum-bridge/metrology.webp" alt="A scientist checks an inert fabricated sample at a metrology bench" width="768" height="768" loading="lazy"><figcaption>AI-generated concept illustration · Inert-object metrology</figcaption></figure>
+      <div class="beyond-copy">
+        <p class="topo-label">04 · Research boundaries</p>
+        <h2 id="architectures-title">What would have to change to move matter?</h2>
+        <p>Select an architecture to see what moves, what resources it needs, and what measurement would support the claim.</p>
+        <label for="bridge-architecture">Architecture</label>
+        <select id="bridge-architecture"><option value="state">Quantum-state transfer</option><option value="replica">Classical reconstruction</option><option value="spacetime">Spacetime transport</option></select>
+        <div id="bridge-architecture-readout" class="bridge-architecture-readout" aria-live="polite"></div>
+        <details class="quantum-details"><summary>Consciousness and continuity</summary>
+          <p>Structural similarity, behavioral equivalence, memory and biological continuity are distinct measurements. A causal-response fingerprint can compare two systems under specified interventions. Matching that fingerprint does not establish continuity of first-person experience. The proposed validation concerns quantum carriers and inert calibration objects.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="quantum-sources" aria-labelledby="bridge-sources-title">
+    <h2 id="bridge-sources-title">Engineering protocol and sources</h2>
+    <details class="quantum-details"><summary>Read the primary experiments</summary>
+      <ul>
+        <li><a href="https://doi.org/10.1103/PhysRevLett.70.1895">Bennett et al. · Quantum teleportation protocol</a></li>
+        <li><a href="https://doi.org/10.1038/nphoton.2016.180">Valivarthi et al. · Metropolitan fiber teleportation</a></li>
+        <li><a href="https://doi.org/10.1038/nature23675">Ren et al. · Ground-to-satellite quantum teleportation</a></li>
+        <li><a href="https://doi.org/10.1038/299802a0">Wootters and Zurek · The no-cloning theorem</a></li>
+      </ul>
+    </details>
+    <div class="topo-actions">
+      <a class="topo-action primary" href="https://github.com/mahsakeikha/mathematical-consciousness-bridge/blob/main/docs/research_vi_quantum_bridge.md">Read the design and validation protocol</a>
+      <a class="topo-action" href="research-vi-teleportation.html">Back to teleportation and conscious access</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>
