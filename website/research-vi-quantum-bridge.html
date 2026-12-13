@@ -9,8 +9,8 @@
 <link rel="stylesheet" href="research-v.css?v=reference-calibration">
 <link rel="stylesheet" href="research-vi.css?v=dimension-examples">
 <link rel="stylesheet" href="research-vi-quantum.css?v=guided-labs">
-<link rel="stylesheet" href="research-vi-quantum-bridge.css">
-<script src="research-vi-quantum-bridge.js" defer></script>
+<link rel="stylesheet" href="research-vi-quantum-bridge.css?v=station-controls">
+<script src="research-vi-quantum-bridge.js?v=station-controls" defer></script>
 </head>
 <body class="research-landing obs-page topo-page beyond-page quantum-page bridge-page">
 <a class="platform-skip" href="#content">Skip to content</a>
@@ -53,10 +53,11 @@
       </div>
     </div>
     <div class="bridge-console">
-      <div class="bridge-stations" aria-label="Machine stages">
-        <div id="bridge-node-a"><span class="topo-label">Endpoint A</span><strong>Prepare and measure</strong></div>
-        <div id="bridge-node-link"><span class="topo-label">Causal link</span><strong>Send the result</strong></div>
-        <div id="bridge-node-b"><span class="topo-label">Endpoint B</span><strong>Correct and verify</strong></div>
+      <p class="instrument-note">Select a station to run to it, or advance one stage at a time.</p>
+      <div class="bridge-stations" role="group" aria-label="Machine stages">
+        <button type="button" data-bridge-stage="2" id="bridge-node-a"><span class="topo-label">Endpoint A</span><strong>Prepare and measure</strong></button>
+        <button type="button" data-bridge-stage="3" id="bridge-node-link"><span class="topo-label">Causal link</span><strong>Send the result</strong></button>
+        <button type="button" data-bridge-stage="4" id="bridge-node-b"><span class="topo-label">Endpoint B</span><strong>Correct and verify</strong></button>
       </div>
       <div class="bridge-case">
         <label for="bridge-fault">Trial condition</label>

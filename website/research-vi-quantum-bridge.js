@@ -35,9 +35,15 @@ function resetCycle() {
   drawCycle();
 }
 
-advance.addEventListener("click", () => {
-  stage += 1;
+function runTo(target) {
+  const stop = failures[fault.value]?.stage ?? stages.length - 1;
+  stage = Math.min(target, stop);
   drawCycle();
+}
+
+advance.addEventListener("click", () => runTo(stage + 1));
+document.querySelectorAll("[data-bridge-stage]").forEach((button) => {
+  button.addEventListener("click", () => runTo(Number(button.dataset.bridgeStage)));
 });
 element("bridge-reset").addEventListener("click", resetCycle);
 fault.addEventListener("change", resetCycle);

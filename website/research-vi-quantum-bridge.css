@@ -8,9 +8,9 @@
   border-radius: var(--obs-radius);
 }
 .bridge-stations { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.bridge-stations > div { display: grid; gap: 4px; padding: clamp(8px, 2vw, 18px); border: 1px solid #4d6281; border-radius: 7px; background: #0b1527; }
+.bridge-page .bridge-stations > button { min-width: 0; text-align: left; color: var(--obs-ink); cursor: pointer; display: grid; gap: 4px; padding: clamp(8px, 2vw, 18px); border: 1px solid #4d6281; border-radius: 7px; background: #0b1527; }
 .bridge-page .bridge-stations .topo-label { margin: 0; }
-.bridge-stations > .active { border-color: var(--obs-accent); background: #193244; box-shadow: inset 0 0 18px #74f4f01b; }
+.bridge-page .bridge-stations > button.active { border-color: var(--obs-accent); background: #193244; box-shadow: inset 0 0 18px #74f4f01b; }
 .bridge-case { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
 .bridge-page select, .bridge-page .bridge-case button {
   font: inherit;
@@ -24,7 +24,8 @@
 .bridge-page .bridge-case button { cursor: pointer; }
 .bridge-page .bridge-case button:disabled { opacity: .54; cursor: default; }
 .bridge-page #bridge-advance:not(:disabled) { color: #071b22; background: var(--obs-accent); }
-.bridge-case button:focus-visible { outline: 2px solid var(--obs-accent); outline-offset: 2px; }
+.bridge-stations button:hover { outline: 1px solid var(--obs-accent); }
+.bridge-stations button:focus-visible, .bridge-case button:focus-visible { outline: 2px solid var(--obs-accent); outline-offset: 2px; }
 .bridge-console .beyond-readout { margin-bottom: 0; }
 .bridge-page .bridge-metrics dd { font-size: clamp(1.5rem, 3vw, 2.45rem); }
 .bridge-page .bridge-metrics dt { font-size: .88rem; }
