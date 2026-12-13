@@ -20,3 +20,34 @@
   .workbench-selector { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .workbench-page .workbench-matrix table { border-spacing: 2px; }
 }
+
+.commission-banner img { aspect-ratio: 2.12; object-fit: cover; object-position: center 58%; }
+.workbench-page main.topo-wrap > .commission { padding-top: 24px; padding-bottom: 36px; }
+.workbench-page .commission-selector { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.commission-selector button { padding: 7px 9px; }
+.commission-panel { margin-top: 18px; }
+.commission-display { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.workbench-page .commission-display .beyond-art img { aspect-ratio: 1.38; }
+.commission-controls h3 { margin-bottom: 8px; }
+.commission-controls label { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; font-size: .86rem; }
+.commission-controls input { display: block; width: 100%; accent-color: var(--obs-accent); margin: 5px 0 12px; min-height: 26px; }
+.commission-controls label output { color: var(--obs-accent); }
+.commission-metric { display: flex; gap: 9px; flex-wrap: wrap; align-items: baseline; margin: 7px 0 12px; }
+.commission-metric output { font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1.1; color: var(--obs-accent); font-weight: 650; }
+.commission-metric span { color: var(--obs-muted); }
+.commission-track, .commission-timeline { height: 10px; margin: 11px 0; border-radius: 6px; background: #293953; }
+.commission-track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #b19cff, #95f1f1); }
+.commission-timeline { position: relative; }
+.commission-timeline span { position: absolute; top: -3px; bottom: -3px; width: 4px; border-radius: 4px; }
+#commission-arrival-marker { background: #95f1f1; }
+#commission-ready-marker { background: #c6acff; }
+.commission-state-bars > div { display: grid; grid-template-columns: 2rem minmax(0, 1fr) 4rem; gap: 8px; align-items: center; font: .77rem var(--topo-mono); margin-bottom: 4px; }
+.commission-state-fill { height: 7px; border-radius: 5px; background: linear-gradient(to right, #95f1f1 var(--kept), #293953 var(--kept)); }
+.commission-presets { margin: 10px 0; }
+@media (max-width: 760px) {
+  .commission-display { grid-template-columns: 1fr; gap: 12px; }
+  .commission-banner img { aspect-ratio: 1.4; }
+}
+@media (max-width: 500px) {
+  .commission-selector button { font-size: .76rem; line-height: 1.2; min-height: 50px; }
+}

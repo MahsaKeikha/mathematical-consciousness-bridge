@@ -10,8 +10,8 @@
 <link rel="stylesheet" href="research-vi.css?v=dimension-examples">
 <link rel="stylesheet" href="research-vi-quantum.css?v=guided-labs">
 <link rel="stylesheet" href="research-vi-quantum-bridge.css?v=station-controls">
-<link rel="stylesheet" href="research-vi-teleportation-workbench.css">
-<script src="research-vi-teleportation-workbench.js" defer></script>
+<link rel="stylesheet" href="research-vi-teleportation-workbench.css?v=commissioning">
+<script src="research-vi-teleportation-workbench.js?v=commissioning" defer></script>
 </head>
 <body class="research-landing obs-page topo-page beyond-page quantum-page bridge-page workbench-page">
 <a class="platform-skip" href="#content">Skip to content</a>
@@ -37,7 +37,7 @@
     <p class="art-credit">AI-generated concept illustration · Proposed research facility</p>
   </section>
   <nav class="topo-jumps beyond-jumps" aria-label="On this page">
-    <a href="#bench">Photonic bench</a><a href="#verification-lab">Verification lab</a><a href="#scale">Machine configurations</a><a href="#build-gates">Build gates</a>
+    <a href="#bench">Photonic bench</a><a href="#verification-lab">Verification lab</a><a href="#scale">Machine configurations</a><a href="#build-gates">Commissioning lab</a>
   </nav>
   <noscript><p>Enable JavaScript to explore the equipment and run the models.</p></noscript>
 
@@ -129,18 +129,117 @@
     </details>
   </section>
 
-  <section class="quantum-sources" id="build-gates" aria-labelledby="gate-title">
-    <h2 id="gate-title">What to build first</h2>
-    <div class="portrait-questions">
-      <article><h3>Calibrate components</h3><p>Characterize the sources, detectors and overlap. Establish the delay margin.</p></article>
-      <article><h3>Close the feed-forward loop</h3><p>Record a Bell event, route its label, correct the receiver, and detect a missed deadline.</p></article>
-      <article><h3>Run a blinded transfer test</h3><p>Report per-input acceptance, conditional fidelity, and latency. Repeat with independent calibration.</p></article>
+  <section class="beyond-section quantum-sources commission" id="build-gates" aria-labelledby="gate-title">
+    <figure class="portrait-art commission-banner">
+      <img src="assets/research-vi/teleportation-workbench/commission-overview.webp" alt="Three optical benches in a commissioning laboratory connected by organized fiber runs" width="768" height="768" loading="lazy">
+      <figcaption>AI-generated concept illustration · Photonic commissioning facility</figcaption>
+    </figure>
+    <div class="portrait-intro">
+      <p class="topo-label">04 · Commissioning lab</p>
+      <h2 id="gate-title">What to build first</h2>
+      <p>Work through three checks a prototype would need to pass. Each station uses synthetic inputs and exposes a different failure.</p>
+    </div>
+    <div class="bridge-console commission-console">
+      <div class="workbench-selector commission-selector" role="group" aria-label="Commissioning stations">
+        <button type="button" data-commission-stage="0" aria-controls="commission-overlap">01 · Photon overlap</button>
+        <button type="button" data-commission-stage="1" aria-controls="commission-timing">02 · Correction timing</button>
+        <button type="button" data-commission-stage="2" aria-controls="commission-scoring">03 · Blinded scoring</button>
+      </div>
+      <p class="beyond-readout" id="commission-overview" aria-live="polite"></p>
+
+      <article class="commission-panel" id="commission-overlap" data-commission-panel="0">
+        <div class="commission-display">
+          <figure class="beyond-art">
+            <img src="assets/research-vi/teleportation-workbench/commission-overlap.webp" alt="Two optical paths meet at a beam splitter on an alignment bench" width="768" height="768" loading="lazy">
+            <figcaption>AI-generated concept illustration · Photon overlap</figcaption>
+          </figure>
+          <div class="commission-controls">
+            <h3>Calibrate photon overlap</h3>
+            <p>Compare coincidences far from overlap and at zero delay.</p>
+            <p class="commission-metric"><output id="commission-visibility">Pending</output> <span>unsubtracted dip visibility</span></p>
+            <label for="commission-reference">Reference coincidences <output for="commission-reference"></output></label>
+            <input type="range" id="commission-reference" min="100" max="1200" step="10" value="1000">
+            <label for="commission-dip">Coincidences at overlap <output for="commission-dip"></output></label>
+            <input type="range" id="commission-dip" min="0" max="1200" step="10" value="120">
+            <div class="commission-track" aria-hidden="true"><span id="commission-overlap-bar"></span></div>
+            <div class="portrait-presets commission-presets">
+              <button type="button" data-commission-preset="commission-reference=1000&amp;commission-dip=120">Strong overlap</button>
+              <button type="button" data-commission-preset="commission-reference=1000&amp;commission-dip=460">Poor overlap</button>
+            </div>
+            <p id="commission-overlap-result" class="beyond-readout" aria-live="polite"></p>
+          </div>
+        </div>
+        <details class="quantum-details"><summary>How to interpret the dip</summary>
+          <p>Visibility is (reference coincidences − overlap coincidences) / reference coincidences, using equal acquisition windows. The display uses a scenario target of 85%. Real qualification would sweep delay, estimate uncertainty, account for accidentals, and independently verify that the effect is consistent with two-photon interference.</p>
+        </details>
+      </article>
+
+      <article class="commission-panel" id="commission-timing" data-commission-panel="1">
+        <div class="commission-display">
+          <figure class="beyond-art">
+            <img src="assets/research-vi/teleportation-workbench/commission-timing.webp" alt="A fiber delay spool beside electronic correction and routing modules" width="768" height="768" loading="lazy">
+            <figcaption>AI-generated concept illustration · Feed-forward timing</figcaption>
+          </figure>
+          <div class="commission-controls">
+            <h3>Close the feed-forward loop</h3>
+            <p>Compare the correction deadline with the earliest receiver photon arrival.</p>
+            <p class="commission-metric"><output id="commission-margin">Pending</output> <span>timing margin</span></p>
+            <label for="commission-arrival">Receiver arrival time <output for="commission-arrival"></output></label>
+            <input type="range" id="commission-arrival" min="100" max="1000" step="10" value="650">
+            <label for="commission-latency">Detection-to-correction time <output for="commission-latency"></output></label>
+            <input type="range" id="commission-latency" min="100" max="1000" step="10" value="490">
+            <label for="commission-guard">Timing guard <output for="commission-guard"></output></label>
+            <input type="range" id="commission-guard" min="0" max="250" step="10" value="80">
+            <div class="commission-timeline" aria-hidden="true">
+              <span id="commission-arrival-marker"></span><span id="commission-ready-marker"></span>
+            </div>
+            <p class="instrument-note">Cyan · Photon arrival. Violet · Correction time plus guard.</p>
+            <div class="portrait-presets commission-presets">
+              <button type="button" data-commission-preset="commission-arrival=650&amp;commission-latency=490&amp;commission-guard=80">On time</button>
+              <button type="button" data-commission-preset="commission-arrival=650&amp;commission-latency=630&amp;commission-guard=80">Miss the deadline</button>
+            </div>
+            <p id="commission-timing-result" class="beyond-readout" aria-live="polite"></p>
+          </div>
+        </div>
+        <details class="quantum-details"><summary>What the timing check assumes</summary>
+          <p>Use a common reference at the Bell event. Subtract detection-to-correction latency and a declared timing guard from the receiver arrival time. A positive margin passes this model check. A real instrument must verify the correction pulse and timing bounds at the actual operating conditions, including jitter and drift.</p>
+        </details>
+      </article>
+
+      <article class="commission-panel" id="commission-scoring" data-commission-panel="2">
+        <div class="commission-display">
+          <figure class="beyond-art">
+            <img src="assets/research-vi/teleportation-workbench/commission-scoring.webp" alt="An independent verification station with an enclosed optical detector" width="768" height="768" loading="lazy">
+            <figcaption>AI-generated concept illustration · Blinded verification</figcaption>
+          </figure>
+          <div class="commission-controls">
+            <h3>Score a blinded transfer</h3>
+            <p>Six inputs enter equally often. Change acceptance for one input and see when a pooled score needs review.</p>
+            <p class="commission-metric"><output id="commission-fidelity">Pending</output> <span>correct among accepted trials</span></p>
+            <label for="commission-accepted">Accepted per input (five inputs) <output for="commission-accepted"></output></label>
+            <input type="range" id="commission-accepted" min="10" max="100" step="1" value="60">
+            <label for="commission-special">Accepted for the sixth input <output for="commission-special"></output></label>
+            <input type="range" id="commission-special" min="0" max="100" step="1" value="60">
+            <label for="commission-correct">Synthetic target score <output for="commission-correct"></output></label>
+            <input type="range" id="commission-correct" min="0" max="100" step="1" value="88">
+            <div class="commission-state-bars" id="commission-state-bars" aria-label="Accepted trials per 100 attempts for six inputs"></div>
+            <div class="portrait-presets commission-presets">
+              <button type="button" data-commission-preset="commission-accepted=60&amp;commission-special=60&amp;commission-correct=88">Balanced records</button>
+              <button type="button" data-commission-preset="commission-accepted=60&amp;commission-special=15&amp;commission-correct=96">Biased acceptance</button>
+            </div>
+            <p id="commission-scoring-result" class="beyond-readout" aria-live="polite"></p>
+          </div>
+        </div>
+        <details class="quantum-details"><summary>Why a high score can still need review</summary>
+          <p>The model starts with 100 attempts per input. It rounds the selected score to an integer number of correct accepted trials. The teaching check flags an acceptance spread greater than five trials per 100. It also displays a one-sided 95% Wilson lower bound under an independent, common-probability Bernoulli model. A real heralded comparison requires an independently justified classical reference and acceptance rule, with uncertainty reported by input.</p>
+        </details>
+      </article>
     </div>
     <details class="quantum-details"><summary>What about people, identity or matter transport?</summary>
       <p>The prototype tests photonic state transfer. A separate inert replication experiment could compare an artifact’s geometry and function after fabrication from local feedstock. Neither benchmark measures first-person continuity. Human reconstruction and spacetime shortcuts have no demonstrated enabling mechanism in this design.</p>
     </details>
     <div class="topo-actions">
-      <a class="topo-action primary" href="https://github.com/mahsakeikha/mathematical-consciousness-bridge/blob/main/docs/research_vi_quantum_transport_system.md">Build reference and primary sources</a>
+      <a class="topo-action primary" href="https://github.com/mahsakeikha/mathematical-consciousness-bridge/blob/main/docs/research_vi_quantum_transport_system.md#commissioning-lab-models">Commissioning methods and sources</a>
       <a class="topo-action" href="research-vi-quantum-bridge.html">Open the Quantum Bridge simulator</a>
     </div>
   </section>

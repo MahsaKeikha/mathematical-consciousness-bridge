@@ -136,3 +136,93 @@ function drawScale() {
 
 [bitsControl, rateControl].forEach((control) => control.addEventListener("input", drawScale));
 drawScale();
+
+const commissionSelectors = [...document.querySelectorAll("[data-commission-stage]")];
+const commissionPanels = [...document.querySelectorAll("[data-commission-panel]")];
+const commissionInputs = [...document.querySelectorAll(".commission input")];
+const inputLabels = ["+X", "−X", "+Y", "−Y", "+Z", "−Z"];
+const stateBars = element("commission-state-bars");
+const bars = inputLabels.map((label) => {
+  const item = document.createElement("div");
+  const name = document.createElement("span");
+  const meter = document.createElement("span");
+  const count = document.createElement("span");
+  name.textContent = label;
+  meter.className = "commission-state-fill";
+  meter.setAttribute("aria-hidden", "true");
+  item.append(name, meter, count);
+  stateBars.append(item);
+  return {meter, count};
+});
+const commissionValue = (id) => Number(element(`commission-${id}`).value);
+const signed = (value) => `${value > 0 ? "+" : ""}${value}`;
+
+function showCommissionStage(index) {
+  commissionSelectors.forEach((button, position) => button.setAttribute("aria-pressed", position === index));
+  commissionPanels.forEach((panel, position) => { panel.hidden = position !== index; });
+}
+
+function wilsonLower(hits, trials) {
+  const z = 1.6448536269514722;
+  const rate = hits / trials;
+  const adjustment = z ** 2 / trials;
+  return Math.max(0, (rate + adjustment / 2 - z * Math.sqrt((rate * (1 - rate) + adjustment / 4) / trials)) / (1 + adjustment));
+}
+
+function updateCommission() {
+  commissionInputs.forEach((control) => {
+    const output = document.querySelector(`output[for="${control.id}"]`);
+    const unit = ["commission-arrival", "commission-latency", "commission-guard"].includes(control.id) ? " ns" : "";
+    output.value = `${control.value}${control.id === "commission-correct" ? "%" : unit}`;
+  });
+  const reference = commissionValue("reference");
+  const visibility = 1 - commissionValue("dip") / reference;
+  const overlapPass = 100 * commissionValue("dip") <= 15 * reference;
+  element("commission-visibility").value = percent(visibility);
+  element("commission-overlap-bar").style.width = percent(Math.max(0, visibility));
+  element("commission-overlap-result").textContent = overlapPass
+    ? "Meets the 85% visibility target in this scenario."
+    : "Below the 85% target. Recheck overlap and accidental counts.";
+
+  const arrival = commissionValue("arrival");
+  const ready = commissionValue("latency") + commissionValue("guard");
+  const margin = arrival - ready;
+  const timingPass = margin > 0;
+  element("commission-margin").value = `${signed(margin)} ns`;
+  element("commission-arrival-marker").style.left = percent(arrival / 1250);
+  element("commission-ready-marker").style.left = percent(ready / 1250);
+  element("commission-timing-result").textContent = timingPass
+    ? `Correction ready by ${ready} ns. Photon arrives at ${arrival} ns.`
+    : `Correction budget requires ${ready} ns. Photon arrives at ${arrival} ns. Reject this timing configuration.`;
+
+  const normal = commissionValue("accepted");
+  const special = commissionValue("special");
+  const accepted = 5 * normal + special;
+  const correct = Math.round(accepted * commissionValue("correct") / 100);
+  const lower = wilsonLower(correct, accepted);
+  const spread = Math.abs(normal - special);
+  const scorePass = spread <= 5 && lower > 2 / 3;
+  element("commission-fidelity").value = percent(correct / accepted);
+  bars.forEach(({meter, count}, index) => {
+    const kept = index === 5 ? special : normal;
+    meter.style.setProperty("--kept", `${kept}%`);
+    count.textContent = `${kept}/100`;
+  });
+  const summary = spread > 5 ? "Review input-dependent acceptance."
+    : lower > 2 / 3 ? "Clears the illustrative score check." : "Lower bound does not clear the illustrative reference.";
+  element("commission-scoring-result").textContent = `${correct}/${accepted} correct · ${accepted}/600 accepted · Approximate lower bound ${percent(lower)}. ${summary}`;
+
+  const met = [overlapPass, timingPass, scorePass].filter(Boolean).length;
+  element("commission-overview").textContent = `${met} of 3 modeled checks met.`;
+}
+
+commissionInputs.forEach((input) => input.addEventListener("input", updateCommission));
+commissionSelectors.forEach((button, index) => button.addEventListener("click", () => showCommissionStage(index)));
+document.querySelectorAll("[data-commission-preset]").forEach((button) => {
+  button.addEventListener("click", () => {
+    for (const [id, value] of new URLSearchParams(button.dataset.commissionPreset)) element(id).value = value;
+    updateCommission();
+  });
+});
+showCommissionStage(0);
+updateCommission();

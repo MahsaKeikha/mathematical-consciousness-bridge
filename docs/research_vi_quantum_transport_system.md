@@ -62,3 +62,30 @@ The $2/3$ deterministic measure-and-prepare reference is for a single unknown in
 For an assumed classical description of $N$ bits and usable line rate $R$, the transmission-only duration is $N/R$. A separate conditional heat floor for erasing $N$ bits is $N k_B T\ln 2$, under the idealized assumptions of one irreversible erasure per bit in contact with a bath at temperature $T$. For $10^{18}$ bits, $10^{13}$ bits/s and 310 K, these give about 27.78 h and 0.00297 J respectively. The description size is stipulated. This calculation provides neither the information content of a person nor acquisition, fabrication or total facility energy. Actual irreversible operations and efficiencies must be counted independently. Fusion, holographic interfaces, and classical processors would need separate performance models. A direct optical link's loss and repeater assumptions belong to the quantum network budget. [Landauer, 1961](https://doi.org/10.1147/rd.53.0183) · [Pirandola et al., 2017](https://doi.org/10.1038/ncomms15043)
 
 Classical reconstruction may be benchmarked on inert artifacts using independently measured geometry and function. Tomography and no-cloning constrain what an unknown single quantum specimen can supply. Quantum-state transfer and successful artifact replication would leave continuity of subjective experience unresolved. A human reconstruction or transport procedure is outside this laboratory program. [Wootters and Zurek, 1982](https://doi.org/10.1038/299802a0) · [Conscious access study](research_vi_teleportation.md#a-proposed-measurement-of-observer-access)
+
+## Commissioning lab models
+
+[Open the three commissioning stations](https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-vi-teleportation-workbench.html#build-gates)
+
+![Concept illustration of the photonic commissioning laboratory](../website/assets/research-vi/teleportation-workbench/commission-overview.webp)
+
+The three stations implement synthetic checks. Their displayed thresholds are educational design targets. Experimental qualification requires fresh measurements, controls and calibrated uncertainty for the actual instrument.
+
+| Station | Calculation | Default worked case |
+| --- | --- | --- |
+| Photon overlap | Unsubtracted visibility $V=1-C_0/C_{\mathrm{ref}}$ using equal acquisition windows and positive reference count | $C_0=120$ and $C_{\mathrm{ref}}=1000$ give $V=0.88$. |
+| Correction timing | Margin $M=t_{\mathrm{arrival}}-t_{\mathrm{correction}}-t_{\mathrm{guard}}$ from a common Bell-event reference | A 650 ns arrival, 490 ns correction latency, and 80 ns guard leave 80 ns. |
+| Blinded scoring | $k/n$ for $k$ correct accepted records out of $n$ accepted, with accepted counts reported for each input | A synthetic target of 88% rounds to 317 correct out of 360 accepted from 600 attempted. |
+
+**Overlap.** The lab uses a target of 85%. Measured visibility depends on temporal and spectral indistinguishability, multipair background, relative acquisition times, detector effects, and the chosen normalization. A dip scan and an independently characterized reference are needed to interpret it. The point estimate by itself cannot validate the Bell analyzer. [Hong, Ou and Mandel](https://doi.org/10.1103/PhysRevLett.59.2044)
+
+**Timing.** The modeled margin must be positive. In commissioning, bound the full detection, decoding, link, and actuator delay relative to the receiver arrival window. Include jitter and drift in a documented timing budget. If the controller cannot guarantee a valid correction window according to the declared criterion, flag the trial for rejection and retain the record.
+
+**Scoring.** Every input has 100 attempted trials. Five use the same accepted count in the illustration and the sixth is adjustable. The synthetic count of correct accepted outcomes is obtained by rounding the selected fraction times the total accepted. For $\hat p=k/n$, the lab reports the approximate one-sided 95% Wilson lower limit
+
+$$
+\ell = \frac{\hat p + z^2/(2n) - z\sqrt{\hat p(1-\hat p)/n + z^2/(4n^2)}}{1+z^2/n},
+\qquad z = \Phi^{-1}(0.95).
+$$
+
+The synthetic scoring check requires $\ell>2/3$ and a maximum spread of five accepted records per 100 across inputs. The spread threshold is a teaching diagnostic, not a formal test of equal acceptance. The score interval assumes independent trials and a common Bernoulli success parameter. Repeated trials clustered by session, input-specific correctness, or a data-dependent acceptance rule need a design-specific analysis. No pooled score alone determines the applicable classical bound for a real heralded experiment. [Implementation](../website/research-vi-teleportation-workbench.js)
