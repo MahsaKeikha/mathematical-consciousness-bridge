@@ -8,6 +8,8 @@
 
 *AI-generated concept illustration. The document specifies a proposed demonstrator and an analytic link model. It reports no hardware measurements.*
 
+For the photonic subsystem inventory and correction-fault matrix, see the [Quantum Transport System build reference](research_vi_quantum_transport_system.md).
+
 ## 1. Demonstrator objective
 
 Transfer an independently prepared unknown polarization qubit to a remote physical carrier by using a shared entangled pair, a Bell measurement, and feed-forward. Score the remote output against blinded test inputs. Record the fraction of attempted trials that produced accepted outputs, the fidelity conditional on acceptance, and the time between Bell detection and correction. These metrics answer different questions and must have explicit denominators. Controlled state transfer has experimental precedents in metropolitan fiber and a ground-to-satellite link. Those demonstrations motivate the architecture. Their performance cannot be substituted for measurements of this design. [Bennett et al. (1993)](https://doi.org/10.1103/PhysRevLett.70.1895) · [Valivarthi et al. (2016)](https://doi.org/10.1038/nphoton.2016.180) · [Ren et al. (2017)](https://doi.org/10.1038/nature23675)

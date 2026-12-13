@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A Research VI build reference for a teleportation machine, with a photonic bench, a Pauli correction test matrix, and engineering scale models.">
+<title>How to Build a Teleportation Machine | Research VI</title>
+<link rel="stylesheet" href="scientific-observatory.css?v=compact-research">
+<link rel="stylesheet" href="research-v.css?v=reference-calibration">
+<link rel="stylesheet" href="research-vi.css?v=dimension-examples">
+<link rel="stylesheet" href="research-vi-quantum.css?v=guided-labs">
+<link rel="stylesheet" href="research-vi-quantum-bridge.css?v=station-controls">
+<link rel="stylesheet" href="research-vi-teleportation-workbench.css">
+<script src="research-vi-teleportation-workbench.js" defer></script>
+</head>
+<body class="research-landing obs-page topo-page beyond-page quantum-page bridge-page workbench-page">
+<a class="platform-skip" href="#content">Skip to content</a>
+<header class="topo-header">
+  <div class="topo-wrap brand-row">
+    <a href="index.html" class="topo-brand"><span class="brand-mark" aria-hidden="true">◇</span> Mathematical Consciousness Bridge</a>
+    <span class="brand-context">Research observatory</span>
+  </div>
+  <nav class="obs-research-nav topo-wrap" aria-label="Research program navigation"><a href="index.html">Overview</a><a href="observer-research.html">Research I</a><a href="research-map.html">Research II</a><a href="measurement-science.html">Research III</a><a href="research-iv.html">Research IV</a><a href="research-v.html">Research V</a><a href="research-vi.html" aria-current="true">Research VI</a></nav>
+</header>
+<main id="content" class="topo-wrap" tabindex="-1">
+  <section class="beyond-hero quantum-hero" aria-labelledby="workbench-title">
+    <img src="assets/research-vi/teleportation-workbench/facility.webp" alt="" width="768" height="768" fetchpriority="high">
+    <div class="beyond-hero-copy">
+      <p class="topo-label">Research VI · Quantum Transport System</p>
+      <h1 id="workbench-title">How to build a<br>teleportation machine</h1>
+      <p class="hero-lead">Start with one photon, two stations and a claim you can measure.</p>
+      <div class="topo-actions">
+        <a class="topo-action primary" href="#bench">Explore the photonic bench</a>
+        <a class="topo-action" href="https://github.com/mahsakeikha/mathematical-consciousness-bridge/blob/main/docs/research_vi_quantum_transport_system.md">Read the build reference</a>
+      </div>
+    </div>
+    <p class="art-credit">AI-generated concept illustration · Proposed research facility</p>
+  </section>
+  <nav class="topo-jumps beyond-jumps" aria-label="On this page">
+    <a href="#bench">Photonic bench</a><a href="#verification-lab">Verification lab</a><a href="#scale">Machine configurations</a><a href="#build-gates">Build gates</a>
+  </nav>
+  <noscript><p>Enable JavaScript to explore the equipment and run the models.</p></noscript>
+
+  <section class="beyond-section" id="bench" aria-labelledby="bench-title">
+    <div class="beyond-feature">
+      <figure class="beyond-art"><img src="assets/research-vi/teleportation-workbench/bench.webp" alt="A stabilized photonic bench with precision optics and separate detector lanes" width="768" height="768" loading="lazy"><figcaption>AI-generated concept illustration · Photonic bench</figcaption></figure>
+      <div class="beyond-copy">
+        <p class="topo-label">01 · Build the photonic bench</p>
+        <h2 id="bench-title">Follow the state through the machine</h2>
+        <p>The first prototype transfers the polarization state of an input photon to a photon already at the receiver. Select a subsystem to see what it needs and what must be measured before integration.</p>
+      </div>
+    </div>
+    <div class="bridge-console">
+      <div class="workbench-selector" role="group" aria-label="Photonic subsystems">
+        <button type="button" data-system="source">Pair sources</button>
+        <button type="button" data-system="analyzer">Bell analyzer</button>
+        <button type="button" data-system="receiver">Receiver delay</button>
+        <button type="button" data-system="verify">Output readout</button>
+      </div>
+      <div id="system-detail" class="workbench-detail" aria-live="polite"></div>
+    </div>
+    <details class="quantum-details"><summary>Equipment, timing and commissioning</summary>
+      <p>The bench uses an entangled-pair source, a separate heralded input source, polarization optics, single-photon detectors, synchronized time tagging, a feed-forward modulator and a calibrated receiver analyzer. The input herald tags the prepared input. An accepted Bell event is a separate record. Its label must arrive while the receiver photon is still in its delay or storage window.</p>
+      <p>Characterize the sources and detectors separately. Calibrate temporal and polarization overlap, verify Bell discrimination with known inputs, then test correction timing against the receiver window. Keep independent equipment interlocks and record all accepted and rejected trials.</p>
+    </details>
+  </section>
+
+  <section class="beyond-section" id="verification-lab" aria-labelledby="verification-title">
+    <div class="beyond-feature">
+      <figure class="beyond-art"><img src="assets/research-vi/teleportation-workbench/receiver.webp" alt="Two photonic stations with optical fibers and a separate feed-forward module" width="768" height="768" loading="lazy"><figcaption>AI-generated concept illustration · Receiver feed-forward</figcaption></figure>
+      <div class="beyond-copy">
+        <p class="topo-label">02 · Preflight verification</p>
+        <h2 id="verification-title">Would you catch a swapped correction bit?</h2>
+        <p>Run six input states through the four ideal Bell outcomes. Change the decoder or analyzer. Select any cell to inspect why a trial passes, fails, or is rejected.</p>
+      </div>
+    </div>
+    <div class="beyond-instrument quantum-instrument">
+      <div class="quantum-matrix workbench-matrix">
+        <table id="bench-matrix">
+          <caption>Predicted fidelity by input and Bell outcome</caption>
+          <thead><tr><th scope="col">Input</th><th scope="col">Φ+</th><th scope="col">Ψ+</th><th scope="col">Φ−</th><th scope="col">Ψ−</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="instrument-controls">
+        <label for="bench-analyzer">Analyzer</label>
+        <select id="bench-analyzer"><option value="partial">Passive optical model · Ψ outcomes only</option><option value="full">Ideal circuit · Four outcomes</option></select>
+        <label for="bench-decoder">Correction logic</label>
+        <select id="bench-decoder"><option value="correct">Correct bits</option><option value="swap">Swap the bits</option><option value="off">Disable feed-forward</option></select>
+        <label for="bench-visibility">Isotropic visibility <output for="bench-visibility"></output></label>
+        <input id="bench-visibility" type="range" min="0" max="1" step=".01" value="1">
+        <p id="bench-summary" class="beyond-readout" aria-live="polite"></p>
+        <p id="bench-cell" class="instrument-note" aria-live="polite"></p>
+      </div>
+    </div>
+    <details class="quantum-details"><summary>Scoring and acceptance</summary>
+      <p>The passive optical example accepts the two Ψ outcomes, with a 50% ideal Bell acceptance under the stated assumptions. Rejected cells have no conditional fidelity. The lab reports Bell acceptance separately from mean fidelity of accepted cells. Neither is a measured hardware rate. Real trials need blinded input labels, calibrated readout and explicit accounting for losses and exclusions.</p>
+    </details>
+  </section>
+
+  <section class="beyond-section" id="scale" aria-labelledby="scale-title">
+    <div class="beyond-feature">
+      <figure class="beyond-art"><img src="assets/research-vi/teleportation-workbench/metrology.webp" alt="An inert test artifact on a metrology instrument beside a speculative equipment enclosure" width="768" height="768" loading="lazy"><figcaption>AI-generated concept illustration · Inert-object verification</figcaption></figure>
+      <div class="beyond-copy">
+        <p class="topo-label">03 · Configuration and scaling</p>
+        <h2 id="scale-title">What scales from the bench?</h2>
+        <label for="system-configuration">Machine configuration</label>
+        <select id="system-configuration"><option value="lab">T-1 / T-2 · Laboratory pair</option><option value="node">QTD-7A · Single-node concept</option><option value="network">QB-∞ · Dual-node concept</option></select>
+        <div id="configuration-detail" class="workbench-detail" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="beyond-instrument">
+      <div class="quantum-audit workbench-metrics">
+        <dl>
+          <div><dt>Transfer time for a classical description</dt><dd id="scale-time">Pending</dd></div>
+          <div><dt>Ideal heat floor for erasure</dt><dd id="scale-heat">Pending</dd></div>
+        </dl>
+        <p class="instrument-note">Arithmetic scenario · 310 K · One irreversible erasure per bit</p>
+      </div>
+      <div class="instrument-controls">
+        <label for="scale-bits">Description size <output for="scale-bits"></output></label>
+        <input id="scale-bits" type="range" min="12" max="32" step="1" value="18">
+        <label for="scale-rate">Classical line rate <output for="scale-rate"></output></label>
+        <input id="scale-rate" type="range" min="9" max="15" step="1" value="13">
+      </div>
+    </div>
+    <details class="quantum-details"><summary>What these budgets exclude</summary>
+      <p>Transfer time is description size divided by line rate. The Landauer value is a heat floor for irreversible erasure under the selected assumptions. Neither result estimates scanning or assembly time, facility power, or the information required to reconstruct an organism. A fusion plant would supply power, and a holographic interface could visualize data. State transfer still depends on the quantum and classical channels.</p>
+    </details>
+  </section>
+
+  <section class="quantum-sources" id="build-gates" aria-labelledby="gate-title">
+    <h2 id="gate-title">What to build first</h2>
+    <div class="portrait-questions">
+      <article><h3>Calibrate components</h3><p>Characterize the sources, detectors and overlap. Establish the delay margin.</p></article>
+      <article><h3>Close the feed-forward loop</h3><p>Record a Bell event, route its label, correct the receiver, and detect a missed deadline.</p></article>
+      <article><h3>Run a blinded transfer test</h3><p>Report per-input acceptance, conditional fidelity, and latency. Repeat with independent calibration.</p></article>
+    </div>
+    <details class="quantum-details"><summary>What about people, identity or matter transport?</summary>
+      <p>The prototype tests photonic state transfer. A separate inert replication experiment could compare an artifact’s geometry and function after fabrication from local feedstock. Neither benchmark measures first-person continuity. Human reconstruction and spacetime shortcuts have no demonstrated enabling mechanism in this design.</p>
+    </details>
+    <div class="topo-actions">
+      <a class="topo-action primary" href="https://github.com/mahsakeikha/mathematical-consciousness-bridge/blob/main/docs/research_vi_quantum_transport_system.md">Build reference and primary sources</a>
+      <a class="topo-action" href="research-vi-quantum-bridge.html">Open the Quantum Bridge simulator</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>
