@@ -19,6 +19,8 @@ The repository does not begin by declaring a brain pattern, information measure,
 **[Start here](START_HERE.md)** · **[Research II in plain language](docs/research_ii_in_plain_language.md)** · **[Research map](docs/research_map.md)** · **[Visual atlas](docs/figure_catalog.md)** · **[Technical record](docs/detailed_proposition_record.md)** · **[Reproduce the work](docs/reproducibility.md)**
 
 
+**[Can we send a thought?](https://mahsakeikha.github.io/mathematical-consciousness-bridge/communication.html)** · A guide to brain-to-brain interfaces, consciousness and unaided telepathy. [BrainNet](https://doi.org/10.1038/s41598-019-41895-7) transmitted binary decisions through devices. [Inner speech research](https://doi.org/10.1016/j.cell.2025.06.015) raises a different question about how users can keep rehearsal private. The [chapter source](website/communication.html) includes an interactive error model, competing ganzfeld reviews and a proposed test of whether vocal emphasis survives decoding.
+
 **Research IV · Physical AI.** [Read the body-versus-environment identification study](docs/research_iv_probe_identification.md) or [try the interactive benchmark](https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-iv.html#body-world-identification).
 
 **Research V · TopoConscious AI.** [Scientific protocol](docs/research_v_topoconscious_ai.md) · [Interventional agency benchmark](docs/research_v_interventional_agency.md) · [Reference calibration](docs/research_v_reference_calibration.md) · [Interactive observatory](https://mahsakeikha.github.io/mathematical-consciousness-bridge/research-v.html#interventional-agency). The program includes analytical results for a declared synthetic model and proposed robotic experiments.
