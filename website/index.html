@@ -14,6 +14,24 @@
 <link rel="stylesheet" href="observatory.css?v=19">
 <script defer src="observatory.js?v=13"></script>
 <link rel="stylesheet" href="scientific-observatory.css?v=compact-research">
+<style>
+#thought-feature{position:relative;isolation:isolate;display:block;overflow:hidden;margin:22px auto;border:1px solid #54477c;border-radius:22px;background:#090c20;text-decoration:none;padding:clamp(26px,4vw,58px);box-shadow:0 12px 36px #06082622}
+#thought-feature img{position:absolute;right:0;top:0;width:65%;height:100%;object-fit:cover;object-position:68% 42%;z-index:-2}
+#thought-feature:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090c20 35%,transparent 78%);z-index:-1}
+#thought-feature span{display:block;color:#c6c3ff;font:700 12px/1.5 system-ui;letter-spacing:.14em;text-transform:uppercase}
+#thought-feature strong{display:block;font:normal clamp(32px,4vw,58px)/1.1 Georgia,serif;letter-spacing:-.045em;color:white;margin:10px 0 24px}
+#thought-feature em{color:#cabaff}
+#thought-feature b{display:inline-block;background:#bff9ea;border-radius:30px;color:#092638;font:700 15px system-ui;padding:12px 21px}
+#thought-feature:focus-visible{outline:4px solid #8980fc;outline-offset:4px}
+#thought-feature:hover b{background:white}
+@media(prefers-reduced-motion:no-preference){#thought-feature img{transition:transform .5s}#thought-feature:hover img{transform:scale(1.05)}}
+@media(max-width:680px){
+#thought-feature{padding:180px 20px 25px}
+#thought-feature img{width:100%;height:215px;object-position:80% 40%}
+#thought-feature:before{background:linear-gradient(transparent 90px,#090c20 215px)}
+#thought-feature span{font-size:10px}
+}
+</style>
 </head>
 <body class="research-landing">
   <header class="topbar">
@@ -43,7 +61,6 @@
           <h1>What is it like to be me?</h1>
           <p class="lede">I am the red you see before you say <em>red</em>. The note you hear before you know its name. How would you begin to study me?</p>
           <div class="hero-actions">
-          <a class="button" href="communication.html">Can we send a thought? Explore the observatory</a>
           <a class="button primary" href="#same-light">Try a perception experiment</a>
           <a class="button" href="start-here.html">Start with the basic idea</a>
           </div>
@@ -61,6 +78,13 @@
       </div>
 
     </section>
+
+    <a id="thought-feature" href="communication.html">
+      <img src="assets/research-vi/mind-portrait.webp" width="1440" height="810" alt="" />
+      <span>Consciousness Observatory</span>
+      <strong>Can we send a <em>thought?</em></strong>
+      <b>Explore the interactive lab &nbsp; →</b>
+    </a>
 
     <nav class="home-journey" aria-label="Explore the homepage">
       <a href="#same-light">Experience</a>
