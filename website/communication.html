@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can we send a thought? | Mathematical Consciousness Bridge</title>
+<style>
+#signal{max-width:780px;margin:auto;padding:5vw 6vw 10vh;font:1.13rem/1.65 system-ui;color:#172d42;background:white;box-sizing:content-box}
+#signal h1,#signal h2,#signal h3{line-height:1.12;letter-spacing:-.035em;color:#102d48}
+#signal h1{font-size:clamp(3rem,8vw,6rem);margin:.55em 0}
+#signal h2{font-size:2rem;margin-top:2.2em}
+#signal h3{font-size:1.4rem;margin:.35em 0}
+#signal a{color:#006959;font-weight:600;font-size:.94rem}
+#signal article{border-top:1px solid #b5ccca;padding:1em 0}
+#signal section{padding:clamp(1rem,4vw,2rem);background:#102d48;color:white;border-radius:18px}
+#signal section *{color:white}
+#signal input{display:block;width:100%;accent-color:#69e8ce;margin:1em 0 2em}
+#signal output{color:#69e8ce;font-weight:bold}
+#signal #score{font-size:2.6rem;display:block}
+#signal meter{width:100%;height:2em}
+</style></head>
+<body><main id="signal">
+<a href="index.html">← Mathematical Consciousness Bridge</a>
+<h1>Can we send a thought?</h1>
+<p>Imagine silently asking a friend to turn a falling block. They see a flash of light and rotate it. Which part of your thought crossed the room?</p>
+<p>In a real experiment called BrainNet, the answer was a binary decision. The players already knew the rules. That distinction between a signal and its meaning gives us a way to test increasingly ambitious claims about telepathy.</p>
+<p><a href="#lab">Try the channel model</a> · <a href="#unaided">Unaided telepathy</a> · <a href="#future">A future experiment</a></p>
+<h2>What crossed the room?</h2>
+<article><a href="https://doi.org/10.1371/journal.pone.0111332">Rao et al. · 2014 ↗</a><h3>Sending an action</h3><p>EEG detected a sender’s motor imagery. A computer network relayed a command to a magnetic stimulator that induced hand movement in a receiver. The movement confirms a working transmission path. It leaves the receiver’s experience of agency open.</p></article>
+<article><a href="https://doi.org/10.1038/s41598-019-41895-7">Jiang et al. · 2019 ↗</a><h3>Two senders, one receiver</h3><p>In BrainNet, two people suggested whether to rotate a block. Brain stimulation conveyed binary cues to a third person who made the move. A shared game supplied the meaning of each cue. Remove the game and the cue alone cannot describe a falling block.</p></article>
+<section id="lab"><strong>Interactive model · Synthetic data</strong>
+<p>Suppose a sender chooses left or right. A decoder reads that choice and a receiver interprets a cue. Move each slider to see how reliably the original choice arrives.</p>
+<label for="sender">Decoder accuracy </label><output id="first" for="sender">90%</output>
+<input type="range" id="sender" min="50" max="100" value="90">
+<label for="receiver">Cue recognition </label><output id="second" for="receiver">90%</output>
+<input type="range" id="receiver" min="50" max="100" value="90">
+<output id="score" for="sender receiver">82.0%</output> expected agreement
+<meter id="bar" min="0" max="100" value="82" aria-label="Expected agreement percentage"></meter>
+<p id="detail">Both stages succeed 81.0% of the time. Two mistakes restore the original choice 1.0% of the time.</p>
+<p>With independent symmetric errors and balanced choices, agreement = pq + (1 − p)(1 − q). Set either stage to 50% to break the link. Shared cues or correlated errors can invalidate this model.</p>
+</section>
+<h2>From a single bit to a voice</h2>
+<p>Speech introduces a new problem. A computer can guess the next word from context. To measure what the brain recording adds, compare predictions on unseen sentences with those of the same language model deprived of the neural signal.</p>
+<article><a href="https://doi.org/10.1038/s41593-023-01304-9">Tang et al. · 2023 ↗</a><h3>Reconstructing meaning</h3><p>After extensive individual training, an fMRI decoder generated paraphrases of heard stories. Compare the reconstruction with other plausible stories. A fluent sentence can come partly from the language model, and participants could disrupt decoding.</p></article>
+<article><a href="https://doi.org/10.1038/s41593-025-01905-6">Littlejohn et al. · 2025 ↗</a><h3>Giving attempted speech a voice</h3><p>A streaming system converted cortical recordings into audible speech as a participant attempted to speak. The delay between intention and sound matters for taking turns in conversation. The study used an implanted interface.</p></article>
+<article><a href="https://doi.org/10.1038/s41586-025-09127-3">Wairagkar et al. · 2025 ↗</a><h3>Beyond the words</h3><p>An intracortical interface synthesized voice from attempted speech in a participant with ALS, including changes in intonation. A listener can hear emphasis. Whether the listener feels what the speaker felt remains a separate question.</p></article>
+<article><a href="https://doi.org/10.1016/j.cell.2025.06.015">Kunz et al. · 2025 ↗</a><h3>The privacy of inner speech</h3><p>Implanted electrodes captured patterns during instructed inner speech. Researchers also explored a keyword to gate decoding. A crucial safety test is how often the system activates when someone silently rehearses a sentence they never intend to send.</p></article>
+<article><a href="https://doi.org/10.64898/2026.07.23.739430">Fogg et al. · 2026 · PREPRINT ↗</a><h3>Can one person’s data help another speak?</h3><p>A model trained across six implanted participants reduced average relative word error by more than 50% compared with individual models. For a held-out user, fine-tuning on fewer than 200 sentences yielded under 7% word error. The next test is performance at independent sites with new users and hardware.</p></article>
+<h2>What can a signal reveal about experience?</h2>
+<article><a href="https://doi.org/10.1056/NEJMoa2400645">Bodien et al. · 2024 ↗</a><h3>When a bedside response is missing</h3><p>Among 241 participants without observable command following, 60 showed task responses on EEG or fMRI. This finding matters for people who cannot move reliably. A negative scan can also reflect fatigue, impaired comprehension or a missed signal.</p></article>
+<article><a href="https://doi.org/10.1126/scitranslmed.3006294">Casali et al. · 2013 ↗</a><h3>Perturbing the brain</h3><p>Researchers stimulated cortex and measured the complexity of the EEG response across waking, sleep, anesthesia and brain injury. The index addresses the capacity for consciousness. It cannot tell us whether someone is thinking of the sea.</p></article>
+<article><a href="https://doi.org/10.1038/s41586-025-08888-1">Cogitate Consortium · 2025 ↗</a><h3>Two theories face the same data</h3><p>The collaboration recorded brain activity while participants viewed images. Sustained information about visual content and the timing of activity challenged specific predictions of both integrated information theory and global neuronal workspace theory. A decoder can recognize an image category even when the theories disagree about why it was experienced.</p></article>
+<p>Try the <a href="measurement-science.html">Research III measurement framework</a> on the opening example. A correct rotation, a report of seeing a flash and a feeling of controlling the move are three different outcomes. Each needs its own measurement.</p>
+<h2 id="unaided">Could it work without a device?</h2>
+<p>In a typical four-choice ganzfeld experiment, a receiver in a uniform sensory environment describes impressions and later selects a target from four options. With uniformly randomized targets and no information leakage, chance accuracy is 25%. Reliable unaided telepathy has yet to be established.</p>
+<article><a href="https://doi.org/10.1037/0033-2909.125.4.387">Milton &amp; Wiseman · 1999 ↗</a><h3>A replication challenge</h3><p>This meta-analysis found no significant overall evidence of anomalous information transfer in its set of ganzfeld studies. The result constrains the size and consistency of any effect under those conditions.</p></article>
+<article><a href="https://doi.org/10.1037/a0019457">Storm, Tressoldi &amp; Di Risio · 2010 ↗</a><h3>A positive pooled result</h3><p>A later synthesis reported above-chance performance in its ganzfeld sample. The reviews cover different study selections. Compare inclusion rules, possible unpublished trials and sensory isolation before interpreting a pooled excess. Even a genuine excess would require evidence that the sender caused it.</p></article>
+<p>Quantum teleportation also requires a classical message. Entanglement alone gives the receiver no way to read a sender’s chosen bit. Explore the <a href="research-vi-teleportation.html">teleportation lab</a> and <a href="https://doi.org/10.1103/PhysRevLett.70.1895">Bennett et al. (1993)</a>.</p>
+<h2 id="future">A future experiment for two people</h2>
+<p><strong>Proposal · What if you could share the emphasis in a sentence?</strong> Imagine someone with paralysis silently rehearsing “I wanted the blue one.” Stressing “I” corrects who wanted it. Stressing “blue” corrects the color. The words stay identical.</p>
+<ol>
+<li><strong>Establish the baseline.</strong> Randomly assign the intended emphasis. Compare neutral text, natural recorded speech and a synthesized voice driven by attempted speech. Give listeners identical context and hide the condition labels where possible.</li>
+<li><strong>Test what survives.</strong> Ask unfamiliar listeners which correction the speaker intended. Compare accuracy with a version that shuffles the decoded emphasis across trials. Reserve new speakers and sentences for the final test. Report uncertainty by speaker and listener.</li>
+<li><strong>Protect silence.</strong> Require deliberate release before playback. Count unintended transmissions per hour during rehearsal and rest. Let the participant inspect, discard or revoke stored recordings.</li>
+<li><strong>Define failure.</strong> Preregister the minimum useful improvement over shuffled emphasis, sample size and stopping rule. If the gain disappears for new speakers, limit the claim to calibrated users. Even a successful result would establish communication of intent, leaving shared subjective experience unresolved.</li>
+</ol>
+<p>For an unaided claim, run a separate blinded experiment with no playback or live signal path. Randomly interleave trials where the sender sees the target with trials where nobody sees it. Seal receiver choices before feedback. Audit timing and sensory leakage, publish all trials and require independent replication of the sender-present advantage.</p>
+<p><a href="#signal">Back to top ↑</a></p>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+function refreshChannel(){
+ const p=el('sender').value/100,q=el('receiver').value/100;
+ const pct=x=>(100*x).toFixed(1)+'%';
+ const correct=p*q, reversed=(1-p)*(1-q);
+ el('first').value=el('sender').value+'%';
+ el('second').value=el('receiver').value+'%';
+ el('score').value=pct(correct+reversed);
+ el('bar').value=100*(correct+reversed);
+ el('detail').textContent='Both stages succeed '+pct(correct)+' of the time. Two mistakes restore the original choice '+pct(reversed)+' of the time.';
+}
+for(const id of ['sender','receiver'])el(id).addEventListener('input',refreshChannel);
+refreshChannel();
+</script></body></html>
