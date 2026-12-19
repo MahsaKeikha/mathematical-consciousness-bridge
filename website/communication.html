@@ -98,7 +98,7 @@ body:has(#signal){margin:0;background:#080f1c}
 <label for="hits">Correct guesses out of 100 · <output id="total" for="hits">32</output></label>
 <input type="range" min="15" max="50" value="32" id="hits">
 <output id="prob" for="hits"></output>
-<p>Probability of at least this many hits under the chance model. The orange bars show this tail. The plot shows 0–55 hits and the calculation includes all 100.</p>
+<p>Probability of at least this many hits under the chance model. The orange bars show this tail. The plot shows 0 to 55 hits and the calculation includes all 100.</p>
 <details><summary>Assumptions and reproducibility</summary><p>For X distributed as Binomial(100, 0.25), sum P(X = k) from the threshold through 100. Start with P(0) = 0.75¹⁰⁰ and multiply successive terms by (100 − k) / [3(k + 1)]. This one-sided calculation assumes a fixed sample size and a prespecified direction. Searching many outcomes or stopping after a streak changes the odds. The result gives no probability that telepathy exists.</p></details></section>
 <p>Quantum teleportation also requires a classical message. Entanglement alone gives the receiver no way to read a sender’s chosen bit. Explore the <a href="research-vi-teleportation.html">teleportation lab</a> and <a href="https://doi.org/10.1103/PhysRevLett.70.1895">Bennett et al. (1993)</a>.</p>
 <h2 id="future">A future experiment for two people</h2>
