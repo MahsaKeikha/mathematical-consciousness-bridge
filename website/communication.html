@@ -48,23 +48,86 @@ body:has(#signal){margin:0;background:#080f1c}
 #signal .bars i{background:#7293ac;flex:1}
 #signal .bars i.hit{background:#ffbc95}
 </style>
-</head>
+<style>body:has(#signal),main#signal{background:#070a13!important}
+main#signal{max-width:1280px;padding:0 4vw 5rem;font:17px/1.65 system-ui}
+#signal .mast{border:0}
+#signal .cover,#signal .paths a{position:relative;overflow:hidden;border-radius:24px;isolation:isolate;display:block}
+#signal .cover{background:#060711}
+#signal .cover img,#signal .paths img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+#signal .cover img{width:82%;left:auto;object-position:65% center}
+#signal .cover:before,#signal .paths a:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#090b19 18%,#090b19ed 28%,transparent 69%),linear-gradient(transparent 73%,#060713c9)}
+#signal .story{padding:7% 5%}
+#signal .story p{max-width:410px;margin:24px 0 34px;color:#e2e4ff;font-size:18px}
+#signal small{color:#b6c5ff}
+#signal .story h1{font:500 clamp(60px,7.4vw,105px)/.99 Georgia!important;letter-spacing:-.055em!important;margin:26px 0!important;text-align:left!important}
+#signal h1 em{color:#c8baff}
+#signal a.go{display:inline-block;background:#c4f8eb;border-radius:40px;color:#08222c!important;text-decoration:none;padding:15px 24px}
+#signal .gallery{position:absolute;right:3%;bottom:5%;font:13px monospace;color:white}
+#signal .gallery button{background:#0a1226c9;border:1px solid #ffffff82;font-size:20px;padding:0;width:44px;height:44px}
+#signal .paths{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:20px 0 72px}
+#signal .paths a{height:210px;border:1px solid #263047;border-radius:16px}
+#signal .paths img{transition:transform .45s}
+#signal .paths a:hover img{transform:scale(1.09)}
+#signal .paths a:before{background:linear-gradient(transparent 25%,#070a13ed 88%)}
+#signal .paths span{position:absolute;bottom:18px;left:7%}
+#signal .paths b{display:block;font:24px Georgia;color:white}
+#signal h2{font:normal clamp(34px,4vw,58px)/1.1 Georgia!important;letter-spacing:-.04em;margin:1.3em 0 .45em}
+#signal .pair{gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+#signal article{padding:0;overflow:hidden;background:#101522;border-color:#283047}
+#signal article img,#signal .panorama{width:100%;height:clamp(185px,17vw,275px);object-fit:cover;display:block}
+#signal article>div{padding:24px}
+#signal summary{cursor:pointer;font:25px/1.2 Georgia;color:white;margin-top:12px}
+#signal section{background:radial-gradient(ellipse at top right,#202342,transparent 60%),#0d1625;padding:clamp(20px,5vw,66px)}
+#signal section h2{margin-top:14px}
+#signal .relay{position:relative}
+#signal #pulse{position:absolute;top:39%;opacity:0;width:12px;height:12px;border-radius:100%;background:white;box-shadow:0 0 16px 6px cyan}
+#signal .ends{display:flex;justify-content:space-around;font:13px monospace;margin:12px 0 24px}
+#signal #send{background:#acfae9;color:#091624}
+#signal #trials{display:grid;grid-template-columns:repeat(25,1fr);gap:5px;margin-top:20px}
+#signal #trials i{background:#ff9777;height:12px;border-radius:4px}
+#signal #trials .ok{background:#68dfca}
+@media(prefers-reduced-motion:no-preference){#signal #trials i{animation:reveal .2s backwards}@keyframes reveal{from{opacity:0}}}
+#signal .panorama{margin-top:64px;border-radius:20px;height:clamp(200px,32vw,450px)}
+@media(max-width:900px){
+#signal .paths{grid-template-columns:1fr 1fr;gap:10px}
+#signal .cover img{width:100%;height:350px;object-position:80% center}
+#signal .cover:before{background:linear-gradient(transparent 170px,#090b19 344px)}
+#signal .story{padding:285px 6% 35px}
+#signal .gallery{top:211px;bottom:auto;text-shadow:0 1px 4px black}
+#signal .story h1{font-size:clamp(44px,11vw,66px)!important;margin:14px 0!important}
+#signal .story p{font-size:16px;margin:16px 0}
+#signal .paths a{height:160px}
+#signal .paths b{font-size:18px}
+#signal small{font-size:10px;letter-spacing:.08em}
+#signal .ends{font-size:10px}
+#signal .mast{padding:16px 0}
+#signal .mast small{display:none}
+}
+</style></head>
 <body><main id="signal">
 <div class="mast"><a href="index.html">← Mathematical Consciousness Bridge</a><small>MAHSA KEIKHA, PhD</small></div>
-<div class="intro"><small>THE CONSCIOUSNESS OBSERVATORY &nbsp; / &nbsp; 01</small>
-<h1>Can we send a thought?</h1>
-<p>Follow one decision from a brain signal to a flash of light in another person’s visual field. How much of the original experience makes the journey?</p>
-<canvas width="2000" height="680" id="portrait" role="img" aria-label="Conceptual illustration of two profiles connected by an electronic waveform"></canvas>
-<small>EEG &nbsp; → &nbsp; DIGITAL LINK &nbsp; → &nbsp; BRAIN STIMULATION</small>
-<div class="jump"><a href="#lab">Run the model ↓</a><a href="#evidence">Explore the evidence</a><a href="#unaided">Test chance</a><a href="#future">Future lab</a></div></div>
+
+<div class="cover">
+<img id="scene" src="assets/research-vi/mind-portrait.webp" alt="" fetchpriority="high">
+<div class="story"><small>CONSCIOUSNESS OBSERVATORY &nbsp; / &nbsp; 01</small>
+<h1>Can we send<br>a <em>thought?</em></h1>
+<p>Inside the experiments turning brain activity into movement, speech and signals another person can perceive.</p>
+<a class="go" href="#lab">Try the signal lab &nbsp; →</a>
+</div>
+<div class="gallery"><span id="caption" aria-live="polite">01 / 03 &nbsp; The mind</span>
+<button id="prev" aria-label="Previous illustration">←</button><button id="next" aria-label="Next illustration">→</button></div></div>
+<div class="paths"><a href="#evidence"><img src="assets/research-art/human-measurement.webp" alt=""><span><small>01 &nbsp; / &nbsp; INTERFACES</small><b>Brain to brain →</b></span></a><a href="#speech"><img src="assets/research-art/readout-channel.webp" alt=""><span><small>02 &nbsp; / &nbsp; DECODING</small><b>Inner speech →</b></span></a><a href="#experience"><img src="assets/research-art/measurement-science.webp" alt=""><span><small>03 &nbsp; / &nbsp; AWARENESS</small><b>Consciousness →</b></span></a><a href="#unaided"><img src="assets/research-art/before-the-word-red.webp" alt=""><span><small>04 &nbsp; / &nbsp; EVIDENCE</small><b>Telepathy →</b></span></a></div>
 <h2 id="evidence">One decision, two minds</h2>
 <p>Imagine silently asking a friend to turn a falling block. They see a flash of light and rotate it. Which part of your thought crossed the room?</p>
 <p>In a real experiment called BrainNet, the answer was a binary decision. The players already knew the rules. That distinction between a signal and its meaning gives us a way to test increasingly ambitious claims about telepathy.</p>
 
-<h2>What crossed the room?</h2>
-<div class="pair"><article><a href="https://doi.org/10.1371/journal.pone.0111332">Rao et al. · 2014 ↗</a><h3>Sending an action</h3><p>EEG detected a sender’s motor imagery. A computer network relayed a command to a magnetic stimulator that induced hand movement in a receiver. The movement confirms a working transmission path. It leaves the receiver’s experience of agency open.</p></article>
-<article><a href="https://doi.org/10.1038/s41598-019-41895-7">Jiang et al. · 2019 ↗</a><h3>Two senders, one receiver</h3><p>In BrainNet, two people suggested whether to rotate a block. Brain stimulation conveyed binary cues to a third person who made the move. A shared game supplied the meaning of each cue. Remove the game and the cue alone cannot describe a falling block.</p></article>
-</div><section id="lab"><strong>Interactive model · Synthetic data</strong>
+
+<div class="pair"><article><img loading="lazy" src="assets/research-v/decoding.webp" alt=""><div><a href="https://doi.org/10.1371/journal.pone.0111332">Rao et al. · 2014 →</a><details open><summary>Sending an action</summary><p>EEG detected a sender’s motor imagery. A computer network relayed a command to a magnetic stimulator that induced hand movement in a receiver. The movement confirms a working transmission path. It leaves the receiver’s experience of agency open.</p></details></div></article>
+<article><img loading="lazy" src="assets/section-art/readout-pulses.webp" alt=""><div><a href="https://doi.org/10.1038/s41598-019-41895-7">Jiang et al. · 2019 →</a><details open><summary>Two senders, one receiver</summary><p>In BrainNet, two people suggested whether to rotate a block. Brain stimulation conveyed binary cues to a third person who made the move. A shared game supplied the meaning of each cue. Remove the game and the cue alone cannot describe a falling block.</p></details></div></article>
+</div><section id="lab"><small>01 / SIGNAL LAB &nbsp; · &nbsp; SYNTHETIC MODEL</small><h2>Send a single bit</h2>
+<div class="relay"><canvas width="2000" height="680" id="portrait" role="img" aria-label="Conceptual illustration of two profiles connected by an electronic waveform"></canvas><div id="pulse"></div></div>
+<div class="ends"><span>Sender · EEG</span><span>Receiver · stimulation</span></div>
+<button id="send">Send 100 decisions →</button><div id="trials" aria-hidden="true"></div><p aria-live="polite" id="outcome">Run a simulated exchange, then change either slider and try again.</p>
 <p>Suppose a sender chooses left or right. A decoder reads that choice and a receiver interprets a cue. Move each slider to see how reliably the original choice arrives.</p>
 <label for="sender">Decoder accuracy </label><output id="first" for="sender">90%</output>
 <input type="range" id="sender" min="50" max="100" value="90">
@@ -75,22 +138,22 @@ body:has(#signal){margin:0;background:#080f1c}
 <p id="detail">Both stages succeed 81.0% of the time. Two mistakes restore the original choice 1.0% of the time.</p>
 <p>With independent symmetric errors and balanced choices, agreement = pq + (1 − p)(1 − q). Set either stage to 50% to break the link. Shared cues or correlated errors can invalidate this model.</p>
 </section>
-<h2>From a single bit to a voice</h2>
+<h2 id="speech">From a single bit to a voice</h2>
 <p>Speech introduces a new problem. A computer can guess the next word from context. To measure what the brain recording adds, compare predictions on unseen sentences with those of the same language model deprived of the neural signal.</p>
-<div class="pair"><article><a href="https://doi.org/10.1038/s41593-023-01304-9">Tang et al. · 2023 ↗</a><h3>Reconstructing meaning</h3><p>After extensive individual training, an fMRI decoder generated paraphrases of heard stories. Compare the reconstruction with other plausible stories. A fluent sentence can come partly from the language model, and participants could disrupt decoding.</p></article>
-<article><a href="https://doi.org/10.1038/s41593-025-01905-6">Littlejohn et al. · 2025 ↗</a><h3>Giving attempted speech a voice</h3><p>A streaming system converted cortical recordings into audible speech as a participant attempted to speak. The delay between intention and sound matters for taking turns in conversation. The study used an implanted interface.</p></article>
-<article><a href="https://doi.org/10.1038/s41586-025-09127-3">Wairagkar et al. · 2025 ↗</a><h3>Beyond the words</h3><p>An intracortical interface synthesized voice from attempted speech in a participant with ALS, including changes in intonation. A listener can hear emphasis. Whether the listener feels what the speaker felt remains a separate question.</p></article>
-<article><a href="https://doi.org/10.1016/j.cell.2025.06.015">Kunz et al. · 2025 ↗</a><h3>The privacy of inner speech</h3><p>Implanted electrodes captured patterns during instructed inner speech. Researchers also explored a keyword to gate decoding. A crucial safety test is how often the system activates when someone silently rehearses a sentence they never intend to send.</p></article>
-<article><a href="https://doi.org/10.64898/2026.07.23.739430">Fogg et al. · 2026 · PREPRINT ↗</a><h3>Can one person’s data help another speak?</h3><p>A model trained across six implanted participants reduced average relative word error by more than 50% compared with individual models. For a held-out user, fine-tuning on fewer than 200 sentences yielded under 7% word error. The next test is performance at independent sites with new users and hardware.</p></article>
-</div><h2>What can a signal reveal about experience?</h2>
-<div class="pair"><article><a href="https://doi.org/10.1056/NEJMoa2400645">Bodien et al. · 2024 ↗</a><h3>When a bedside response is missing</h3><p>Among 241 participants without observable command following, 60 showed task responses on EEG or fMRI. This finding matters for people who cannot move reliably. A negative scan can also reflect fatigue, impaired comprehension or a missed signal.</p></article>
-<article><a href="https://doi.org/10.1126/scitranslmed.3006294">Casali et al. · 2013 ↗</a><h3>Perturbing the brain</h3><p>Researchers stimulated cortex and measured the complexity of the EEG response across waking, sleep, anesthesia and brain injury. The index addresses the capacity for consciousness. It cannot tell us whether someone is thinking of the sea.</p></article>
-<article><a href="https://doi.org/10.1038/s41586-025-08888-1">Cogitate Consortium · 2025 ↗</a><h3>Two theories face the same data</h3><p>The collaboration recorded brain activity while participants viewed images. Sustained information about visual content and the timing of activity challenged specific predictions of both integrated information theory and global neuronal workspace theory. A decoder can recognize an image category even when the theories disagree about why it was experienced.</p></article>
+<div class="pair"><article><img loading="lazy" src="assets/research-art/source-reconstruction.webp" alt=""><div><a href="https://doi.org/10.1038/s41593-023-01304-9">Tang et al. · 2023 →</a><details open><summary>Reconstructing meaning</summary><p>After extensive individual training, an fMRI decoder generated paraphrases of heard stories. Compare the reconstruction with other plausible stories. A fluent sentence can come partly from the language model, and participants could disrupt decoding.</p></details></div></article>
+<article><img loading="lazy" src="assets/research-art/neural-interfaces.webp" alt=""><div><a href="https://doi.org/10.1038/s41593-025-01905-6">Littlejohn et al. · 2025 →</a><details open><summary>Giving attempted speech a voice</summary><p>A streaming system converted cortical recordings into audible speech as a participant attempted to speak. The delay between intention and sound matters for taking turns in conversation. The study used an implanted interface.</p></details></div></article>
+<article><img loading="lazy" src="assets/research-art/laboratory.webp" alt=""><div><a href="https://doi.org/10.1038/s41586-025-09127-3">Wairagkar et al. · 2025 →</a><details open><summary>Beyond the words</summary><p>An intracortical interface synthesized voice from attempted speech in a participant with ALS, including changes in intonation. A listener can hear emphasis. Whether the listener feels what the speaker felt remains a separate question.</p></details></div></article>
+<article><img loading="lazy" src="assets/research-exhibits/neural-array.webp" alt=""><div><a href="https://doi.org/10.1016/j.cell.2025.06.015">Kunz et al. · 2025 →</a><details open><summary>The privacy of inner speech</summary><p>Implanted electrodes captured patterns during instructed inner speech. Researchers also explored a keyword to gate decoding. A crucial safety test is how often the system activates when someone silently rehearses a sentence they never intend to send.</p></details></div></article>
+<article><img loading="lazy" src="assets/research-v/neuromorphic.webp" alt=""><div><a href="https://doi.org/10.64898/2026.07.23.739430">Fogg et al. · 2026 · PREPRINT →</a><details open><summary>Can one person’s data help another speak?</summary><p>A model trained across six implanted participants reduced average relative word error by more than 50% compared with individual models. For a held-out user, fine-tuning on fewer than 200 sentences yielded under 7% word error. The next test is performance at independent sites with new users and hardware.</p></details></div></article>
+</div><h2 id="experience">What can a signal reveal about experience?</h2>
+<div class="pair"><article><img loading="lazy" src="assets/research-art/human-measurement.webp" alt=""><div><a href="https://doi.org/10.1056/NEJMoa2400645">Bodien et al. · 2024 →</a><details open><summary>When a bedside response is missing</summary><p>Among 241 participants without observable command following, 60 showed task responses on EEG or fMRI. This finding matters for people who cannot move reliably. A negative scan can also reflect fatigue, impaired comprehension or a missed signal.</p></details></div></article>
+<article><img loading="lazy" src="assets/research-art/cortical-probe.webp" alt=""><div><a href="https://doi.org/10.1126/scitranslmed.3006294">Casali et al. · 2013 →</a><details open><summary>Perturbing the brain</summary><p>Researchers stimulated cortex and measured the complexity of the EEG response across waking, sleep, anesthesia and brain injury. The index addresses the capacity for consciousness. It cannot tell us whether someone is thinking of the sea.</p></details></div></article>
+<article><img loading="lazy" src="assets/research-vi/observer-atlas.webp" alt=""><div><a href="https://doi.org/10.1038/s41586-025-08888-1">Cogitate Consortium · 2025 →</a><details open><summary>Two theories face the same data</summary><p>The collaboration recorded brain activity while participants viewed images. Sustained information about visual content and the timing of activity challenged specific predictions of both integrated information theory and global neuronal workspace theory. A decoder can recognize an image category even when the theories disagree about why it was experienced.</p></details></div></article>
 </div><p>Try the <a href="measurement-science.html">Research III measurement framework</a> on the opening example. A correct rotation, a report of seeing a flash and a feeling of controlling the move are three different outcomes. Each needs its own measurement.</p>
 <h2 id="unaided">Could it work without a device?</h2>
 <p>In a typical four-choice ganzfeld experiment, a receiver in a uniform sensory environment describes impressions and later selects a target from four options. With uniformly randomized targets and no information leakage, chance accuracy is 25%. Reliable unaided telepathy has yet to be established.</p>
-<div class="pair"><article><a href="https://doi.org/10.1037/0033-2909.125.4.387">Milton &amp; Wiseman · 1999 ↗</a><h3>A replication challenge</h3><p>This meta-analysis found no significant overall evidence of anomalous information transfer in its set of ganzfeld studies. The result constrains the size and consistency of any effect under those conditions.</p></article>
-<article><a href="https://doi.org/10.1037/a0019457">Storm, Tressoldi &amp; Di Risio · 2010 ↗</a><h3>A positive pooled result</h3><p>A later synthesis reported above-chance performance in its ganzfeld sample. The reviews cover different study selections. Compare inclusion rules, possible unpublished trials and sensory isolation before interpreting a pooled excess. Even a genuine excess would require evidence that the sender caused it.</p></article>
+<div class="pair"><article><img loading="lazy" src="assets/research-art/shared-shadow.webp" alt=""><div><a href="https://doi.org/10.1037/0033-2909.125.4.387">Milton &amp; Wiseman · 1999 →</a><details open><summary>A replication challenge</summary><p>This meta-analysis found no significant overall evidence of anomalous information transfer in its set of ganzfeld studies. The result constrains the size and consistency of any effect under those conditions.</p></details></div></article>
+<article><img loading="lazy" src="assets/research-art/observer-path.webp" alt=""><div><a href="https://doi.org/10.1037/a0019457">Storm, Tressoldi &amp; Di Risio · 2010 →</a><details open><summary>A positive pooled result</summary><p>A later synthesis reported above-chance performance in its ganzfeld sample. The reviews cover different study selections. Compare inclusion rules, possible unpublished trials and sensory isolation before interpreting a pooled excess. Even a genuine excess would require evidence that the sender caused it.</p></details></div></article>
 </div><section><small>STATISTICS LAB / SYNTHETIC EXAMPLE</small>
 <h3>How surprising is your score?</h3>
 <p>Imagine 100 independent trials with four equally likely targets. Start with 32 correct guesses. The peak below sits at 25 correct guesses. Move the threshold to see how often chance alone reaches or exceeds it.</p>
@@ -101,7 +164,7 @@ body:has(#signal){margin:0;background:#080f1c}
 <p>Probability of at least this many hits under the chance model. The orange bars show this tail. The plot shows 0 to 55 hits and the calculation includes all 100.</p>
 <details><summary>Assumptions and reproducibility</summary><p>For X distributed as Binomial(100, 0.25), sum P(X = k) from the threshold through 100. Start with P(0) = 0.75¹⁰⁰ and multiply successive terms by (100 − k) / [3(k + 1)]. This one-sided calculation assumes a fixed sample size and a prespecified direction. Searching many outcomes or stopping after a streak changes the odds. The result gives no probability that telepathy exists.</p></details></section>
 <p>Quantum teleportation also requires a classical message. Entanglement alone gives the receiver no way to read a sender’s chosen bit. Explore the <a href="research-vi-teleportation.html">teleportation lab</a> and <a href="https://doi.org/10.1103/PhysRevLett.70.1895">Bennett et al. (1993)</a>.</p>
-<h2 id="future">A future experiment for two people</h2>
+<img class="panorama" loading="lazy" src="assets/research-vi/agency.webp" alt="Concept illustration of two observers facing a field of light"><h2 id="future">A future experiment for two people</h2>
 <p><strong>Proposal · What if you could share the emphasis in a sentence?</strong> Imagine someone with paralysis silently rehearsing “I wanted the blue one.” Stressing “I” corrects who wanted it. Stressing “blue” corrects the color. The words stay identical.</p>
 <section><small>LISTENER STUDY / CONCEPT DEMO</small><h3>Same words, different message</h3>
 <p>Select the word to stress. Watch how the implied correction changes while a transcript stays identical.</p>
@@ -118,7 +181,7 @@ body:has(#signal){margin:0;background:#080f1c}
 <li><strong>Define failure.</strong> Preregister the minimum useful improvement over shuffled emphasis, sample size and stopping rule. If the gain disappears for new speakers, limit the claim to calibrated users. Even a successful result would establish communication of intent, leaving shared subjective experience unresolved.</li>
 </ol>
 <p>For an unaided claim, run a separate blinded experiment with no playback or live signal path. Randomly interleave trials where the sender sees the target with trials where nobody sees it. Seal receiver choices before feedback. Audit timing and sensory leakage, publish all trials and require independent replication of the sender-present advantage.</p>
-<p><a href="#signal">Back to top ↑</a></p>
+<p>Illustrations are conceptual renderings from the Mathematical Consciousness Bridge collection. Select an author to open the original paper.</p><p><a href="#signal">Back to top ↑</a></p>
 </main>
 <script>
 (()=>{
@@ -192,5 +255,29 @@ function portrait(){
  }
 }
 portrait();
+const slides=[['assets/research-vi/mind-portrait.webp','The mind'],['assets/research-v/decoding.webp','Recording a signal'],['assets/research-art/neural-interfaces.webp','Cortical interface']];
+let slide=0;
+function switchArt(delta){
+ slide=(slide+delta+slides.length)%slides.length;
+ el('scene').src=slides[slide][0];
+ el('caption').textContent='0'+(slide+1)+' / 03   '+slides[slide][1];
+}
+el('prev').onclick=()=>switchArt(-1);
+el('next').onclick=()=>switchArt(1);
+el('send').onclick=()=>{
+ const p=el('sender').value/100,q=el('receiver').value/100;
+ let hits=0;
+ el('trials').replaceChildren();
+ for(let n=0;n<100;n++){
+  const ok=(Math.random()<p)===(Math.random()<q);
+  const dot=document.createElement('i');
+  if(ok){hits++;dot.className='ok'}
+  dot.style.animationDelay=n*7+'ms';
+  el('trials').append(dot);
+ }
+ el('outcome').textContent=hits+' matches (mint), '+(100-hits)+' errors (coral) at '+Math.round(p*100)+'% decoding and '+Math.round(q*100)+'% recognition. Each run varies by chance.';
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+ el('pulse').animate([{left:'25%',opacity:1},{left:'75%',opacity:0}],800);
+};
 })();
 </script></body></html>
