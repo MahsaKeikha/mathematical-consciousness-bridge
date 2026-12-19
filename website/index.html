@@ -32,6 +32,15 @@
 #thought-feature span{font-size:10px}
 }
 </style>
+<style>
+#monroe-link{display:grid;grid-template-columns:38% 1fr;align-items:center;overflow:hidden;margin:28px auto;max-width:1180px;background:linear-gradient(110deg,#18183b,#081527);border-radius:22px;text-decoration:none;border:1px solid #45456a}
+#monroe-link img{width:100%;height:100%;min-height:220px;object-fit:cover;display:block}
+#monroe-link span{display:block;padding:26px 7%;font:16px/1.55 system-ui;color:#e0e7fb}
+#monroe-link strong{display:block;margin:6px 0 12px;font:normal clamp(31px,3.6vw,52px)/1.1 Georgia;color:white}
+#monroe-link b{display:block;color:#92f0d7;margin-top:12px}
+#monroe-link:hover,#monroe-link:focus-visible{outline:2px solid #92f0d7}
+@media(max-width:700px){#monroe-link{grid-template-columns:1fr}#monroe-link img{min-height:0;height:185px}}
+</style>
 </head>
 <body class="research-landing">
   <header class="topbar">
@@ -86,7 +95,8 @@
       <b>Explore the interactive lab &nbsp; →</b>
     </a>
 
-    <nav class="home-journey" aria-label="Explore the homepage">
+    <a href="monroe.html" id="monroe-link"><img src="assets/research-vi/trajectories.webp" alt="" loading="lazy"><span>CONSCIOUSNESS OBSERVATORY &nbsp; / &nbsp; 02<strong>Where am I?</strong>Follow Robert Monroe’s accounts of out-of-body experiences into the sleep lab. Can a hidden image test distinguish a vivid impression from a message?<b>Explore the Monroe research trail →</b></span></a>
+<nav class="home-journey" aria-label="Explore the homepage">
       <a href="#same-light">Experience</a>
       <a href="#research-programs">Research programs</a>
       <a href="#p100-frontier">Current result</a>
