@@ -1,5 +1,7 @@
 import unittest
-from assurance import filter_action, brier_score
+
+from assurance import brier_score, filter_action
+
 
 class AssuranceTests(unittest.TestCase):
     def test_disturbance_extremes(self):

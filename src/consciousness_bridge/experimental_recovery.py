@@ -10,18 +10,18 @@ from collections.abc import Hashable, Mapping
 from typing import TypeVar
 
 P = TypeVar("P", bound=Hashable)
-O = TypeVar("O", bound=Hashable)
+Observation = TypeVar("Observation", bound=Hashable)
 Z = TypeVar("Z", bound=Hashable)
 E = TypeVar("E", bound=Hashable)
 
 
 def feature_is_recoverable_from_fingerprint(
-    fingerprint: Mapping[P, O],
+    fingerprint: Mapping[P, Observation],
     feature: Mapping[P, Z],
 ) -> bool:
     """Return whether a finite observable fingerprint determines the feature."""
     _validate_common_domain(fingerprint, feature)
-    seen: dict[O, Z] = {}
+    seen: dict[Observation, Z] = {}
     for physical_state, observable_value in fingerprint.items():
         feature_value = feature[physical_state]
         if observable_value in seen and seen[observable_value] != feature_value:
@@ -31,21 +31,21 @@ def feature_is_recoverable_from_fingerprint(
 
 
 def feature_decoder_from_fingerprint(
-    fingerprint: Mapping[P, O],
+    fingerprint: Mapping[P, Observation],
     feature: Mapping[P, Z],
-) -> dict[O, Z]:
+) -> dict[Observation, Z]:
     """Construct the unique finite decoder when Proposition 7 holds."""
     if not feature_is_recoverable_from_fingerprint(fingerprint, feature):
         raise ValueError("Observable fingerprint does not determine the feature.")
 
-    decoder: dict[O, Z] = {}
+    decoder: dict[Observation, Z] = {}
     for physical_state, observable_value in fingerprint.items():
         decoder[observable_value] = feature[physical_state]
     return decoder
 
 
 def unresolved_feature_pairs(
-    fingerprint: Mapping[P, O],
+    fingerprint: Mapping[P, Observation],
     feature: Mapping[P, Z],
 ) -> tuple[tuple[P, P], ...]:
     """Return pairs with equal fingerprints but different target features."""
@@ -63,10 +63,10 @@ def unresolved_feature_pairs(
 
 
 def bridge_decoder_from_recoverable_feature(
-    fingerprint: Mapping[P, O],
+    fingerprint: Mapping[P, Observation],
     feature: Mapping[P, Z],
     bridge: Mapping[P, E],
-) -> dict[O, E]:
+) -> dict[Observation, E]:
     """Decode bridge values when fingerprint -> feature -> bridge both factor."""
     _validate_common_domain(fingerprint, feature)
     _validate_common_domain(fingerprint, bridge)
@@ -76,7 +76,10 @@ def bridge_decoder_from_recoverable_feature(
     feature_to_bridge: dict[Z, E] = {}
     for physical_state, feature_value in feature.items():
         bridge_value = bridge[physical_state]
-        if feature_value in feature_to_bridge and feature_to_bridge[feature_value] != bridge_value:
+        if (
+            feature_value in feature_to_bridge
+            and feature_to_bridge[feature_value] != bridge_value
+        ):
             raise ValueError("Feature is not bridge-sufficient.")
         feature_to_bridge[feature_value] = bridge_value
 

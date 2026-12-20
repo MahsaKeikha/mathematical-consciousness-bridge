@@ -32,7 +32,7 @@ class IdentificationTests(unittest.TestCase):
 
     def test_robust_choice_matches_minimax_grid(self):
         for lower, upper, noise in ((0.3, 1.2, 0), (0.3, 1.2, 0.9), (-1.2, -0.3, 0.5)):
-            def worst_case(weight):
+            def worst_case(weight, lower=lower, upper=upper, noise=noise):
                 return max((1 - weight * k)**2 / 2 + (weight * noise)**2 / 4 for k in (lower, upper))
 
             choice = robust_contrast_weight(lower, upper, noise)

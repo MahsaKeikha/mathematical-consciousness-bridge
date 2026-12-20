@@ -1,6 +1,7 @@
 """Discrete scalar safety filter for a bounded integrator, simulation only."""
 import math
 
+
 def filter_action(x, proposed, dt, lower, upper, limit, disturbance):
     """Return a feasible action or None if no robust one-step action exists.
 

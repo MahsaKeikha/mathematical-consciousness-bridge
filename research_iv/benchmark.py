@@ -3,6 +3,7 @@ import json
 import random
 import statistics
 
+
 def run(seed=42, episodes=1000):
     if episodes < 2:
         raise ValueError("At least two independent episodes required")

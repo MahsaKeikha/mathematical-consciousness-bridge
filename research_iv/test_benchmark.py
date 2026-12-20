@@ -1,5 +1,7 @@
 import unittest
+
 from benchmark import run
+
 
 class BenchmarkTests(unittest.TestCase):
     def test_reproducibility(self):

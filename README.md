@@ -10,11 +10,7 @@
 >
 > **Can a physical description ever be enough to explain a difference related to experience?**
 
-Science is extraordinarily good at describing what physical systems do. We can measure activity, structure, behavior, dynamics, responses to stimulation, information flow, and many other physical properties.
-
-This project asks a different question: **how would we know whether a physical description is actually enough to account for a distinction related to experience, rather than merely being correlated with it?**
-
-The repository does not begin by declaring a brain pattern, information measure, quantum effect, hidden variable, or mathematical object to be consciousness. Instead, it builds a framework for testing proposed connections carefully enough that they can fail.
+We can measure brain activity, behavior and responses to stimulation. When does a physical description explain a difference in experience? This project develops ways to test proposed explanations and identify where they fail.
 
 **[Start here](START_HERE.md)** · **[Research II in plain language](docs/research_ii_in_plain_language.md)** · **[Research map](docs/research_map.md)** · **[Visual atlas](docs/figure_catalog.md)** · **[Technical record](docs/detailed_proposition_record.md)** · **[Reproduce the work](docs/reproducibility.md)**
 

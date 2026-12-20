@@ -3,10 +3,9 @@
 import argparse
 import json
 import math
-from pathlib import Path
 import random
 import statistics
-
+from pathlib import Path
 
 RESULT_PATH = Path(__file__).resolve().parents[1] / "website" / "research-iv-identification.json"
 

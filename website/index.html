@@ -14,33 +14,8 @@
 <link rel="stylesheet" href="observatory.css?v=19">
 <script defer src="observatory.js?v=13"></script>
 <link rel="stylesheet" href="scientific-observatory.css?v=compact-research">
-<style>
-#thought-feature{position:relative;isolation:isolate;display:block;overflow:hidden;margin:22px auto;border:1px solid #54477c;border-radius:22px;background:#090c20;text-decoration:none;padding:clamp(26px,4vw,58px);box-shadow:0 12px 36px #06082622}
-#thought-feature img{position:absolute;right:0;top:0;width:65%;height:100%;object-fit:cover;object-position:68% 42%;z-index:-2}
-#thought-feature:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090c20 35%,transparent 78%);z-index:-1}
-#thought-feature span{display:block;color:#c6c3ff;font:700 12px/1.5 system-ui;letter-spacing:.14em;text-transform:uppercase}
-#thought-feature strong{display:block;font:normal clamp(32px,4vw,58px)/1.1 Georgia,serif;letter-spacing:-.045em;color:white;margin:10px 0 24px}
-#thought-feature em{color:#cabaff}
-#thought-feature b{display:inline-block;background:#bff9ea;border-radius:30px;color:#092638;font:700 15px system-ui;padding:12px 21px}
-#thought-feature:focus-visible{outline:4px solid #8980fc;outline-offset:4px}
-#thought-feature:hover b{background:white}
-@media(prefers-reduced-motion:no-preference){#thought-feature img{transition:transform .5s}#thought-feature:hover img{transform:scale(1.05)}}
-@media(max-width:680px){
-#thought-feature{padding:180px 20px 25px}
-#thought-feature img{width:100%;height:215px;object-position:80% 40%}
-#thought-feature:before{background:linear-gradient(transparent 90px,#090c20 215px)}
-#thought-feature span{font-size:10px}
-}
-</style>
-<style>
-#monroe-link{display:grid;grid-template-columns:38% 1fr;align-items:center;overflow:hidden;margin:28px auto;max-width:1180px;background:linear-gradient(110deg,#18183b,#081527);border-radius:22px;text-decoration:none;border:1px solid #45456a}
-#monroe-link img{width:100%;height:100%;min-height:220px;object-fit:cover;display:block}
-#monroe-link span{display:block;padding:26px 7%;font:16px/1.55 system-ui;color:#e0e7fb}
-#monroe-link strong{display:block;margin:6px 0 12px;font:normal clamp(31px,3.6vw,52px)/1.1 Georgia;color:white}
-#monroe-link b{display:block;color:#92f0d7;margin-top:12px}
-#monroe-link:hover,#monroe-link:focus-visible{outline:2px solid #92f0d7}
-@media(max-width:700px){#monroe-link{grid-template-columns:1fr}#monroe-link img{min-height:0;height:185px}}
-</style>
+<link rel="stylesheet" href="index-page.css">
+
 </head>
 <body class="research-landing">
   <header class="topbar">
@@ -100,7 +75,7 @@
       <a href="#same-light">Experience</a>
       <a href="#research-programs">Research programs</a>
       <a href="#p100-frontier">Current result</a>
-      <a href="#research-resources">Follow the research</a>
+      <a href="#research-programs">Follow the research</a>
     </nav>
 
     <section class="perception-study" id="same-light" aria-labelledby="same-light-title">
@@ -109,7 +84,7 @@
         <p>Look at the two center squares. Does one seem lighter? Try removing the contrast between their surroundings.</p>
         <button class="button" type="button" hidden>Reveal the matching centers</button>
         <p class="perception-result" role="status"></p>
-        <a href="#interactive-observatory">Run an experiment</a>
+        <a href="communication.html#lab">Run an experiment</a>
       </div>
       <div class="perception-field" role="img" aria-label="Two identical gray center squares. One is on a dark field and the other is on a light field in the starting view.">
         <div class="perception-swatch"><span></span></div>

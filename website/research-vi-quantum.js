@@ -65,7 +65,7 @@ const quantumLabs = {
     const contrast = inside + background > 0
       ? percent(alignment ? 0 : (inside - background) / (inside + background))
       : "undefined with zero click probability";
-    return `${acceptedEvents.length.toLocaleString()} of ${pairs.toLocaleString()} events accepted. Expected bright–dark contrast ${contrast}.`;
+    return `${acceptedEvents.length.toLocaleString()} of ${pairs.toLocaleString()} events accepted. Expected bright-dark contrast ${contrast}.`;
   },
 
   bell(lab, {visibility, alice, bob}) {

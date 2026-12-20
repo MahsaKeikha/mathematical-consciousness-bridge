@@ -1,6 +1,7 @@
 """Report forbidden dash characters in repository documentation."""
-from pathlib import Path
 import sys
+from pathlib import Path
+
 
 def audit(root):
     failures = []
