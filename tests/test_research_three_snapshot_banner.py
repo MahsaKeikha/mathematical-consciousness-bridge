@@ -144,7 +144,7 @@ def test_research_three_page_uses_editorial_full_width_result_stages() -> None:
     page = _read("website/measurement-science.html")
     styles = _read("website/styles.css")
 
-    assert '<body class="research-iii-page">' in page
+    assert '<body class="research-landing research-iii-page">' in page
     assert "Research III editorial research experience" in styles
     assert 'class="research-iii-stage-nav"' in page
     assert "Follow the result journey" in page

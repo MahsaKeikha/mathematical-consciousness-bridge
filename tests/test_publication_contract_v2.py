@@ -127,7 +127,7 @@ def test_current_frontier_has_proof_code_test_provenance_and_figure() -> None:
     assert f'id="p{frontier - 3}-source"' in sources or 'id="p91-source"' in sources
 
 
-def test_overview_orients_to_all_three_research_programs_before_current_frontier() -> None:
+def test_overview_orients_to_all_six_research_programs_before_current_frontier() -> None:
     frontier = _frontier()
     overview = _read(WEBSITE / "index.html")
     dashboard = overview.index('class="research-dashboard"')
@@ -135,7 +135,10 @@ def test_overview_orients_to_all_three_research_programs_before_current_frontier
     current = overview.index(f'id="p{frontier}-frontier"')
     assert dashboard < journey < current
     for token in (
-        "The whole research program in three stages",
+        "Explore the six research programs",
+        "Research IV · Consciousness Robotics and Physical AI",
+        "Research V · TopoConscious AI",
+        "Research VI · Beyond Spacetime",
         "Research I · Physical-system identification",
         "58</strong><span>proposition-level statements",
         "Research II · Bridge sufficiency and falsification",
@@ -146,7 +149,7 @@ def test_overview_orients_to_all_three_research_programs_before_current_frontier
         "Research III · Consciousness measurement science",
         "measurement-science.html",
         "Open</strong><span>physical-to-experiential bridge",
-        "None of these stages by itself establishes the final physical-to-experiential bridge.",
+        "The six programs constrain the problem without presupposing the answer.",
     ):
         assert token in overview
 
